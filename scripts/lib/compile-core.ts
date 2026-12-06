@@ -25,9 +25,13 @@ function sortedObj<T>(m: Map<string, T>): Record<string, T> {
   return out;
 }
 
-export function buildArtifacts(ttlText: string, edition: string): BuildResult {
+export function buildArtifacts(ttlTextRaw: string, edition: string): BuildResult {
   const violations: Finding[] = [];
   const warnings: Finding[] = [];
+  // Normalize line endings so the build (and its sourceHash) is identical on
+  // every platform — a CRLF working copy and an LF checkout must produce the
+  // same bytes, or the data-drift gate false-fails across OSes.
+  const ttlText = ttlTextRaw.replace(/\r\n/g, "\n");
   const sourceHash = createHash("sha256").update(ttlText).digest("hex");
 
   // step 1: parse (throws on syntax error — caller catches)

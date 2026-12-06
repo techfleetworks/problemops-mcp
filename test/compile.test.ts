@@ -44,6 +44,22 @@ test("closure reaches every ordered pair (40*39 = 1560)", () => {
   assert.equal(m.counts.closurePairs, m.counts.objects * (m.counts.objects - 1));
 });
 
+test("build is line-ending independent (CRLF input == LF input)", () => {
+  // the data-drift gate compares committed data (built on one OS) to a fresh
+  // build (possibly another OS); the sourceHash and every file must match.
+  const lf = build(TTL.replace(/\r\n/g, "\n")).files!;
+  const crlf = build(TTL.replace(/\r\n/g, "\n").replace(/\n/g, "\r\n")).files!;
+  for (const k of Object.keys(lf)) {
+    if (k === "manifest.json") {
+      const a: any = structuredClone(lf[k]); const b: any = structuredClone(crlf[k]);
+      delete a.builtAt; delete b.builtAt;
+      assert.equal(JSON.stringify(a), JSON.stringify(b), "manifest (incl. sourceHash) differs by line ending");
+    } else {
+      assert.equal(JSON.stringify(lf[k]), JSON.stringify(crlf[k]), `${k} differs by line ending`);
+    }
+  }
+});
+
 test("build is deterministic (byte-identical except builtAt)", () => {
   const a = build(TTL).files!;
   const b = build(TTL).files!;
