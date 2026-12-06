@@ -304,7 +304,7 @@
       ],
       "predicateChain": [
         "checkAgainst",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "Acceptance criteria check that the goal is actually met. A KPI is the number that tells you a goal was met."
@@ -407,7 +407,7 @@
       ],
       "predicateChain": [
         "checkAgainst",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -1001,7 +1001,7 @@
       "predicateChain": [
         "annotates",
         "demonstrates",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "An annotation annotates a prototype. A prototype demonstrates how the outcome is reached. A KPI is the number that tells you a goal was met."
@@ -1112,7 +1112,7 @@
       "predicateChain": [
         "annotates",
         "demonstrates",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -1151,7 +1151,7 @@
       "predicateChain": [
         "annotates",
         "demonstrates",
-        "isShownBy"
+        "isAchievementShownBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "An annotation annotates a prototype. A prototype demonstrates how the outcome is reached. The result shows whether the goal was reached."
@@ -1394,7 +1394,7 @@
         "annotates",
         "demonstrates",
         "isPursuedIn",
-        "delivers"
+        "yields"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "An annotation annotates a prototype. A prototype demonstrates how the outcome is reached. A goal is chased inside a specific situation. Solving an aspect delivers value to the audience."
@@ -1702,7 +1702,7 @@
       ],
       "predicateChain": [
         "isWhereOf",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A goal is chased inside a specific situation. A KPI is the number that tells you a goal was met."
@@ -1805,7 +1805,7 @@
       ],
       "predicateChain": [
         "isWhereOf",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -2063,7 +2063,7 @@
         "value-outcomes"
       ],
       "predicateChain": [
-        "delivers"
+        "yields"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "Solving an aspect delivers value to the audience."
@@ -2379,7 +2379,7 @@
       ],
       "predicateChain": [
         "isMadeAbout",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "We make assumptions about what goal the audience really has. A KPI is the number that tells you a goal was met."
@@ -2478,7 +2478,7 @@
       ],
       "predicateChain": [
         "isMadeAbout",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -2513,7 +2513,7 @@
       ],
       "predicateChain": [
         "isMadeAbout",
-        "isShownBy"
+        "isAchievementShownBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "We make assumptions about what goal the audience really has. The result shows whether the goal was reached."
@@ -2748,7 +2748,7 @@
       ],
       "predicateChain": [
         "isMadeAbout",
-        "delivers"
+        "yields"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "We make unproven assumptions about an aspect. Solving an aspect delivers value to the audience."
@@ -3054,7 +3054,7 @@
       ],
       "predicateChain": [
         "holds",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "one-to-many",
       "plainEnglish": "An audience holds goals, the outcomes it wants. A KPI is the number that tells you a goal was met."
@@ -3155,7 +3155,7 @@
       ],
       "predicateChain": [
         "holds",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -3881,7 +3881,7 @@
       "predicateChain": [
         "isRankedBy",
         "rank",
-        "isShownBy"
+        "isResolutionShownBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "The backlog's order is set by the priorities. Priorities decide which problems to solve first. The result shows whether the problem was solved."
@@ -4065,7 +4065,7 @@
         "lists",
         "realizes",
         "ships",
-        "incurs"
+        "bears"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "The backlog holds every epic of work, ranked. A release scope is realized by the epics in it; its links to features and tasks derive through those epics. A release ships the actual solutions. Every solution has a trade-off, something given up."
@@ -5191,7 +5191,7 @@
         "isCarriedIn",
         "carries",
         "checkAgainst",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A task carries its BDD scenarios. A task carries its acceptance criteria. Acceptance criteria check that the goal is actually met. A KPI is the number that tells you a goal was met."
@@ -5310,7 +5310,7 @@
         "isCarriedIn",
         "carries",
         "checkAgainst",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -6653,7 +6653,7 @@
       "predicateChain": [
         "isEntailedBy",
         "isWhereOf",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "An aspect carries the consequences the audience fears. A goal is chased inside a specific situation. A KPI is the number that tells you a goal was met."
@@ -6764,7 +6764,7 @@
       "predicateChain": [
         "isEntailedBy",
         "isWhereOf",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -7028,7 +7028,7 @@
       ],
       "predicateChain": [
         "isEntailedBy",
-        "delivers"
+        "yields"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "An aspect carries the consequences the audience fears. Solving an aspect delivers value to the audience."
@@ -7047,7 +7047,7 @@
       "predicateChain": [
         "incurredToDeliver",
         "delivers",
-        "bounds"
+        "limits"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "Costs are incurred to deliver a release scope. A release delivers the committed scope. Acceptance criteria stay inside the committed scope."
@@ -7694,7 +7694,7 @@
       "predicateChain": [
         "incurredToDeliver",
         "ships",
-        "incurs"
+        "bears"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "Costs are incurred to deliver a release scope. A release ships the actual solutions. Every solution has a trade-off, something given up."
@@ -8079,7 +8079,7 @@
       "predicateChain": [
         "isTheMomentOf",
         "isWhereOf",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "An aspect happens at a specific moment in the customer journey. A goal is chased inside a specific situation. A KPI is the number that tells you a goal was met."
@@ -8192,7 +8192,7 @@
       "predicateChain": [
         "isTheMomentOf",
         "isWhereOf",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -8227,7 +8227,7 @@
       ],
       "predicateChain": [
         "isPartOf",
-        "isShownBy"
+        "isResolutionShownBy"
       ],
       "composedCardinality": "one-to-many",
       "plainEnglish": "The moment it happens is part of the formal problem statement. The result shows whether the problem was solved."
@@ -8470,7 +8470,7 @@
       ],
       "predicateChain": [
         "isTheMomentOf",
-        "delivers"
+        "yields"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "An aspect happens at a specific moment in the customer journey. Solving an aspect delivers value to the audience."
@@ -8778,7 +8778,7 @@
       ],
       "predicateChain": [
         "selects",
-        "isShownBy",
+        "isResolutionShownBy",
         "leadsTo"
       ],
       "composedCardinality": "many-to-many",
@@ -8798,7 +8798,7 @@
       "predicateChain": [
         "updates",
         "isMadeAbout",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A decision is revisited as assumptions are proven or broken. We make assumptions about what goal the audience really has. A KPI is the number that tells you a goal was met."
@@ -8907,7 +8907,7 @@
       "predicateChain": [
         "updates",
         "isMadeAbout",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -8942,7 +8942,7 @@
       ],
       "predicateChain": [
         "selects",
-        "isShownBy"
+        "isResolutionShownBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A decision is the team agreeing which problem to take on. The result shows whether the problem was solved."
@@ -9835,7 +9835,7 @@
       "predicateChain": [
         "realizes",
         "ships",
-        "incurs"
+        "bears"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A release scope is realized by the epics in it; its links to features and tasks derive through those epics. A release ships the actual solutions. Every solution has a trade-off, something given up."
@@ -10216,7 +10216,7 @@
       "predicateChain": [
         "carries",
         "expresses",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A feature carries a feature-level user story. A user story captures the goal from the person's view. A KPI is the number that tells you a goal was met."
@@ -10883,7 +10883,7 @@
         "impact"
       ],
       "predicateChain": [
-        "isShownBy",
+        "isResolutionShownBy",
         "leadsTo"
       ],
       "composedCardinality": "one-to-many",
@@ -10936,7 +10936,7 @@
         "need"
       ],
       "predicateChain": [
-        "isShownBy",
+        "isResolutionShownBy",
         "showsWhetherItMet"
       ],
       "composedCardinality": "many-to-many",
@@ -11037,7 +11037,7 @@
         "result"
       ],
       "predicateChain": [
-        "isShownBy"
+        "isResolutionShownBy"
       ],
       "composedCardinality": "one-to-many",
       "plainEnglish": "The result shows whether the problem was solved."
@@ -11560,7 +11560,7 @@
         "kpis"
       ],
       "predicateChain": [
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "one-to-many",
       "plainEnglish": "A KPI is the number that tells you a goal was met."
@@ -11655,7 +11655,7 @@
         "release-tracking"
       ],
       "predicateChain": [
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -11686,7 +11686,7 @@
         "result"
       ],
       "predicateChain": [
-        "isShownBy"
+        "isAchievementShownBy"
       ],
       "composedCardinality": "one-to-many",
       "plainEnglish": "The result shows whether the goal was reached."
@@ -11903,7 +11903,7 @@
       ],
       "predicateChain": [
         "isPursuedIn",
-        "delivers"
+        "yields"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A goal is chased inside a specific situation. Solving an aspect delivers value to the audience."
@@ -12937,7 +12937,7 @@
         "impact"
       ],
       "predicateChain": [
-        "measures",
+        "judges",
         "leadsTo"
       ],
       "composedCardinality": "many-to-many",
@@ -13070,7 +13070,7 @@
         "result"
       ],
       "predicateChain": [
-        "measures"
+        "judges"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "You judge the result against the KPIs you set."
@@ -13656,7 +13656,7 @@
       ],
       "predicateChain": [
         "drive",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "one-to-many",
       "plainEnglish": "A goal is the concrete answer to a motivation. A KPI is the number that tells you a goal was met."
@@ -13746,7 +13746,7 @@
       ],
       "predicateChain": [
         "drive",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -14301,7 +14301,7 @@
         "formal-problem-statement"
       ],
       "predicateChain": [
-        "isShownBy",
+        "isMetShownBy",
         "showsWhetherItSolved"
       ],
       "composedCardinality": "many-to-many",
@@ -14351,7 +14351,7 @@
       ],
       "predicateChain": [
         "isRequiredFor",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A need is a quality (an adjective, like Speed or Accuracy) that must be in place to reach a goal. A KPI is the number that tells you a goal was met."
@@ -14437,7 +14437,7 @@
       ],
       "predicateChain": [
         "isRequiredFor",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -14470,7 +14470,7 @@
         "result"
       ],
       "predicateChain": [
-        "isShownBy"
+        "isMetShownBy"
       ],
       "composedCardinality": "one-to-many",
       "plainEnglish": "The result shows whether the need was met."
@@ -15010,7 +15010,7 @@
       ],
       "predicateChain": [
         "rank",
-        "isShownBy",
+        "isResolutionShownBy",
         "leadsTo"
       ],
       "composedCardinality": "one-to-many",
@@ -15030,7 +15030,7 @@
       "predicateChain": [
         "rank",
         "isMadeAbout",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "Priorities rank assumptions by how risky and uncertain they are. We make assumptions about what goal the audience really has. A KPI is the number that tells you a goal was met."
@@ -15124,7 +15124,7 @@
       "predicateChain": [
         "rank",
         "isMadeAbout",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -15159,7 +15159,7 @@
       ],
       "predicateChain": [
         "rank",
-        "isShownBy"
+        "isResolutionShownBy"
       ],
       "composedCardinality": "one-to-many",
       "plainEnglish": "Priorities decide which problems to solve first. The result shows whether the problem was solved."
@@ -15729,7 +15729,7 @@
       ],
       "predicateChain": [
         "demonstrates",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A prototype demonstrates how the outcome is reached. A KPI is the number that tells you a goal was met."
@@ -15817,7 +15817,7 @@
       ],
       "predicateChain": [
         "demonstrates",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -15852,7 +15852,7 @@
       ],
       "predicateChain": [
         "demonstrates",
-        "isShownBy"
+        "isAchievementShownBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A prototype demonstrates how the outcome is reached. The result shows whether the goal was reached."
@@ -16079,7 +16079,7 @@
       "predicateChain": [
         "demonstrates",
         "isPursuedIn",
-        "delivers"
+        "yields"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A prototype demonstrates how the outcome is reached. A goal is chased inside a specific situation. Solving an aspect delivers value to the audience."
@@ -16096,7 +16096,7 @@
       ],
       "predicateChain": [
         "delivers",
-        "bounds"
+        "limits"
       ],
       "composedCardinality": "one-to-many",
       "plainEnglish": "A release delivers the committed scope. Acceptance criteria stay inside the committed scope."
@@ -16709,7 +16709,7 @@
       ],
       "predicateChain": [
         "ships",
-        "incurs"
+        "bears"
       ],
       "composedCardinality": "one-to-many",
       "plainEnglish": "A release ships the actual solutions. Every solution has a trade-off, something given up."
@@ -17109,7 +17109,7 @@
       ],
       "predicateChain": [
         "monitors",
-        "measures",
+        "judges",
         "leadsTo"
       ],
       "composedCardinality": "many-to-many",
@@ -17252,7 +17252,7 @@
       ],
       "predicateChain": [
         "monitors",
-        "measures"
+        "judges"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "Release tracking watches the KPIs as work ships. You judge the result against the KPIs you set."
@@ -19551,7 +19551,7 @@
         "forecasts",
         "realizes",
         "ships",
-        "incurs"
+        "bears"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "The roadmap forecasts when each epic lands. A release scope is realized by the epics in it; its links to features and tasks derive through those epics. A release ships the actual solutions. Every solution has a trade-off, something given up."
@@ -19953,7 +19953,7 @@
       "predicateChain": [
         "roots",
         "isWhereOf",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "Each aspect has a root: the end of the 5 whys, the deepest reason it is a problem. A goal is chased inside a specific situation. A KPI is the number that tells you a goal was met."
@@ -20066,7 +20066,7 @@
       "predicateChain": [
         "roots",
         "isWhereOf",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -20101,7 +20101,7 @@
       ],
       "predicateChain": [
         "isPartOf",
-        "isShownBy"
+        "isResolutionShownBy"
       ],
       "composedCardinality": "one-to-many",
       "plainEnglish": "The root is one piece of the formal problem statement. The result shows whether the problem was solved."
@@ -20327,7 +20327,7 @@
       ],
       "predicateChain": [
         "roots",
-        "delivers"
+        "yields"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "Each aspect has a root: the end of the 5 whys, the deepest reason it is a problem. Solving an aspect delivers value to the audience."
@@ -20342,7 +20342,7 @@
         "acceptance-criteria"
       ],
       "predicateChain": [
-        "bounds"
+        "limits"
       ],
       "composedCardinality": "one-to-many",
       "plainEnglish": "Acceptance criteria stay inside the committed scope."
@@ -20359,7 +20359,7 @@
         "annotation"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "isCarriedIn",
         "carries"
       ],
@@ -20395,7 +20395,7 @@
         "assumption"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "checkAgainst",
         "isQuestionedBy"
       ],
@@ -20431,7 +20431,7 @@
         "backlog"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "isCarriedIn",
         "isListedIn"
       ],
@@ -20467,7 +20467,7 @@
         "bdd-scenario"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "isCarriedIn",
         "carries"
       ],
@@ -20505,7 +20505,7 @@
         "consequences-to-avoid"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "deriveFrom",
         "avoids"
       ],
@@ -20592,7 +20592,7 @@
         "feature"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "isCarriedIn",
         "belongsTo"
       ],
@@ -20625,7 +20625,7 @@
         "goal"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "checkAgainst"
       ],
       "composedCardinality": "many-to-many",
@@ -20660,9 +20660,9 @@
         "kpis"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "checkAgainst",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "Acceptance criteria stay inside the committed scope. Acceptance criteria check that the goal is actually met. A KPI is the number that tells you a goal was met."
@@ -20679,7 +20679,7 @@
         "motivations"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "checkAgainst",
         "answers"
       ],
@@ -20698,7 +20698,7 @@
         "need"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "checkAgainst",
         "requires"
       ],
@@ -20734,7 +20734,7 @@
         "prototype"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "checkAgainst",
         "isDemonstratedBy"
       ],
@@ -20801,7 +20801,7 @@
         "result"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "confirms"
       ],
       "composedCardinality": "one-to-many",
@@ -20873,7 +20873,7 @@
         "solution"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "accept"
       ],
       "composedCardinality": "many-to-many",
@@ -20922,7 +20922,7 @@
         "task"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "isCarriedIn"
       ],
       "composedCardinality": "many-to-many",
@@ -20940,7 +20940,7 @@
         "task-flow"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "isCarriedIn",
         "carries"
       ],
@@ -20976,7 +20976,7 @@
         "use-case-scenario"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "isCarriedIn",
         "carries"
       ],
@@ -20994,7 +20994,7 @@
         "user-story"
       ],
       "predicateChain": [
-        "bounds",
+        "limits",
         "deriveFrom"
       ],
       "composedCardinality": "many-to-many",
@@ -21367,7 +21367,7 @@
       "predicateChain": [
         "divides",
         "holds",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A segmentation divides one audience into trait-based groups. An audience holds goals, the outcomes it wants. A KPI is the number that tells you a goal was met."
@@ -21480,7 +21480,7 @@
       "predicateChain": [
         "divides",
         "holds",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -22064,7 +22064,7 @@
       ],
       "predicateChain": [
         "achieves",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A solution is meant to achieve the goal. A KPI is the number that tells you a goal was met."
@@ -22347,7 +22347,7 @@
         "trade-off"
       ],
       "predicateChain": [
-        "incurs"
+        "bears"
       ],
       "composedCardinality": "one-to-many",
       "plainEnglish": "Every solution has a trade-off, something given up."
@@ -22398,7 +22398,7 @@
       ],
       "predicateChain": [
         "solves",
-        "delivers"
+        "yields"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A solution is how we fix the aspect. Solving an aspect delivers value to the audience."
@@ -22743,7 +22743,7 @@
       "predicateChain": [
         "tells",
         "isWhereOf",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A story says why the aspect matters, in the audience's words. A goal is chased inside a specific situation. A KPI is the number that tells you a goal was met."
@@ -22856,7 +22856,7 @@
       "predicateChain": [
         "tells",
         "isWhereOf",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -22891,7 +22891,7 @@
       ],
       "predicateChain": [
         "isPartOf",
-        "isShownBy"
+        "isResolutionShownBy"
       ],
       "composedCardinality": "one-to-many",
       "plainEnglish": "The audience's story is part of the formal problem statement. The result shows whether the problem was solved."
@@ -23117,7 +23117,7 @@
       ],
       "predicateChain": [
         "tells",
-        "delivers"
+        "yields"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A story says why the aspect matters, in the audience's words. Solving an aspect delivers value to the audience."
@@ -23273,7 +23273,7 @@
         "competitive-advantage"
       ],
       "predicateChain": [
-        "isCommittedIn",
+        "isCommittedToBy",
         "claims"
       ],
       "composedCardinality": "many-to-many",
@@ -23307,7 +23307,7 @@
         "costs"
       ],
       "predicateChain": [
-        "isCommittedIn",
+        "isCommittedToBy",
         "budgets"
       ],
       "composedCardinality": "many-to-many",
@@ -23448,7 +23448,7 @@
       ],
       "predicateChain": [
         "pursues",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A future use case aims at a goal. A KPI is the number that tells you a goal was met."
@@ -23530,7 +23530,7 @@
         "release-scope"
       ],
       "predicateChain": [
-        "isCommittedIn",
+        "isCommittedToBy",
         "isBrokenDownBy"
       ],
       "composedCardinality": "many-to-one",
@@ -23549,7 +23549,7 @@
       ],
       "predicateChain": [
         "pursues",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -23565,7 +23565,7 @@
         "release-vision"
       ],
       "predicateChain": [
-        "isCommittedIn"
+        "isCommittedToBy"
       ],
       "composedCardinality": "many-to-one",
       "plainEnglish": "The vision commits to the future use cases it will support."
@@ -23582,7 +23582,7 @@
       ],
       "predicateChain": [
         "pursues",
-        "isShownBy"
+        "isAchievementShownBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A future use case aims at a goal. The result shows whether the goal was reached."
@@ -23798,7 +23798,7 @@
       ],
       "predicateChain": [
         "resolves",
-        "delivers"
+        "yields"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A future use case is the new situation that fixes current aspects. Solving an aspect delivers value to the audience."
@@ -24173,7 +24173,7 @@
         "isCarriedIn",
         "carries",
         "checkAgainst",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A task carries its task flow. A task carries its acceptance criteria. Acceptance criteria check that the goal is actually met. A KPI is the number that tells you a goal was met."
@@ -24292,7 +24292,7 @@
         "isCarriedIn",
         "carries",
         "checkAgainst",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -24900,7 +24900,7 @@
       "predicateChain": [
         "carries",
         "checkAgainst",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A task carries its acceptance criteria. Acceptance criteria check that the goal is actually met. A KPI is the number that tells you a goal was met."
@@ -25007,7 +25007,7 @@
       "predicateChain": [
         "carries",
         "checkAgainst",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -25599,7 +25599,7 @@
       ],
       "predicateChain": [
         "reaches",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A trade-off is made to reach a goal. A KPI is the number that tells you a goal was met."
@@ -25702,7 +25702,7 @@
       ],
       "predicateChain": [
         "reaches",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -25737,7 +25737,7 @@
       ],
       "predicateChain": [
         "reaches",
-        "isShownBy"
+        "isAchievementShownBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A trade-off is made to reach a goal. The result shows whether the goal was reached."
@@ -26314,7 +26314,7 @@
       "predicateChain": [
         "isCoveredBy",
         "demonstrates",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A prototype covers its use case scenarios. A prototype demonstrates how the outcome is reached. A KPI is the number that tells you a goal was met."
@@ -26425,7 +26425,7 @@
       "predicateChain": [
         "isCoveredBy",
         "demonstrates",
-        "isMeasuredBy",
+        "isQuantifiedBy",
         "isMonitoredBy"
       ],
       "composedCardinality": "many-to-many",
@@ -26464,7 +26464,7 @@
       "predicateChain": [
         "isCoveredBy",
         "demonstrates",
-        "isShownBy"
+        "isAchievementShownBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A prototype covers its use case scenarios. A prototype demonstrates how the outcome is reached. The result shows whether the goal was reached."
@@ -26688,7 +26688,7 @@
         "isCoveredBy",
         "demonstrates",
         "isPursuedIn",
-        "delivers"
+        "yields"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A prototype covers its use case scenarios. A prototype demonstrates how the outcome is reached. A goal is chased inside a specific situation. Solving an aspect delivers value to the audience."
@@ -27009,7 +27009,7 @@
       ],
       "predicateChain": [
         "expresses",
-        "isMeasuredBy"
+        "isQuantifiedBy"
       ],
       "composedCardinality": "many-to-many",
       "plainEnglish": "A user story captures the goal from the person's view. A KPI is the number that tells you a goal was met."

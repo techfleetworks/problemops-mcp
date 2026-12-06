@@ -1,20 +1,12 @@
 {
   "edition": "v0.1.0-dev",
-  "builtAt": "2026-12-06T22:47:24.409Z",
+  "builtAt": "2026-12-06T23:07:26.728Z",
   "counts": {
     "objects": 40,
     "edges": 105,
     "closurePairs": 1560,
     "recipes": 10
   },
-  "sourceHash": "60e108f260a3a891097194e2f3c2d2cbcc473753860baf16d6ed0c88420ee0a1",
-  "warnings": [
-    "[5 predicate] bounds: is claimed as the inverse of 2 forwards (isBoundedBy, stayWithin); owl:inverseOf is a bijection, so these forwards are asserted equivalent",
-    "[5 predicate] delivers: is claimed as the inverse of 2 forwards (comeFromSolving, isDeliveredBy); owl:inverseOf is a bijection, so these forwards are asserted equivalent",
-    "[5 predicate] incurs: is claimed as the inverse of 2 forwards (incurredToDeliver, isIncurredBy); owl:inverseOf is a bijection, so these forwards are asserted equivalent",
-    "[5 predicate] isCommittedIn: is claimed as the inverse of 2 forwards (commits, commitsTo); owl:inverseOf is a bijection, so these forwards are asserted equivalent",
-    "[5 predicate] isMeasuredBy: is claimed as the inverse of 2 forwards (measure, measures); owl:inverseOf is a bijection, so these forwards are asserted equivalent",
-    "[5 predicate] measures: is claimed as the inverse of 2 forwards (isMeasuredAgainst, isMeasuredBy); owl:inverseOf is a bijection, so these forwards are asserted equivalent",
-    "[5 predicate] isShownBy: is claimed as the inverse of 4 forwards (shows, showsWhetherItAchieved, showsWhetherItMet, showsWhetherItSolved); owl:inverseOf is a bijection, so these forwards are asserted equivalent"
-  ]
+  "sourceHash": "60978b04855c4098a03ea1d20ebb696fbfdbabd6a0dcdde1be4204e1caca2da9",
+  "warnings": []
 }

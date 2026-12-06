@@ -46,7 +46,7 @@
       "predicate": "stayWithin",
       "predicateLabel": "stay within",
       "object": "scope-of-outcomes",
-      "inverse": "bounds",
+      "inverse": "limits",
       "cardinality": "many-to-one",
       "plainEnglish": "Acceptance criteria stay inside the committed scope.",
       "workedExample": "They don't test loyalty features that are out of Release 1's scope."
@@ -426,7 +426,7 @@
       "predicate": "measure",
       "predicateLabel": "measure",
       "object": "goal",
-      "inverse": "isMeasuredBy",
+      "inverse": "isQuantifiedBy",
       "cardinality": "many-to-one",
       "plainEnglish": "A KPI is the number that tells you a goal was met.",
       "workedExample": "The goal 'start the workday alert and ready' is tracked by proxy KPIs like average wait time and repeat visits."
@@ -586,7 +586,7 @@
       "predicate": "commitsTo",
       "predicateLabel": "commits to",
       "object": "supported-future-use-case",
-      "inverse": "isCommittedIn",
+      "inverse": "isCommittedToBy",
       "cardinality": "one-to-many",
       "plainEnglish": "The vision commits to the future use cases it will support.",
       "workedExample": "The vision commits to a commuter pre-ordering and grabbing from a shelf."
@@ -676,7 +676,7 @@
       "predicate": "isMeasuredAgainst",
       "predicateLabel": "is measured against",
       "object": "kpis",
-      "inverse": "measures",
+      "inverse": "judges",
       "cardinality": "many-to-many",
       "plainEnglish": "You judge the result against the KPIs you set.",
       "workedExample": "4 minutes is read against the 'under 3 minutes' target."
@@ -696,7 +696,7 @@
       "predicate": "showsWhetherItAchieved",
       "predicateLabel": "shows whether it achieved",
       "object": "goal",
-      "inverse": "isShownBy",
+      "inverse": "isAchievementShownBy",
       "cardinality": "many-to-one",
       "plainEnglish": "The result shows whether the goal was reached.",
       "workedExample": "The result shows whether commuters actually started the day alert and ready."
@@ -706,7 +706,7 @@
       "predicate": "showsWhetherItMet",
       "predicateLabel": "shows whether it met",
       "object": "need",
-      "inverse": "isShownBy",
+      "inverse": "isMetShownBy",
       "cardinality": "many-to-one",
       "plainEnglish": "The result shows whether the need was met.",
       "workedExample": "It shows ordering got faster but not instant."
@@ -716,7 +716,7 @@
       "predicate": "showsWhetherItSolved",
       "predicateLabel": "shows whether it solved",
       "object": "formal-problem-statement",
-      "inverse": "isShownBy",
+      "inverse": "isResolutionShownBy",
       "cardinality": "many-to-one",
       "plainEnglish": "The result shows whether the problem was solved.",
       "workedExample": "It shows the morning-rush problem eased but is not gone."
@@ -956,7 +956,7 @@
       "predicate": "isIncurredBy",
       "predicateLabel": "is incurred by",
       "object": "solution",
-      "inverse": "incurs",
+      "inverse": "bears",
       "cardinality": "many-to-one",
       "plainEnglish": "Every solution has a trade-off, something given up.",
       "workedExample": "Pre-order's trade-off: buying a tablet and staffing a pickup shelf."
@@ -1036,7 +1036,7 @@
       "predicate": "comeFromSolving",
       "predicateLabel": "come from solving",
       "object": "aspect",
-      "inverse": "delivers",
+      "inverse": "yields",
       "cardinality": "many-to-many",
       "plainEnglish": "Solving an aspect delivers value to the audience.",
       "workedExample": "Fixing the line delivers 'commuters get coffee and still make their train'."
