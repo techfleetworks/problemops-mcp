@@ -65,9 +65,11 @@ export function buildArtifacts(ttlTextRaw: string, edition: string): BuildResult
     if (!g.isRelationship.has(e.predicate)) violations.push({ step: "5 predicate", subject: e.predicate, message: "is not a subPropertyOf po:relatesTo" });
     if (!e.inverse) warnings.push({ step: "5 predicate", subject: e.predicate, message: "declares no inverse" });
   }
+  // owl:inverseOf is a bijection: an inverse verb claimed by more than one forward
+  // asserts those forwards equivalent. This is a build-failing violation (ADR 0002).
   for (const [inv, forwards] of inverseClaims) {
     if (forwards.size > 1 && g.isRelationship.has(inv))
-      warnings.push({ step: "5 predicate", subject: inv, message: `is claimed as the inverse of ${forwards.size} forwards (${[...forwards].sort().join(", ")}); owl:inverseOf is a bijection, so these forwards are asserted equivalent` });
+      violations.push({ step: "5 predicate", subject: inv, message: `is the inverse of ${forwards.size} forwards (${[...forwards].sort().join(", ")}); owl:inverseOf is a bijection, so each forward needs its own inverse` });
   }
 
   // step 7: recipe + slot integrity, incl. R1/R2/R3

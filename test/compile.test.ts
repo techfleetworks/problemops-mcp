@@ -124,6 +124,16 @@ test("step 4: an edge with an invalid cardinality is rejected", () => {
   assert.ok(steps(r).some((s) => s.startsWith("4")), "edge-integrity guard did not fire");
 });
 
+// ---------- step 5: an overloaded inverse (one verb, two forwards) must fail ----------
+test("step 5: two forwards sharing one inverse is rejected", () => {
+  // point stayWithin's inverse back at bounds, which isBoundedBy already owns
+  const bad = mutate("po:stayWithin owl:inverseOf po:limits .",
+                     "po:stayWithin owl:inverseOf po:bounds .");
+  const r = build(bad);
+  assert.equal(r.files, null);
+  assert.ok(steps(r).some((s) => s.startsWith("5")), "overloaded-inverse guard did not fire");
+});
+
 // ---------- step 7e: a buildOrder that is not a permutation of the atoms must fail ----------
 test("step 7e: a buildOrder missing an atom slot is rejected", () => {
   const bad = mutate('po:buildOrder ( "audience" "aspect" "root" "customer_experience" "story" ) .',

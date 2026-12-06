@@ -194,6 +194,18 @@ po:updates a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "
 po:visualizes a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "visualizes" .
 po:wantsToAvoid a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "wants to avoid" .
 
+# Distinct inverse predicates introduced to split overloaded inverses so every
+# property has exactly one inverse (ADR 0002). Inverse-only (not used on edges).
+po:bears a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "bears" .
+po:isAchievementShownBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is achievement shown by" .
+po:isCommittedToBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is committed to by" .
+po:isMetShownBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is met shown by" .
+po:isQuantifiedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is quantified by" .
+po:isResolutionShownBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is resolution shown by" .
+po:judges a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "judges" .
+po:limits a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "limits" .
+po:yields a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "yields" .
+
 po:accept owl:inverseOf po:isAcceptedBy .
 po:accrueTo owl:inverseOf po:receives .
 po:accruesTo owl:inverseOf po:feels .
@@ -209,9 +221,9 @@ po:carries owl:inverseOf po:isCarriedIn .
 po:changes owl:inverseOf po:isChangedFor .
 po:checkAgainst owl:inverseOf po:isCheckedBy .
 po:claims owl:inverseOf po:isClaimedBy .
-po:comeFromSolving owl:inverseOf po:delivers .
+po:comeFromSolving owl:inverseOf po:yields .
 po:commits owl:inverseOf po:isCommittedIn .
-po:commitsTo owl:inverseOf po:isCommittedIn .
+po:commitsTo owl:inverseOf po:isCommittedToBy .
 po:covers owl:inverseOf po:isCoveredBy .
 po:delivers owl:inverseOf po:isDeliveredBy .
 po:demonstrates owl:inverseOf po:isDemonstratedBy .
@@ -233,9 +245,9 @@ po:isBoundedBy owl:inverseOf po:bounds .
 po:isConfirmedBy owl:inverseOf po:confirms .
 po:isDeliveredBySolving owl:inverseOf po:deliversTheValue .
 po:isFor owl:inverseOf po:hasReleaseVision .
-po:isIncurredBy owl:inverseOf po:incurs .
+po:isIncurredBy owl:inverseOf po:bears .
 po:isMadeAbout owl:inverseOf po:isQuestionedBy .
-po:isMeasuredAgainst owl:inverseOf po:measures .
+po:isMeasuredAgainst owl:inverseOf po:judges .
 po:isMeasuredBy owl:inverseOf po:measures .
 po:isPartOf owl:inverseOf po:includes .
 po:isProducedBy owl:inverseOf po:produces .
@@ -247,7 +259,7 @@ po:isRootedIn owl:inverseOf po:roots .
 po:isToldBy owl:inverseOf po:tells .
 po:justifiedBy owl:inverseOf po:justifies .
 po:lists owl:inverseOf po:isListedIn .
-po:measure owl:inverseOf po:isMeasuredBy .
+po:measure owl:inverseOf po:isQuantifiedBy .
 po:meets owl:inverseOf po:isMetBy .
 po:monitors owl:inverseOf po:isMonitoredBy .
 po:names owl:inverseOf po:isNamedBy .
@@ -265,12 +277,12 @@ po:serves owl:inverseOf po:isServedBy .
 po:sets owl:inverseOf po:isSetBy .
 po:ships owl:inverseOf po:isShippedIn .
 po:shows owl:inverseOf po:isShownBy .
-po:showsWhetherItAchieved owl:inverseOf po:isShownBy .
-po:showsWhetherItMet owl:inverseOf po:isShownBy .
-po:showsWhetherItSolved owl:inverseOf po:isShownBy .
+po:showsWhetherItAchieved owl:inverseOf po:isAchievementShownBy .
+po:showsWhetherItMet owl:inverseOf po:isMetShownBy .
+po:showsWhetherItSolved owl:inverseOf po:isResolutionShownBy .
 po:solves owl:inverseOf po:isSolvedBy .
 po:states owl:inverseOf po:isStatedIn .
-po:stayWithin owl:inverseOf po:bounds .
+po:stayWithin owl:inverseOf po:limits .
 po:targets owl:inverseOf po:isTargetedBy .
 po:threaten owl:inverseOf po:isThreatenedBy .
 po:tracks owl:inverseOf po:isTrackedBy .
