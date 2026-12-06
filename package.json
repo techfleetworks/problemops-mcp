@@ -1,0 +1,28 @@
+{
+  "name": "problemops-mcp",
+  "version": "0.1.0",
+  "description": "The machine-readable ProblemOps ontology and the compile step that turns it into runtime lookup files.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsx scripts/compile.ts --in ontology --out data",
+    "build:dev": "tsx scripts/compile.ts --in ontology --out data --edition v0.1.0-dev",
+    "test": "tsx --test test/compile.test.ts",
+    "typecheck": "tsc --noEmit",
+    "shacl": "python scripts/shacl_validate.py",
+    "verify:data": "tsx scripts/verify-data.ts",
+    "check": "npm run shacl && npm run test && npm run verify:data"
+  },
+  "devDependencies": {
+    "@types/n3": "^1.26.6",
+    "@types/node": "^22.20.7",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "n3": "^2.13.12"
+  }
+}

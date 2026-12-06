@@ -1,0 +1,1055 @@
+{
+  "edition": "v0.1.0-dev",
+  "edges": [
+    {
+      "subject": "acceptance-criteria",
+      "predicate": "accept",
+      "predicateLabel": "accept",
+      "object": "solution",
+      "inverse": "isAcceptedBy",
+      "cardinality": "many-to-one",
+      "plainEnglish": "Acceptance criteria are the checks a solution must pass to be done.",
+      "workedExample": "Pre-order is accepted only if a commuter can order and pay in 30 seconds."
+    },
+    {
+      "subject": "acceptance-criteria",
+      "predicate": "checkAgainst",
+      "predicateLabel": "check against",
+      "object": "formal-problem-statement",
+      "inverse": "isCheckedBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "Acceptance criteria stay tied to the problem being solved.",
+      "workedExample": "They reference the morning-rush problem so the test stays honest."
+    },
+    {
+      "subject": "acceptance-criteria",
+      "predicate": "checkAgainst",
+      "predicateLabel": "check against",
+      "object": "goal",
+      "inverse": "isCheckedBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "Acceptance criteria check that the goal is actually met.",
+      "workedExample": "They check whether the solution helps commuters start the day alert and ready."
+    },
+    {
+      "subject": "acceptance-criteria",
+      "predicate": "deriveFrom",
+      "predicateLabel": "derive from",
+      "object": "user-story",
+      "inverse": "drives",
+      "cardinality": "many-to-one",
+      "plainEnglish": "Acceptance criteria come from the user story they test.",
+      "workedExample": "They come from the 'grab a ready coffee' commuter story."
+    },
+    {
+      "subject": "acceptance-criteria",
+      "predicate": "stayWithin",
+      "predicateLabel": "stay within",
+      "object": "scope-of-outcomes",
+      "inverse": "bounds",
+      "cardinality": "many-to-one",
+      "plainEnglish": "Acceptance criteria stay inside the committed scope.",
+      "workedExample": "They don't test loyalty features that are out of Release 1's scope."
+    },
+    {
+      "subject": "annotation",
+      "predicate": "annotates",
+      "predicateLabel": "annotates",
+      "object": "prototype",
+      "inverse": "isAnnotatedBy",
+      "cardinality": "many-to-one",
+      "plainEnglish": "An annotation annotates a prototype.",
+      "workedExample": "The disabled-button note annotates the checkout mockup."
+    },
+    {
+      "subject": "annotation",
+      "predicate": "annotates",
+      "predicateLabel": "annotates",
+      "object": "task",
+      "inverse": "isAnnotatedBy",
+      "cardinality": "many-to-one",
+      "plainEnglish": "An annotation can annotate a task directly.",
+      "workedExample": "A note on the payments task flags secure card handling."
+    },
+    {
+      "subject": "aspect",
+      "predicate": "entails",
+      "predicateLabel": "entails",
+      "object": "consequences-to-avoid",
+      "inverse": "isEntailedBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "An aspect carries the consequences the audience fears.",
+      "workedExample": "The line carries real harms: being late, getting in trouble, risking the job."
+    },
+    {
+      "subject": "aspect",
+      "predicate": "isPartOf",
+      "predicateLabel": "is part of",
+      "object": "formal-problem-statement",
+      "inverse": "includes",
+      "cardinality": "one-to-one",
+      "plainEnglish": "The aspect is the core of its formal problem statement.",
+      "workedExample": "The 8am line becomes the aspect inside the written problem."
+    },
+    {
+      "subject": "aspect",
+      "predicate": "isRootedIn",
+      "predicateLabel": "is rooted in",
+      "object": "root-of-the-problem",
+      "inverse": "roots",
+      "cardinality": "one-to-one",
+      "plainEnglish": "Each aspect has a root: the end of the 5 whys, the deepest reason it is a problem.",
+      "workedExample": "Five whys: hand-made drinks cause a 40-minute wait, which makes commuters late, which risks their job, which threatens their livelihood. The root is that livelihood risk."
+    },
+    {
+      "subject": "aspect",
+      "predicate": "isToldBy",
+      "predicateLabel": "is told by",
+      "object": "story-of-the-problem",
+      "inverse": "tells",
+      "cardinality": "one-to-one",
+      "plainEnglish": "A story says why the aspect matters, in the audience's words.",
+      "workedExample": "A commuter says, 'I skip Brew & Bean so I don't risk my train.'"
+    },
+    {
+      "subject": "aspect",
+      "predicate": "occursDuring",
+      "predicateLabel": "occurs during",
+      "object": "customer-experience-of-the-problem",
+      "inverse": "isTheMomentOf",
+      "cardinality": "one-to-one",
+      "plainEnglish": "An aspect happens at a specific moment in the customer journey.",
+      "workedExample": "The line hits right at order-and-pay, between walking in and getting coffee."
+    },
+    {
+      "subject": "assumption",
+      "predicate": "isMadeAbout",
+      "predicateLabel": "is made about",
+      "object": "aspect",
+      "inverse": "isQuestionedBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "We make unproven assumptions about an aspect.",
+      "workedExample": "We assume the line, not prices, is why commuters leave. That is a guess."
+    },
+    {
+      "subject": "assumption",
+      "predicate": "isMadeAbout",
+      "predicateLabel": "is made about",
+      "object": "goal",
+      "inverse": "isQuestionedBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "We make assumptions about what goal the audience really has.",
+      "workedExample": "We assume the goal is to be alert and ready, not to enjoy a fancier drink."
+    },
+    {
+      "subject": "assumption",
+      "predicate": "isMadeAbout",
+      "predicateLabel": "is made about",
+      "object": "need",
+      "inverse": "isQuestionedBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "We make assumptions about what the audience needs.",
+      "workedExample": "We assume the real need is Speed, not Affordability."
+    },
+    {
+      "subject": "assumption",
+      "predicate": "isMadeAbout",
+      "predicateLabel": "is made about",
+      "object": "solution",
+      "inverse": "isQuestionedBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "A solution itself is an assumption until tested.",
+      "workedExample": "We assume phone pre-order will actually cut the wait."
+    },
+    {
+      "subject": "audience",
+      "predicate": "expects",
+      "predicateLabel": "expects",
+      "object": "need",
+      "inverse": "isExpectedBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "An audience expects certain needs, qualities like Speed or Control, to be met.",
+      "workedExample": "Commuters expect Speed, a fast way to order and pay."
+    },
+    {
+      "subject": "audience",
+      "predicate": "experiences",
+      "predicateLabel": "experiences",
+      "object": "aspect",
+      "inverse": "isExperiencedBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "An audience runs into aspects, the situations that must change.",
+      "workedExample": "Commuters experience the 8am line that makes them late."
+    },
+    {
+      "subject": "audience",
+      "predicate": "hasMotivation",
+      "predicateLabel": "has motivation",
+      "object": "motivations",
+      "inverse": "motivates",
+      "cardinality": "one-to-many",
+      "plainEnglish": "A motivation is the deeper reason an audience acts, the larger purpose behind its goals.",
+      "workedExample": "Commuters are motivated to get to work on time, and to feed their caffeine habit."
+    },
+    {
+      "subject": "audience",
+      "predicate": "holds",
+      "predicateLabel": "holds",
+      "object": "goal",
+      "inverse": "isHeldBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "An audience holds goals, the outcomes it wants.",
+      "workedExample": "A commuter holds the goal of starting the workday alert and ready."
+    },
+    {
+      "subject": "audience",
+      "predicate": "wantsToAvoid",
+      "predicateLabel": "wants to avoid",
+      "object": "consequences-to-avoid",
+      "inverse": "areFearedBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "An audience wants to avoid certain consequences.",
+      "workedExample": "Commuters want to avoid being late, getting in trouble, and risking their job."
+    },
+    {
+      "subject": "backlog",
+      "predicate": "isRankedBy",
+      "predicateLabel": "is ranked by",
+      "object": "priorities",
+      "inverse": "ranks",
+      "cardinality": "many-to-one",
+      "plainEnglish": "The backlog's order is set by the priorities.",
+      "workedExample": "Faster ordering is ranked above loyalty by the priorities."
+    },
+    {
+      "subject": "backlog",
+      "predicate": "lists",
+      "predicateLabel": "lists",
+      "object": "epic",
+      "inverse": "isListedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "The backlog holds every epic of work, ranked.",
+      "workedExample": "Brew & Bean's backlog holds the faster-ordering, reliable-pickup, and loyalty epics."
+    },
+    {
+      "subject": "backlog",
+      "predicate": "lists",
+      "predicateLabel": "lists",
+      "object": "feature",
+      "inverse": "isListedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "The backlog also holds the features under its epics.",
+      "workedExample": "The backlog holds the phone-pre-order and pickup-shelf features."
+    },
+    {
+      "subject": "backlog",
+      "predicate": "lists",
+      "predicateLabel": "lists",
+      "object": "task",
+      "inverse": "isListedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "And the backlog holds the tasks under those features.",
+      "workedExample": "The backlog holds the order-screen, payments, and shelf-setup tasks."
+    },
+    {
+      "subject": "barriers-to-success",
+      "predicate": "block",
+      "predicateLabel": "block",
+      "object": "value-outcomes",
+      "inverse": "areBlockedBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "Barriers are what could stop the value happening.",
+      "workedExample": "No pre-order app and a tiny counter could block faster service."
+    },
+    {
+      "subject": "barriers-to-success",
+      "predicate": "threaten",
+      "predicateLabel": "threaten",
+      "object": "aspect",
+      "inverse": "isThreatenedBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "Barriers can stop a given aspect from being solved.",
+      "workedExample": "A cramped counter threatens any fix for the line."
+    },
+    {
+      "subject": "bdd-scenario",
+      "predicate": "derivesFrom",
+      "predicateLabel": "derives from",
+      "object": "use-case-scenario",
+      "inverse": "isDerivedInto",
+      "cardinality": "many-to-one",
+      "plainEnglish": "A BDD scenario derives from a use case scenario's paths.",
+      "workedExample": "The saved-card BDD scenario derives from the pay use case."
+    },
+    {
+      "subject": "costs",
+      "predicate": "incurredToDeliver",
+      "predicateLabel": "incurred to deliver",
+      "object": "release-scope",
+      "inverse": "incurs",
+      "cardinality": "many-to-one",
+      "plainEnglish": "Costs are incurred to deliver a release scope.",
+      "workedExample": "The tablet and staffing costs are incurred to deliver the pre-order release."
+    },
+    {
+      "subject": "customer-experience-of-the-problem",
+      "predicate": "isPartOf",
+      "predicateLabel": "is part of",
+      "object": "formal-problem-statement",
+      "inverse": "includes",
+      "cardinality": "one-to-one",
+      "plainEnglish": "The moment it happens is part of the formal problem statement.",
+      "workedExample": "At order-and-pay during the 8am rush is the when inside the statement."
+    },
+    {
+      "subject": "decision",
+      "predicate": "orders",
+      "predicateLabel": "orders",
+      "object": "priorities",
+      "inverse": "areOrderedBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "A decision sets what comes first and later.",
+      "workedExample": "They decide pre-order beats a loyalty program, setting the order."
+    },
+    {
+      "subject": "decision",
+      "predicate": "selects",
+      "predicateLabel": "selects",
+      "object": "formal-problem-statement",
+      "inverse": "isSelectedBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "A decision is the team agreeing which problem to take on.",
+      "workedExample": "Brew & Bean decides: yes, we solve the morning-rush problem now."
+    },
+    {
+      "subject": "decision",
+      "predicate": "updates",
+      "predicateLabel": "updates",
+      "object": "assumption",
+      "inverse": "informs",
+      "cardinality": "many-to-many",
+      "plainEnglish": "A decision is revisited as assumptions are proven or broken.",
+      "workedExample": "Learning that commuters will pre-order confirms the bet and the decision holds."
+    },
+    {
+      "subject": "epic",
+      "predicate": "carries",
+      "predicateLabel": "carries",
+      "object": "user-story",
+      "inverse": "isCarriedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "An epic carries an epic-level user story.",
+      "workedExample": "The faster-ordering epic carries 'As a commuter I want a faster morning so I keep my job.'"
+    },
+    {
+      "subject": "epic",
+      "predicate": "has",
+      "predicateLabel": "has",
+      "object": "feature",
+      "inverse": "belongsTo",
+      "cardinality": "one-to-many",
+      "plainEnglish": "An epic has many features.",
+      "workedExample": "The faster-ordering epic has phone pre-order and a pickup shelf."
+    },
+    {
+      "subject": "feature",
+      "predicate": "carries",
+      "predicateLabel": "carries",
+      "object": "user-story",
+      "inverse": "isCarriedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "A feature carries a feature-level user story.",
+      "workedExample": "Phone pre-order carries 'As a commuter I want to order from my phone so I skip the line.'"
+    },
+    {
+      "subject": "feature",
+      "predicate": "has",
+      "predicateLabel": "has",
+      "object": "task",
+      "inverse": "belongsTo",
+      "cardinality": "one-to-many",
+      "plainEnglish": "A feature has many tasks.",
+      "workedExample": "Phone pre-order has the order-screen, payments, and pickup-time tasks."
+    },
+    {
+      "subject": "goal",
+      "predicate": "answers",
+      "predicateLabel": "answers",
+      "object": "motivations",
+      "inverse": "drive",
+      "cardinality": "many-to-one",
+      "plainEnglish": "A goal is the concrete answer to a motivation.",
+      "workedExample": "The motivation 'feed the caffeine habit' becomes the goal 'start the workday alert and ready'."
+    },
+    {
+      "subject": "goal",
+      "predicate": "isPursuedIn",
+      "predicateLabel": "is pursued in",
+      "object": "aspect",
+      "inverse": "isWhereOf",
+      "cardinality": "many-to-many",
+      "plainEnglish": "A goal is chased inside a specific situation.",
+      "workedExample": "The goal 'start the workday alert and ready' is pursued inside the morning-rush aspect."
+    },
+    {
+      "subject": "impact",
+      "predicate": "changes",
+      "predicateLabel": "changes",
+      "object": "audience",
+      "inverse": "isChangedFor",
+      "cardinality": "many-to-one",
+      "plainEnglish": "Impact is a real change in the audience's world.",
+      "workedExample": "Commuters now treat Brew & Bean as their reliable stop."
+    },
+    {
+      "subject": "impact",
+      "predicate": "realizes",
+      "predicateLabel": "realizes",
+      "object": "value-outcomes",
+      "inverse": "isRealizedBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "Impact is the value outcomes actually coming true.",
+      "workedExample": "The won-back commuters realize the value 'they make their train'."
+    },
+    {
+      "subject": "impact",
+      "predicate": "resultsFrom",
+      "predicateLabel": "results from",
+      "object": "result",
+      "inverse": "leadsTo",
+      "cardinality": "one-to-one",
+      "plainEnglish": "Impact is the lasting change the result creates.",
+      "workedExample": "Over a season, Brew & Bean wins back the commuter crowd."
+    },
+    {
+      "subject": "kpis",
+      "predicate": "measure",
+      "predicateLabel": "measure",
+      "object": "goal",
+      "inverse": "isMeasuredBy",
+      "cardinality": "many-to-one",
+      "plainEnglish": "A KPI is the number that tells you a goal was met.",
+      "workedExample": "The goal 'start the workday alert and ready' is tracked by proxy KPIs like average wait time and repeat visits."
+    },
+    {
+      "subject": "need",
+      "predicate": "isRequiredFor",
+      "predicateLabel": "is required for",
+      "object": "goal",
+      "inverse": "requires",
+      "cardinality": "many-to-one",
+      "plainEnglish": "A need is a quality (an adjective, like Speed or Accuracy) that must be in place to reach a goal.",
+      "workedExample": "To start the workday alert and ready, the need is Speed, a fast way to order and pay."
+    },
+    {
+      "subject": "priorities",
+      "predicate": "rank",
+      "predicateLabel": "rank",
+      "object": "assumption",
+      "inverse": "areRankedBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "Priorities rank assumptions by how risky and uncertain they are.",
+      "workedExample": "The biggest unknown, whether commuters will pre-order, is ranked top: high risk and low certainty."
+    },
+    {
+      "subject": "priorities",
+      "predicate": "rank",
+      "predicateLabel": "rank",
+      "object": "formal-problem-statement",
+      "inverse": "areRankedBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "Priorities decide which problems to solve first.",
+      "workedExample": "The morning-rush problem is ranked above the weak afternoon playlist."
+    },
+    {
+      "subject": "priorities",
+      "predicate": "rank",
+      "predicateLabel": "rank",
+      "object": "supported-future-use-case",
+      "inverse": "areRankedBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "Priorities rank which future situations to support first.",
+      "workedExample": "Let commuters pre-order' is ranked ahead of 'add loyalty'."
+    },
+    {
+      "subject": "prototype",
+      "predicate": "covers",
+      "predicateLabel": "covers",
+      "object": "use-case-scenario",
+      "inverse": "isCoveredBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "A prototype covers its use case scenarios.",
+      "workedExample": "The checkout mockup covers the pay and grab-and-go scenarios."
+    },
+    {
+      "subject": "prototype",
+      "predicate": "demonstrates",
+      "predicateLabel": "demonstrates",
+      "object": "goal",
+      "inverse": "isDemonstratedBy",
+      "cardinality": "many-to-one",
+      "plainEnglish": "A prototype demonstrates how the outcome is reached.",
+      "workedExample": "The checkout mockup demonstrates commuters starting the day on time."
+    },
+    {
+      "subject": "prototype",
+      "predicate": "shows",
+      "predicateLabel": "shows",
+      "object": "solution",
+      "inverse": "isShownBy",
+      "cardinality": "many-to-one",
+      "plainEnglish": "A prototype shows the solution.",
+      "workedExample": "The checkout mockup shows the phone-pre-order solution."
+    },
+    {
+      "subject": "release-scope",
+      "predicate": "breaksDown",
+      "predicateLabel": "breaks down",
+      "object": "release-vision",
+      "inverse": "isBrokenDownBy",
+      "cardinality": "one-to-one",
+      "plainEnglish": "A release scope breaks one release vision down into its outcomes; one vision has exactly one release scope.",
+      "workedExample": "The morning-rush release scope breaks the commuter vision into its scope-of-outcomes."
+    },
+    {
+      "subject": "release-scope",
+      "predicate": "delivers",
+      "predicateLabel": "delivers",
+      "object": "scope-of-outcomes",
+      "inverse": "isDeliveredBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "A release delivers the committed scope.",
+      "workedExample": "Release 1 delivers the scope it committed to."
+    },
+    {
+      "subject": "release-scope",
+      "predicate": "isRealizedBy",
+      "predicateLabel": "is realized by",
+      "object": "epic",
+      "inverse": "realizes",
+      "cardinality": "one-to-many",
+      "plainEnglish": "A release scope is realized by the epics in it; its links to features and tasks derive through those epics.",
+      "workedExample": "The morning-rush release scope is realized by the faster-ordering and reliable-pickup epics."
+    },
+    {
+      "subject": "release-scope",
+      "predicate": "ships",
+      "predicateLabel": "ships",
+      "object": "solution",
+      "inverse": "isShippedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "A release ships the actual solutions.",
+      "workedExample": "Release 1 ships the phone pre-order and the pickup shelf."
+    },
+    {
+      "subject": "release-tracking",
+      "predicate": "monitors",
+      "predicateLabel": "monitors",
+      "object": "kpis",
+      "inverse": "isMonitoredBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "Release tracking watches the KPIs as work ships.",
+      "workedExample": "It watches average wait time each morning."
+    },
+    {
+      "subject": "release-tracking",
+      "predicate": "tracks",
+      "predicateLabel": "tracks",
+      "object": "release-scope",
+      "inverse": "isTrackedBy",
+      "cardinality": "one-to-one",
+      "plainEnglish": "Release tracking watches the release against the plan.",
+      "workedExample": "A board shows pre-order on track and the shelf running late."
+    },
+    {
+      "subject": "release-vision",
+      "predicate": "budgets",
+      "predicateLabel": "budgets",
+      "object": "costs",
+      "inverse": "isBudgetedBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "The vision budgets the time, money, and energy it will cost.",
+      "workedExample": "The vision budgets a counter tablet and extra morning staffing."
+    },
+    {
+      "subject": "release-vision",
+      "predicate": "claims",
+      "predicateLabel": "claims",
+      "object": "competitive-advantage",
+      "inverse": "isClaimedBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "The vision claims the advantages that set this release apart.",
+      "workedExample": "The vision claims the in-shop pickup shelf competitors can't match."
+    },
+    {
+      "subject": "release-vision",
+      "predicate": "commitsTo",
+      "predicateLabel": "commits to",
+      "object": "supported-future-use-case",
+      "inverse": "isCommittedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "The vision commits to the future use cases it will support.",
+      "workedExample": "The vision commits to a commuter pre-ordering and grabbing from a shelf."
+    },
+    {
+      "subject": "release-vision",
+      "predicate": "isFor",
+      "predicateLabel": "is for",
+      "object": "audience",
+      "inverse": "hasReleaseVision",
+      "cardinality": "many-to-one",
+      "plainEnglish": "A Release Vision is written for one audience group.",
+      "workedExample": "The morning-rush vision is written for commuters; students get their own vision."
+    },
+    {
+      "subject": "release-vision",
+      "predicate": "isMeasuredBy",
+      "predicateLabel": "is measured by",
+      "object": "kpis",
+      "inverse": "measures",
+      "cardinality": "one-to-many",
+      "plainEnglish": "The vision's success is measured by its KPIs.",
+      "workedExample": "The vision is measured by average morning wait and repeat visits."
+    },
+    {
+      "subject": "release-vision",
+      "predicate": "names",
+      "predicateLabel": "names",
+      "object": "barriers-to-success",
+      "inverse": "isNamedBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "The vision names the barriers that could stop it.",
+      "workedExample": "The vision names the cramped counter and the missing pre-order app."
+    },
+    {
+      "subject": "release-vision",
+      "predicate": "promises",
+      "predicateLabel": "promises",
+      "object": "value-outcomes",
+      "inverse": "isPromisedBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "The vision promises the value the audience will get.",
+      "workedExample": "The vision promises that commuters start the workday on time."
+    },
+    {
+      "subject": "release-vision",
+      "predicate": "sets",
+      "predicateLabel": "sets",
+      "object": "goal",
+      "inverse": "isSetBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "The vision sets the business goals for the release.",
+      "workedExample": "The vision sets the goal of recovering lost morning revenue."
+    },
+    {
+      "subject": "release-vision",
+      "predicate": "states",
+      "predicateLabel": "states",
+      "object": "formal-problem-statement",
+      "inverse": "isStatedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "The vision states the problems it commits to solving.",
+      "workedExample": "The vision states the 8am-line problem that risks commuters' livelihood."
+    },
+    {
+      "subject": "result",
+      "predicate": "accruesTo",
+      "predicateLabel": "accrues to",
+      "object": "audience",
+      "inverse": "feels",
+      "cardinality": "many-to-one",
+      "plainEnglish": "The result is felt by the audience.",
+      "workedExample": "Commuters feel the shorter wait, and some come back."
+    },
+    {
+      "subject": "result",
+      "predicate": "isConfirmedBy",
+      "predicateLabel": "is confirmed by",
+      "object": "acceptance-criteria",
+      "inverse": "confirms",
+      "cardinality": "many-to-one",
+      "plainEnglish": "Acceptance criteria confirm whether the result counts as done.",
+      "workedExample": "The 30-second criterion confirms pre-order mostly passes."
+    },
+    {
+      "subject": "result",
+      "predicate": "isMeasuredAgainst",
+      "predicateLabel": "is measured against",
+      "object": "kpis",
+      "inverse": "measures",
+      "cardinality": "many-to-many",
+      "plainEnglish": "You judge the result against the KPIs you set.",
+      "workedExample": "4 minutes is read against the 'under 3 minutes' target."
+    },
+    {
+      "subject": "result",
+      "predicate": "isProducedBy",
+      "predicateLabel": "is produced by",
+      "object": "solution",
+      "inverse": "produces",
+      "cardinality": "one-to-one",
+      "plainEnglish": "After it ships, the solution produces a result.",
+      "workedExample": "Two weeks in, average morning wait fell from 9 minutes to 4."
+    },
+    {
+      "subject": "result",
+      "predicate": "showsWhetherItAchieved",
+      "predicateLabel": "shows whether it achieved",
+      "object": "goal",
+      "inverse": "isShownBy",
+      "cardinality": "many-to-one",
+      "plainEnglish": "The result shows whether the goal was reached.",
+      "workedExample": "The result shows whether commuters actually started the day alert and ready."
+    },
+    {
+      "subject": "result",
+      "predicate": "showsWhetherItMet",
+      "predicateLabel": "shows whether it met",
+      "object": "need",
+      "inverse": "isShownBy",
+      "cardinality": "many-to-one",
+      "plainEnglish": "The result shows whether the need was met.",
+      "workedExample": "It shows ordering got faster but not instant."
+    },
+    {
+      "subject": "result",
+      "predicate": "showsWhetherItSolved",
+      "predicateLabel": "shows whether it solved",
+      "object": "formal-problem-statement",
+      "inverse": "isShownBy",
+      "cardinality": "many-to-one",
+      "plainEnglish": "The result shows whether the problem was solved.",
+      "workedExample": "It shows the morning-rush problem eased but is not gone."
+    },
+    {
+      "subject": "roadmap",
+      "predicate": "displays",
+      "predicateLabel": "displays",
+      "object": "feature",
+      "inverse": "isDisplayedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "The roadmap shows the features along the timeline.",
+      "workedExample": "The roadmap shows the pickup shelf landing after phone pre-order."
+    },
+    {
+      "subject": "roadmap",
+      "predicate": "forecasts",
+      "predicateLabel": "forecasts",
+      "object": "epic",
+      "inverse": "isForecastIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "The roadmap forecasts when each epic lands.",
+      "workedExample": "The roadmap forecasts faster ordering this quarter, loyalty next."
+    },
+    {
+      "subject": "root-of-the-problem",
+      "predicate": "isPartOf",
+      "predicateLabel": "is part of",
+      "object": "formal-problem-statement",
+      "inverse": "includes",
+      "cardinality": "one-to-one",
+      "plainEnglish": "The root is one piece of the formal problem statement.",
+      "workedExample": "The root (commuters' livelihood is at risk) sits inside the statement as the deepest reason it matters."
+    },
+    {
+      "subject": "scope-of-outcomes",
+      "predicate": "commits",
+      "predicateLabel": "commits",
+      "object": "supported-future-use-case",
+      "inverse": "isCommittedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "The scope says which future use cases we commit to this release.",
+      "workedExample": "Release 1's scope commits to pre-order pickup, not loyalty."
+    },
+    {
+      "subject": "scope-of-outcomes",
+      "predicate": "isBoundedBy",
+      "predicateLabel": "is bounded by",
+      "object": "formal-problem-statement",
+      "inverse": "bounds",
+      "cardinality": "many-to-many",
+      "plainEnglish": "The scope is drawn around the problems it will solve.",
+      "workedExample": "Release 1's scope is bounded by the morning-rush problem."
+    },
+    {
+      "subject": "scope-of-outcomes",
+      "predicate": "targets",
+      "predicateLabel": "targets",
+      "object": "value-outcomes",
+      "inverse": "isTargetedBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "The scope is set to hit specific value outcomes.",
+      "workedExample": "Release 1 targets 'commuters make their train'."
+    },
+    {
+      "subject": "segmentation",
+      "predicate": "divides",
+      "predicateLabel": "divides",
+      "object": "audience",
+      "inverse": "isDividedBy",
+      "cardinality": "many-to-one",
+      "plainEnglish": "A segmentation divides one audience into trait-based groups.",
+      "workedExample": "Brew & Bean segments its audience into commuters, remote workers, and students."
+    },
+    {
+      "subject": "solution",
+      "predicate": "achieves",
+      "predicateLabel": "achieves",
+      "object": "goal",
+      "inverse": "isAchievedBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "A solution is meant to achieve the goal.",
+      "workedExample": "Pre-order helps achieve the goal 'start the workday alert and ready' by getting them caffeinated fast."
+    },
+    {
+      "subject": "solution",
+      "predicate": "meets",
+      "predicateLabel": "meets",
+      "object": "need",
+      "inverse": "isMetBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "A solution meets the Need (a quality) behind the goal.",
+      "workedExample": "Pre-order meets the Speed need, faster ordering."
+    },
+    {
+      "subject": "solution",
+      "predicate": "serves",
+      "predicateLabel": "serves",
+      "object": "audience",
+      "inverse": "isServedBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "A solution is built for a specific audience.",
+      "workedExample": "Pre-order serves commuters first."
+    },
+    {
+      "subject": "solution",
+      "predicate": "solves",
+      "predicateLabel": "solves",
+      "object": "aspect",
+      "inverse": "isSolvedBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "A solution is how we fix the aspect.",
+      "workedExample": "Phone pre-order solves the long-line aspect."
+    },
+    {
+      "subject": "story-of-the-problem",
+      "predicate": "isPartOf",
+      "predicateLabel": "is part of",
+      "object": "formal-problem-statement",
+      "inverse": "includes",
+      "cardinality": "one-to-one",
+      "plainEnglish": "The audience's story is part of the formal problem statement.",
+      "workedExample": "I skip Brew & Bean so I don't miss my train is the story inside the statement."
+    },
+    {
+      "subject": "supported-future-use-case",
+      "predicate": "pursues",
+      "predicateLabel": "pursues",
+      "object": "goal",
+      "inverse": "isPursuedBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "A future use case aims at a goal.",
+      "workedExample": "Pre-order pickup pursues the goal 'start the workday alert and ready'."
+    },
+    {
+      "subject": "supported-future-use-case",
+      "predicate": "resolves",
+      "predicateLabel": "resolves",
+      "object": "aspect",
+      "inverse": "isResolvedBy",
+      "cardinality": "one-to-many",
+      "plainEnglish": "A future use case is the new situation that fixes current aspects.",
+      "workedExample": "Pre-order and pick up at a shelf' resolves the long-line aspect."
+    },
+    {
+      "subject": "task-flow",
+      "predicate": "visualizes",
+      "predicateLabel": "visualizes",
+      "object": "use-case-scenario",
+      "inverse": "isVisualizedBy",
+      "cardinality": "one-to-one",
+      "plainEnglish": "A task flow visualizes a use case scenario as a diagram.",
+      "workedExample": "The pay flow visualizes the pay use case."
+    },
+    {
+      "subject": "task",
+      "predicate": "carries",
+      "predicateLabel": "carries",
+      "object": "acceptance-criteria",
+      "inverse": "isCarriedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "A task carries its acceptance criteria.",
+      "workedExample": "The payments task carries 'a commuter pays in under 30 seconds.'"
+    },
+    {
+      "subject": "task",
+      "predicate": "carries",
+      "predicateLabel": "carries",
+      "object": "annotation",
+      "inverse": "isCarriedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "A task carries its annotations.",
+      "workedExample": "The payments task carries 'Pay button disabled until a card is saved.'"
+    },
+    {
+      "subject": "task",
+      "predicate": "carries",
+      "predicateLabel": "carries",
+      "object": "bdd-scenario",
+      "inverse": "isCarriedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "A task carries its BDD scenarios.",
+      "workedExample": "The payments task carries 'Given a saved card, When I tap Pay, Then it confirms.'"
+    },
+    {
+      "subject": "task",
+      "predicate": "carries",
+      "predicateLabel": "carries",
+      "object": "prototype",
+      "inverse": "isCarriedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "A task carries its prototype.",
+      "workedExample": "The payments task carries the checkout mockup."
+    },
+    {
+      "subject": "task",
+      "predicate": "carries",
+      "predicateLabel": "carries",
+      "object": "task-flow",
+      "inverse": "isCarriedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "A task carries its task flow.",
+      "workedExample": "The payments task carries the tap-pay-to-confirmation flow."
+    },
+    {
+      "subject": "task",
+      "predicate": "carries",
+      "predicateLabel": "carries",
+      "object": "use-case-scenario",
+      "inverse": "isCarriedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "A task carries its use case scenarios.",
+      "workedExample": "The payments task carries the happy and non-happy pay scenarios."
+    },
+    {
+      "subject": "task",
+      "predicate": "carries",
+      "predicateLabel": "carries",
+      "object": "user-story",
+      "inverse": "isCarriedIn",
+      "cardinality": "one-to-many",
+      "plainEnglish": "A task carries a task-level user story; a ticket can carry several that share a goal.",
+      "workedExample": "The payments task carries 'As a commuter I want to pay in the app so I check out fast.'"
+    },
+    {
+      "subject": "trade-off",
+      "predicate": "givesUp",
+      "predicateLabel": "gives up",
+      "object": "need",
+      "inverse": "isGivenUpIn",
+      "cardinality": "many-to-one",
+      "plainEnglish": "A trade-off gives up a need.",
+      "workedExample": "The pre-order trade-off gives up Flexibility."
+    },
+    {
+      "subject": "trade-off",
+      "predicate": "isIncurredBy",
+      "predicateLabel": "is incurred by",
+      "object": "solution",
+      "inverse": "incurs",
+      "cardinality": "many-to-one",
+      "plainEnglish": "Every solution has a trade-off, something given up.",
+      "workedExample": "Pre-order's trade-off: buying a tablet and staffing a pickup shelf."
+    },
+    {
+      "subject": "trade-off",
+      "predicate": "justifiedBy",
+      "predicateLabel": "justified by",
+      "object": "value-outcomes",
+      "inverse": "justifies",
+      "cardinality": "many-to-one",
+      "plainEnglish": "A trade-off is justified by a value outcome.",
+      "workedExample": "Giving up Flexibility is justified by commuters making their train."
+    },
+    {
+      "subject": "trade-off",
+      "predicate": "reaches",
+      "predicateLabel": "reaches",
+      "object": "goal",
+      "inverse": "isReachedVia",
+      "cardinality": "many-to-one",
+      "plainEnglish": "A trade-off is made to reach a goal.",
+      "workedExample": "We trade Flexibility to reach 'start the workday alert and ready.'"
+    },
+    {
+      "subject": "user-story",
+      "predicate": "addresses",
+      "predicateLabel": "addresses",
+      "object": "need",
+      "inverse": "isAddressedBy",
+      "cardinality": "many-to-one",
+      "plainEnglish": "A user story names the need it serves.",
+      "workedExample": "That story addresses the Speed need, fast ordering."
+    },
+    {
+      "subject": "user-story",
+      "predicate": "avoids",
+      "predicateLabel": "avoids",
+      "object": "consequences-to-avoid",
+      "inverse": "isAvoidedBy",
+      "cardinality": "many-to-many",
+      "plainEnglish": "A user story says which bad outcome it prevents.",
+      "workedExample": "It prevents the commuter being late and the harms that follow, like trouble at work."
+    },
+    {
+      "subject": "user-story",
+      "predicate": "expresses",
+      "predicateLabel": "expresses",
+      "object": "goal",
+      "inverse": "isExpressedBy",
+      "cardinality": "many-to-one",
+      "plainEnglish": "A user story captures the goal from the person's view.",
+      "workedExample": "As a commuter in the 8am rush, I want to start my day alert and ready, so I keep performing at work."
+    },
+    {
+      "subject": "user-story",
+      "predicate": "serves",
+      "predicateLabel": "serves",
+      "object": "audience",
+      "inverse": "isServedBy",
+      "cardinality": "many-to-one",
+      "plainEnglish": "A user story is written for one audience group.",
+      "workedExample": "This story serves commuters, not students."
+    },
+    {
+      "subject": "value-outcomes",
+      "predicate": "accrueTo",
+      "predicateLabel": "accrue to",
+      "object": "audience",
+      "inverse": "receives",
+      "cardinality": "many-to-one",
+      "plainEnglish": "The value lands with a specific audience.",
+      "workedExample": "That value goes to the commuter group first."
+    },
+    {
+      "subject": "value-outcomes",
+      "predicate": "comeFromSolving",
+      "predicateLabel": "come from solving",
+      "object": "aspect",
+      "inverse": "delivers",
+      "cardinality": "many-to-many",
+      "plainEnglish": "Solving an aspect delivers value to the audience.",
+      "workedExample": "Fixing the line delivers 'commuters get coffee and still make their train'."
+    },
+    {
+      "subject": "value-outcomes",
+      "predicate": "isDeliveredBySolving",
+      "predicateLabel": "is delivered by solving",
+      "object": "formal-problem-statement",
+      "inverse": "deliversTheValue",
+      "cardinality": "one-to-one",
+      "plainEnglish": "Each value outcome is the value delivered by solving one problem (one value point per problem).",
+      "workedExample": "Commuters making their train is the value from solving the 8am-line problem."
+    }
+  ]
+}

@@ -1,2 +1,63 @@
 # problemops-mcp
-The machine readable data for https://problemops.com
+
+The machine-readable data for [problemops.com](https://problemops.com): the
+ProblemOps ontology and the compile step that turns it into the runtime lookup
+files the MCP server reads.
+
+## Layout
+
+```
+ontology/
+  problemops.ttl          source of truth — 40 objects, 105 edges (RDF-star), 10 slot maps
+  problemops-shapes.ttl   SHACL shapes for the structure
+scripts/
+  compile.ts              CLI: validate + derive + emit (thin wrapper)
+  verify-data.ts          drift gate: committed data/ must equal a fresh build
+  shacl_validate.py       SHACL gate (contract step 2)
+  lib/                    parse.ts, closure.ts, checkFormula.ts, compile-core.ts, types.ts
+data/                     compiled runtime files (built, not hand-edited)
+test/                     compile guard tests + SHACL shape mutation proofs
+docs/adr/                 architecture decision records
+problemops-compile-contract.md   the compile contract (inputs, steps, outputs)
+```
+
+## Build
+
+```bash
+npm ci
+npm run build:dev          # compile ontology/ -> data/ (edition v0.1.0-dev)
+# or stamp with a real edition:
+npx tsx scripts/compile.ts --in ontology --out data --edition <sha|tag> [--strict]
+```
+
+`compile.ts` is a pure function of `ontology/` plus the edition stamp: no network,
+no model, no sheet. It validates (parse, checkFormula, edge/predicate/recipe
+integrity, and the R1/R2/R3 structural slot guards), derives the transitive
+closure from the edges, and writes the files atomically — or exits non-zero with a
+findings report and writes nothing.
+
+## The gate
+
+```bash
+pip install -r requirements-dev.txt
+npm run check              # SHACL + guard tests + data-drift gate
+```
+
+Nothing merges that fails SHACL, the compile guards, the tests, or the data-drift
+check (see `.github/workflows/ci.yml`). Each guard carries a mutation test that
+fails when the guard is neutralized, so a green build means the guards actually
+catch what they claim.
+
+## Outputs
+
+| File | Keyed by | Serves |
+|---|---|---|
+| `objects.json` | slug | `get_object`, `list_objects` |
+| `edges.json` | (ordered list) | `get_relationships` |
+| `closure.json` | `from::to` | `traverse` |
+| `recipes.json` | deliverable slug | `get_recipe`, `assemble` |
+| `partof.json` | atom slug | reverse composition lookup |
+| `manifest.json` | — | edition, counts, source hash, warnings |
+
+Every file carries the edition stamp, so a deliverable traces to the exact rules it
+was built under. See `docs/adr/0001-ontology-compile-step-and-structural-guards.md`.

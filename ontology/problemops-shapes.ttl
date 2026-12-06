@@ -1,0 +1,191 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix po:   <https://problemops.org/ns#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# SHACL shapes for the ProblemOps ontology.
+# These check the STRUCTURE of the data (cardinalities, types, slugs),
+# not the formula text. The formula-text conformance is checkFormula's job.
+# Violations block a merge; Warnings surface a gap without blocking.
+
+#################################################################
+# Every ProblemOps object must have a sound shape
+#################################################################
+po:ObjectShape a sh:NodeShape ;
+    sh:targetClass po:Object ;
+
+    sh:property [
+        sh:path po:slug ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:pattern "^[a-z0-9-]+$" ;
+        sh:message "Every object needs exactly one lowercase, hyphenated slug." ] ;
+
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Every object needs exactly one label." ] ;
+
+    sh:property [
+        sh:path po:phase ;
+        sh:class po:Phase ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Every object needs exactly one 4 C's phase (Criteria, Commitment, Collaboration, or Change)." ] ;
+
+    sh:property [
+        sh:path po:type ;
+        sh:class po:ObjectType ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "An object should have a type (Node, Attribute, or Deliverable)." ] ;
+
+    sh:property [
+        sh:path po:formula ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:message "At most one formula." ] ;
+
+    sh:property [
+        sh:path po:constraint ;
+        sh:datatype xsd:string ; sh:maxCount 1 ] ;
+
+    sh:property [
+        sh:path po:example ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:minCount 1 ; sh:severity sh:Warning ;
+        sh:message "An object should have a filled example." ] ;
+
+    sh:property [ sh:path po:question ;   sh:maxCount 1 ] ;
+    sh:property [ sh:path po:definition ; sh:maxCount 1 ] .
+
+#################################################################
+# If an object has a formula, it must have an example
+# (so checkFormula has something to check it against)
+#################################################################
+po:FormulaExampleShape a sh:NodeShape ;
+    sh:targetClass po:Object ;
+    sh:sparql [
+        sh:message "An object with a formula must also have an example." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://problemops.org/ns#formula> ?f .
+                FILTER NOT EXISTS { $this <https://problemops.org/ns#example> ?e }
+            }""" ] .
+
+#################################################################
+# Edge annotations (cardinality, plain English, worked example)
+#
+# Each relationship triple carries its annotations with RDF-star
+# ( po:X po:pred po:Y {| po:cardinality "..." ; ... |} ). Validating
+# those annotations needs SHACL-star (SHACL over RDF-star), which not
+# every engine supports yet. Until the server's engine is settled, the
+# small custom CI check does this part instead:
+#   - every edge has a po:cardinality,
+#   - its value is one of: one-to-one, one-to-many, many-to-one, many-to-many,
+#   - every edge has a po:plainEnglish and a po:workedExample,
+#   - every subject and object slug resolves to a declared po:Object.
+# When the engine supports SHACL-star, this becomes a sh:NodeShape with
+# sh:targetClass rdf:Statement (or the engine's quoted-triple target).
+#################################################################
+
+#################################################################
+# Recipe slot maps: each slot node must be well-formed
+# (see problemops-compile-contract.md section 7)
+#################################################################
+po:SlotShape a sh:NodeShape ;
+    sh:targetClass po:Slot ;
+
+    sh:property [
+        sh:path po:placeholder ; sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "A slot needs exactly one placeholder (the formula text it fills)." ] ;
+
+    sh:property [
+        sh:path po:slotName ; sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:pattern "^[a-z0-9_]+$" ;
+        sh:message "A slot needs exactly one slotName (lowercase, underscores)." ] ;
+
+    sh:property [
+        sh:path po:slotKind ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "atom" "freeform" ) ;
+        sh:message "slotKind must be atom or freeform." ] ;
+
+    sh:property [
+        sh:path po:slotCard ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "one" "list" ) ;
+        sh:message "slotCard must be one or list." ] ;
+
+    sh:property [
+        sh:path po:fills ;
+        sh:maxCount 1 ; sh:class po:Object ;
+        sh:message "fills must point to one declared object." ] ;
+
+    sh:property [
+        sh:path po:slotRole ;
+        sh:maxCount 1 ; sh:in ( "part" "reference" ) ;
+        sh:message "slotRole must be part or reference." ] .
+
+# An atom slot must have a fills and a slotRole; a freeform slot must have neither.
+po:SlotFillShape a sh:NodeShape ;
+    sh:targetClass po:Slot ;
+    sh:sparql [
+        sh:message "An atom slot must have one fills and one slotRole; a freeform slot must have neither." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://problemops.org/ns#slotKind> ?k .
+                OPTIONAL { $this <https://problemops.org/ns#fills> ?f }
+                OPTIONAL { $this <https://problemops.org/ns#slotRole> ?r }
+                FILTER (
+                    (?k = "atom"     && (!BOUND(?f) || !BOUND(?r))) ||
+                    (?k = "freeform" && ( BOUND(?f) ||  BOUND(?r)))
+                )
+            }""" ] .
+
+#################################################################
+# R2 — A disjunctive ("X, or Y") placeholder must stay freeform.
+#
+# "[value add, or consequence to avoid]" names two different objects
+# with an OR between them. Binding it to a single atom would silently
+# narrow it to one. This shape makes that binding impossible at the
+# merge gate: a placeholder with a top-level ", or " / "; or " marker
+# must be slotKind freeform (and therefore carry no po:fills).
+# See problemops-compile-contract.md section 7 (R2).
+#################################################################
+po:DisjunctivePlaceholderShape a sh:NodeShape ;
+    sh:targetClass po:Slot ;
+    sh:sparql [
+        sh:message "A disjunctive placeholder (contains ', or ' / '; or ') must be slotKind freeform; it names two objects and cannot be bound to one atom." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://problemops.org/ns#placeholder> ?ph .
+                $this <https://problemops.org/ns#slotKind> ?k .
+                FILTER ( REGEX(?ph, "[,;]\\\\s*or\\\\s", "i") && ?k != "freeform" )
+            }""" ] .
+
+#################################################################
+# R3 (partial) — An enumerated placeholder must be slotCard "list".
+#
+# A placeholder written as an explicit enumeration ("... 1; ... 2; ...")
+# stands for many values, so its slotCard must be "list". This is the
+# one direction of list/one that is derivable from the formula text
+# with zero false positives (verified against all 46 slots). The reverse
+# (a plural-noun placeholder that should be a list) is NOT checkable from
+# text and stays an authored fact; and slotCard must NEVER be cross-checked
+# against relationship-edge cardinality — that conflates per-instance fill
+# count with global relationship arity and false-fails 11 correct slots
+# (see contract section 7, R3).
+#################################################################
+po:EnumeratedPlaceholderShape a sh:NodeShape ;
+    sh:targetClass po:Slot ;
+    sh:sparql [
+        sh:message "An enumerated placeholder ('... 1; ... 2; ...') must have slotCard 'list'." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://problemops.org/ns#placeholder> ?ph .
+                $this <https://problemops.org/ns#slotCard> ?c .
+                FILTER ( REGEX(?ph, "1;.*2;.*\\\\.\\\\.\\\\.", "s") && ?c != "list" )
+            }""" ] .

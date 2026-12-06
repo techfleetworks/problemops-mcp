@@ -1,0 +1,1441 @@
+@prefix po:   <https://problemops.org/ns#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# ProblemOps vocabulary
+#################################################################
+
+po:Object a rdfs:Class ; rdfs:label "ProblemOps object" .
+po:ObjectType a rdfs:Class ; rdfs:label "Object type" .
+po:Node a po:ObjectType ; rdfs:label "Node" .
+po:Attribute a po:ObjectType ; rdfs:label "Attribute" .
+po:Deliverable a po:ObjectType ; rdfs:label "Deliverable" .
+po:Phase a rdfs:Class ; rdfs:label "4 C's phase" .
+po:Criteria a po:Phase ; rdfs:label "Criteria" .
+po:Commitment a po:Phase ; rdfs:label "Commitment" .
+po:Collaboration a po:Phase ; rdfs:label "Collaboration" .
+po:Change a po:Phase ; rdfs:label "Change" .
+
+po:slug a owl:DatatypeProperty ; rdfs:domain po:Object ; rdfs:range xsd:string ; rdfs:label "slug" .
+po:question a owl:DatatypeProperty ; rdfs:domain po:Object ; rdfs:range xsd:string ; rdfs:label "plain language question" .
+po:definition a owl:DatatypeProperty ; rdfs:domain po:Object ; rdfs:range xsd:string ; rdfs:label "definition" .
+po:formula a owl:DatatypeProperty ; rdfs:domain po:Object ; rdfs:range xsd:string ; rdfs:label "formula" .
+po:constraint a owl:DatatypeProperty ; rdfs:domain po:Object ; rdfs:range xsd:string ; rdfs:label "constraint" .
+po:example a owl:DatatypeProperty ; rdfs:domain po:Object ; rdfs:range xsd:string ; rdfs:label "example" .
+po:type a owl:ObjectProperty ; rdfs:domain po:Object ; rdfs:range po:ObjectType ; rdfs:label "type" .
+po:phase a owl:ObjectProperty ; rdfs:domain po:Object ; rdfs:range po:Phase ; rdfs:label "phase" .
+
+po:relatesTo a owl:ObjectProperty ; rdfs:label "relates to" ;
+    rdfs:comment "Super-property of every ProblemOps relationship; traverse the graph with po:relatesTo+ ." .
+po:cardinality a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "cardinality" .
+po:plainEnglish a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "plain English" .
+po:workedExample a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "worked example" .
+
+#################################################################
+# Relationship predicates (forward + inverse)
+#################################################################
+
+po:accept a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "accept" .
+po:accrueTo a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "accrue to" .
+po:accruesTo a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "accrues to" .
+po:achieves a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "achieves" .
+po:addresses a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "addresses" .
+po:annotates a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "annotates" .
+po:answers a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "answers" .
+po:areBlockedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "are blocked by" .
+po:areFearedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "are feared by" .
+po:areOrderedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "are ordered by" .
+po:areRankedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "are ranked by" .
+po:avoids a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "avoids" .
+po:belongsTo a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "belongs to" .
+po:block a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "block" .
+po:bounds a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "bounds" .
+po:breaksDown a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "breaks down" .
+po:budgets a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "budgets" .
+po:carries a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "carries" .
+po:changes a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "changes" .
+po:checkAgainst a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "check against" .
+po:claims a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "claims" .
+po:comeFromSolving a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "come from solving" .
+po:commits a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "commits" .
+po:commitsTo a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "commits to" .
+po:confirms a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "confirms" .
+po:covers a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "covers" .
+po:delivers a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "delivers" .
+po:deliversTheValue a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "delivers the value" .
+po:demonstrates a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "demonstrates" .
+po:deriveFrom a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "derive from" .
+po:derivesFrom a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "derives from" .
+po:displays a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "displays" .
+po:divides a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "divides" .
+po:drive a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "drive" .
+po:drives a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "drives" .
+po:entails a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "entails" .
+po:expects a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "expects" .
+po:experiences a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "experiences" .
+po:expresses a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "expresses" .
+po:feels a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "feels" .
+po:forecasts a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "forecasts" .
+po:givesUp a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "gives up" .
+po:has a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "has" .
+po:hasMotivation a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "has motivation" .
+po:hasReleaseVision a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "has release vision" .
+po:holds a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "holds" .
+po:includes a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "includes" .
+po:incurredToDeliver a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "incurred to deliver" .
+po:incurs a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "incurs" .
+po:informs a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "informs" .
+po:isAcceptedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is accepted by" .
+po:isAchievedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is achieved by" .
+po:isAddressedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is addressed by" .
+po:isAnnotatedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is annotated by" .
+po:isAvoidedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is avoided by" .
+po:isBoundedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is bounded by" .
+po:isBrokenDownBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is broken down by" .
+po:isBudgetedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is budgeted by" .
+po:isCarriedIn a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is carried in" .
+po:isChangedFor a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is changed for" .
+po:isCheckedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is checked by" .
+po:isClaimedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is claimed by" .
+po:isCommittedIn a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is committed in" .
+po:isConfirmedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is confirmed by" .
+po:isCoveredBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is covered by" .
+po:isDeliveredBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is delivered by" .
+po:isDeliveredBySolving a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is delivered by solving" .
+po:isDemonstratedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is demonstrated by" .
+po:isDerivedInto a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is derived into" .
+po:isDisplayedIn a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is displayed in" .
+po:isDividedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is divided by" .
+po:isEntailedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is entailed by" .
+po:isExpectedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is expected by" .
+po:isExperiencedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is experienced by" .
+po:isExpressedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is expressed by" .
+po:isFor a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is for" .
+po:isForecastIn a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is forecast in" .
+po:isGivenUpIn a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is given up in" .
+po:isHeldBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is held by" .
+po:isIncurredBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is incurred by" .
+po:isListedIn a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is listed in" .
+po:isMadeAbout a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is made about" .
+po:isMeasuredAgainst a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is measured against" .
+po:isMeasuredBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is measured by" .
+po:isMetBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is met by" .
+po:isMonitoredBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is monitored by" .
+po:isNamedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is named by" .
+po:isPartOf a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is part of" .
+po:isProducedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is produced by" .
+po:isPromisedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is promised by" .
+po:isPursuedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is pursued by" .
+po:isPursuedIn a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is pursued in" .
+po:isQuestionedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is questioned by" .
+po:isRankedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is ranked by" .
+po:isReachedVia a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is reached via" .
+po:isRealizedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is realized by" .
+po:isRequiredFor a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is required for" .
+po:isResolvedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is resolved by" .
+po:isRootedIn a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is rooted in" .
+po:isSelectedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is selected by" .
+po:isServedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is served by" .
+po:isSetBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is set by" .
+po:isShippedIn a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is shipped in" .
+po:isShownBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is shown by" .
+po:isSolvedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is solved by" .
+po:isStatedIn a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is stated in" .
+po:isTargetedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is targeted by" .
+po:isTheMomentOf a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is the moment of" .
+po:isThreatenedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is threatened by" .
+po:isToldBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is told by" .
+po:isTrackedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is tracked by" .
+po:isVisualizedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is visualized by" .
+po:isWhereOf a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "is where of" .
+po:justifiedBy a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "justified by" .
+po:justifies a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "justifies" .
+po:leadsTo a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "leads to" .
+po:lists a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "lists" .
+po:measure a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "measure" .
+po:measures a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "measures" .
+po:meets a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "meets" .
+po:monitors a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "monitors" .
+po:motivates a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "motivates" .
+po:names a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "names" .
+po:occursDuring a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "occurs during" .
+po:orders a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "orders" .
+po:produces a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "produces" .
+po:promises a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "promises" .
+po:pursues a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "pursues" .
+po:rank a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "rank" .
+po:ranks a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "ranks" .
+po:reaches a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "reaches" .
+po:realizes a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "realizes" .
+po:receives a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "receives" .
+po:requires a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "requires" .
+po:resolves a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "resolves" .
+po:resultsFrom a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "results from" .
+po:roots a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "roots" .
+po:selects a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "selects" .
+po:serves a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "serves" .
+po:sets a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "sets" .
+po:ships a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "ships" .
+po:shows a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "shows" .
+po:showsWhetherItAchieved a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "shows whether it achieved" .
+po:showsWhetherItMet a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "shows whether it met" .
+po:showsWhetherItSolved a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "shows whether it solved" .
+po:solves a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "solves" .
+po:states a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "states" .
+po:stayWithin a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "stay within" .
+po:targets a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "targets" .
+po:tells a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "tells" .
+po:threaten a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "threaten" .
+po:tracks a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "tracks" .
+po:updates a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "updates" .
+po:visualizes a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "visualizes" .
+po:wantsToAvoid a owl:ObjectProperty ; rdfs:subPropertyOf po:relatesTo ; rdfs:label "wants to avoid" .
+
+po:accept owl:inverseOf po:isAcceptedBy .
+po:accrueTo owl:inverseOf po:receives .
+po:accruesTo owl:inverseOf po:feels .
+po:achieves owl:inverseOf po:isAchievedBy .
+po:addresses owl:inverseOf po:isAddressedBy .
+po:annotates owl:inverseOf po:isAnnotatedBy .
+po:answers owl:inverseOf po:drive .
+po:avoids owl:inverseOf po:isAvoidedBy .
+po:block owl:inverseOf po:areBlockedBy .
+po:breaksDown owl:inverseOf po:isBrokenDownBy .
+po:budgets owl:inverseOf po:isBudgetedBy .
+po:carries owl:inverseOf po:isCarriedIn .
+po:changes owl:inverseOf po:isChangedFor .
+po:checkAgainst owl:inverseOf po:isCheckedBy .
+po:claims owl:inverseOf po:isClaimedBy .
+po:comeFromSolving owl:inverseOf po:delivers .
+po:commits owl:inverseOf po:isCommittedIn .
+po:commitsTo owl:inverseOf po:isCommittedIn .
+po:covers owl:inverseOf po:isCoveredBy .
+po:delivers owl:inverseOf po:isDeliveredBy .
+po:demonstrates owl:inverseOf po:isDemonstratedBy .
+po:deriveFrom owl:inverseOf po:drives .
+po:derivesFrom owl:inverseOf po:isDerivedInto .
+po:displays owl:inverseOf po:isDisplayedIn .
+po:divides owl:inverseOf po:isDividedBy .
+po:entails owl:inverseOf po:isEntailedBy .
+po:expects owl:inverseOf po:isExpectedBy .
+po:experiences owl:inverseOf po:isExperiencedBy .
+po:expresses owl:inverseOf po:isExpressedBy .
+po:forecasts owl:inverseOf po:isForecastIn .
+po:givesUp owl:inverseOf po:isGivenUpIn .
+po:has owl:inverseOf po:belongsTo .
+po:hasMotivation owl:inverseOf po:motivates .
+po:holds owl:inverseOf po:isHeldBy .
+po:incurredToDeliver owl:inverseOf po:incurs .
+po:isBoundedBy owl:inverseOf po:bounds .
+po:isConfirmedBy owl:inverseOf po:confirms .
+po:isDeliveredBySolving owl:inverseOf po:deliversTheValue .
+po:isFor owl:inverseOf po:hasReleaseVision .
+po:isIncurredBy owl:inverseOf po:incurs .
+po:isMadeAbout owl:inverseOf po:isQuestionedBy .
+po:isMeasuredAgainst owl:inverseOf po:measures .
+po:isMeasuredBy owl:inverseOf po:measures .
+po:isPartOf owl:inverseOf po:includes .
+po:isProducedBy owl:inverseOf po:produces .
+po:isPursuedIn owl:inverseOf po:isWhereOf .
+po:isRankedBy owl:inverseOf po:ranks .
+po:isRealizedBy owl:inverseOf po:realizes .
+po:isRequiredFor owl:inverseOf po:requires .
+po:isRootedIn owl:inverseOf po:roots .
+po:isToldBy owl:inverseOf po:tells .
+po:justifiedBy owl:inverseOf po:justifies .
+po:lists owl:inverseOf po:isListedIn .
+po:measure owl:inverseOf po:isMeasuredBy .
+po:meets owl:inverseOf po:isMetBy .
+po:monitors owl:inverseOf po:isMonitoredBy .
+po:names owl:inverseOf po:isNamedBy .
+po:occursDuring owl:inverseOf po:isTheMomentOf .
+po:orders owl:inverseOf po:areOrderedBy .
+po:promises owl:inverseOf po:isPromisedBy .
+po:pursues owl:inverseOf po:isPursuedBy .
+po:rank owl:inverseOf po:areRankedBy .
+po:reaches owl:inverseOf po:isReachedVia .
+po:realizes owl:inverseOf po:isRealizedBy .
+po:resolves owl:inverseOf po:isResolvedBy .
+po:resultsFrom owl:inverseOf po:leadsTo .
+po:selects owl:inverseOf po:isSelectedBy .
+po:serves owl:inverseOf po:isServedBy .
+po:sets owl:inverseOf po:isSetBy .
+po:ships owl:inverseOf po:isShippedIn .
+po:shows owl:inverseOf po:isShownBy .
+po:showsWhetherItAchieved owl:inverseOf po:isShownBy .
+po:showsWhetherItMet owl:inverseOf po:isShownBy .
+po:showsWhetherItSolved owl:inverseOf po:isShownBy .
+po:solves owl:inverseOf po:isSolvedBy .
+po:states owl:inverseOf po:isStatedIn .
+po:stayWithin owl:inverseOf po:bounds .
+po:targets owl:inverseOf po:isTargetedBy .
+po:threaten owl:inverseOf po:isThreatenedBy .
+po:tracks owl:inverseOf po:isTrackedBy .
+po:updates owl:inverseOf po:informs .
+po:visualizes owl:inverseOf po:isVisualizedBy .
+po:wantsToAvoid owl:inverseOf po:areFearedBy .
+
+#################################################################
+# Objects (40)
+#################################################################
+
+po:Segmentation a po:Object ;
+    po:slug "segmentation" ;
+    rdfs:label "Segmentation" ;
+    po:phase po:Criteria ;
+    po:type po:Deliverable ;
+    po:question "\"What traits does the audience have?\"" ;
+    po:definition "The semantic traits of an audience" ;
+    po:formula "Geographically, [audience] is [describe geographical traits]; Behaviorally, [audience] is [describe behavioral traits]; Socioeconomically, [audience] is [describe socioeconomic traits]; Demographically, [audience] is [describe demographic traits];" ;
+    po:example "Geographically, the audience is downtown and transit-adjacent; Behaviorally, the audience is rushed daily buyers; Socioeconomically, the audience is salaried professionals; Demographically, the audience is adults 25 to 45;" .
+
+po:Audience a po:Object ;
+    po:slug "audience" ;
+    rdfs:label "Audience" ;
+    po:phase po:Criteria ;
+    po:type po:Node ;
+    po:question "\"Who experiences the problems today?\"" ;
+    po:definition "The population that experiences the problems today, described by segments rather than a single persona." ;
+    po:formula "The audience is described as [demographical segments] from [geographical segments] who [socioeconomical segments] and [behavioral segments]" ;
+    po:example "The audience is described as salaried adults 25 to 45 from the downtown transit corridor who commute daily and who want a fast morning stop" .
+
+po:Assumption a po:Object ;
+    po:slug "assumption" ;
+    rdfs:label "Assumption" ;
+    po:phase po:Criteria ;
+    po:type po:Node ;
+    po:question "\"What do we assume to be true?\"" ;
+    po:definition "Something held to be true but not yet proven; every conclusion is provisional and is ranked by risk and confidence." ;
+    po:formula "We assume that for [audience], [describe what you assume to be true]" ;
+    po:example "We assume that for commuters, the 40-minute line and not the prices is why they stopped coming" .
+
+po:Motivations a po:Object ;
+    po:slug "motivations" ;
+    rdfs:label "Motivations" ;
+    po:phase po:Criteria ;
+    po:type po:Node ;
+    po:question "\"What motivates the audience?\"" ;
+    po:definition "What drives an audience to act." ;
+    po:formula "[Audience] are motivated by [describe the motivation]" ;
+    po:constraint "A Motivation is the deeper driver or larger purpose behind the audience's actions, not a surface quality. Ask 'for what larger purpose?' to reach it." ;
+    po:example "Commuters are motivated by getting to work on time and feeding their caffeine habit" .
+
+po:Aspect a po:Object ;
+    po:slug "aspect" ;
+    rdfs:label "Aspect" ;
+    po:phase po:Criteria ;
+    po:type po:Node ;
+    po:question "\"What challenging Scenario is happening in the world right now that needs to change for the audience?\"" ;
+    po:definition "A challenging scenario happening in the world right now that should change for the audience; the current use case to solve." ;
+    po:formula "Today, [describe one challenging scenario situation (AKA a USE CASE) that happens in the world], leading to [audiences] [describe the consequence based on the challenge that happens today]" ;
+    po:constraint "When describing the current use case scenario, DO NOT say \"No\" or \"Lack\" or \"Not\", say what \"IS\" happening. When describing the current use case scenario, DO NOT start with describing what the HUMAN does, start with the WORLD outside of the human, and THEN discuss how it affects the human (\"which leads to ____\")." ;
+    po:example "Today, baristas hand-make every drink during the 8am rush, leading to commuters waiting 40 minutes and arriving late" .
+
+po:RootOfTheProblem a po:Object ;
+    po:slug "root-of-the-problem" ;
+    rdfs:label "Root of the Problem" ;
+    po:phase po:Criteria ;
+    po:type po:Attribute ;
+    po:question "\"What is the most meaningful reason this is a problem for the audience?\"" ;
+    po:definition "The 5 \"Why's\" applied to the aspect of the problem. Getting to the root of a problem will get to the most meaningful reason it's a problem for a specific audience. Each audience has different reasons that aspects are problems, so they are unique to an audience population." ;
+    po:formula "[Aspect 1] is a problem for [Audience1] because [Larger Consequence 1]. [Consequence 1] is a problem for [Audience1] because [Larger Consequence 2]. [Consequence 2] is a problem for [Audience1] because [Larger Consequence 3]. [Consequence 3] is a problem for [Audience1] because [Larger Consequence 4]. [Consequence 4] is a problem for [Audience1] because [Larger Consequence 5]. The root of the problem is that [audience1] [consequence5]." ;
+    po:constraint "The Root is the end of the 5 Whys chain: the deepest larger consequence, NOT the aspect itself. Run: [aspect] is a problem because X; X is a problem because Y; ... the last answer is the root. Do NOT stop at an intermediate consequence like 'their value/job/project is at risk' or 'they can't do Y'. Keep asking 'why is THAT a problem for this audience?' until you reach their deepest, concrete human stake (livelihood, income, safety, health, standing, identity). Test: if you can still ask 'so why does that matter to them?' and get a real answer, you are not at the root yet. For one audience, different aspects often converge on the same terminal root (all of Brew & Bean's morning-rush aspects root in commuters' livelihood)." ;
+    po:example "The 40-minute wait is a problem for commuters because they arrive late. Arriving late is a problem for commuters because they get in trouble. Getting in trouble is a problem for commuters because they risk being fired. Being fired is a problem for commuters because they lose income. The root of the problem is that commuters' livelihood is at risk." .
+
+po:CustomerExperienceOfTheProblem a po:Object ;
+    po:slug "customer-experience-of-the-problem" ;
+    rdfs:label "Customer Experience of the Problem" ;
+    po:phase po:Criteria ;
+    po:type po:Attribute ;
+    po:question "\"When is this a problem for the audience?\"" ;
+    po:definition "When and where in the customer's experience the problem occurs." ;
+    po:formula "This is a problem for [audience] when [describe the moment in their customer experience: awareness, engagement, consideration, conversion, retention, or loyalty, in minute detail]." ;
+    po:example "This is a problem for commuters when they reach the order-and-pay step during the 8am rush, right after walking in." .
+
+po:StoryOfTheProblem a po:Object ;
+    po:slug "story-of-the-problem" ;
+    rdfs:label "Story of the Problem" ;
+    po:phase po:Criteria ;
+    po:type po:Attribute ;
+    po:question "\"Why is it meaningful for us to solve from the audience's perspective?\"" ;
+    po:definition "Why the problem is meaningful, told from the audience's own perspective (the storytelling component)." ;
+    po:formula "This is a meaningful problem for [audience] to solve because [tell the story from their perspective, what could happen, why are they focusing on it, what's it affecting?]" ;
+    po:example "This is a meaningful problem for commuters to solve because, in their words, they skip Brew & Bean to avoid missing their train and getting written up" .
+
+po:FormalProblemStatement a po:Object ;
+    po:slug "formal-problem-statement" ;
+    rdfs:label "Formal Problem Statement" ;
+    po:phase po:Criteria ;
+    po:type po:Deliverable ;
+    po:question "\"What's a problem that is worth solving for?\"" ;
+    po:definition "The combination of root, aspect, customer expeirence, and story behind a current use case-based problem." ;
+    po:formula "[Root of the problem] because [one aspect of the problem]. This is a problem for [audience] when [customer experience]. This is a meaningful problem for [audience] to solve because [storytelling]." ;
+    po:example "Commuters' livelihood is at risk because baristas hand-make every drink during the 8am rush. This is a problem for commuters when they reach order-and-pay in the morning rush. This is a meaningful problem for commuters to solve because they skip us to avoid missing their train." .
+
+po:Goal a po:Object ;
+    po:slug "goal" ;
+    rdfs:label "Goal" ;
+    po:phase po:Criteria ;
+    po:type po:Node ;
+    po:question "What outcome does the audience or business want to achieve?" ;
+    po:definition "An outcome that a user or a business is trying to achieve. There are two types: Life Goals are a goal in someone's life, and Situational Goal is the outcome to achieve within a specific Current Use Case or Supported Future Use Case." ;
+    po:formula "Situational goal (user): The outcome that the [audience] wants to achieve when experiencing this situation today is [outcome]; Life goal (user): The outcomes that [audience] want to achieve in their general life are [outcome 1, 2, ... x]; Business goal: We want [audience] to [outcome]." ;
+    po:constraint "A Goal is an outcome (a desired end-state), never a solution and never a measurement. No solution words (coffee, app); no metrics (under 3 min). Survival test: strip every solution and the goal still stands. User goals are in the audience's voice; a Business goal is in the business's voice: 'We want [audience] to [outcome].'" ;
+    po:example "Situational goal (user): The outcome that the commuter audience wants to achieve when experiencing this situation today is to start the workday alert and ready; Life goal (user): The outcomes that commuters want to achieve in their general life are to keep their job and stay financially secure; Business goal: We want commuters to keep coming back each morning." .
+
+po:Need a po:Object ;
+    po:slug "need" ;
+    rdfs:label "Need" ;
+    po:phase po:Criteria ;
+    po:type po:Node ;
+    po:question "What must be in place for the actor to reach a goal or solve the problem?" ;
+    po:definition "An adjective that describes the expectation that will have to be met in order to achieve the Goal. There are two different kinds of Needs: A Business Need is the expectation that the Business wants to meet to achieve the goal; the User Need is the expectation that the User wants to meet to achieve the goal." ;
+    po:formula "[audience] expects [describe the adjective that meets the expectation] in order to solve the problem" ;
+    po:constraint "A Need is written as an adjective or quality, never a sentence and never a solution. Extend it by naming what: 'Control of the order', 'Accuracy of the estimate'." ;
+    po:example "Commuters expect Speed in order to solve the problem" .
+
+po:ConsequencesToAvoid a po:Object ;
+    po:slug "consequences-to-avoid" ;
+    rdfs:label "Consequences to Avoid" ;
+    po:phase po:Criteria ;
+    po:type po:Attribute ;
+    po:question "What bad things is the user trying to avoid from happening?" ;
+    po:definition "The concrete harms the audience wants to prevent, drawn from the Root's 5 Whys, stated from the audience's side." ;
+    po:formula "[audience] are trying to avoid the following consequences when they experience [aspect]: [ consequence 1; consequence 2; consequence 3; ... consequence x]" ;
+    po:constraint "The 'when [situation]' clause is OPTIONAL: include it when the situational trigger matters, drop it for a plain story ('As a [persona] I want to... so that...'). [persona] is the audience. One Goal per user story; a ticket can hold several user stories that share the Goal but differ by audience or by the consequence/value for that audience. Expresses who, when, and why, never a solution." ;
+    po:example "Commuters are trying to avoid the following consequences when they experience the 40-minute line: being late for work; getting in trouble; getting fired; losing income" .
+
+po:UserStory a po:Object ;
+    po:slug "user-story" ;
+    rdfs:label "User Story" ;
+    po:phase po:Criteria ;
+    po:type po:Deliverable ;
+    po:question "\"Who's it for, what do they need, and why is it worth building?\"" ;
+    po:definition "A requirement framed around who it is for, the situation, the situational goal, and the value or consequence to avoid." ;
+    po:formula "As a [persona], when [situation], I want to [situational goal] so that [value add, or consequence to avoid]" ;
+    po:example "As a commuter, when I am rushing during the 8am peak, I want to start my day alert and ready so that I keep performing at work" .
+
+po:TradeOff a po:Object ;
+    po:slug "trade-off" ;
+    rdfs:label "Trade-Off" ;
+    po:phase po:Change ;
+    po:type po:Node ;
+    po:question "\"What do we lose when we decide this solution?\"" ;
+    po:definition "What the team gives up or sacrifices when it commits to a particular Solution; the cost side of a decision." ;
+    po:formula "To reach [goal], we give up [need]. We accept this because [value outcome]." ;
+    po:constraint "A Trade-Off is written between ProblemOps objects, never loose costs. What is gained is a Goal (an outcome); what is given up is a Need (a quality the audience expected, like Speed or Flexibility); the justification is a Value Outcome. Name one Need sacrificed and tie it to one Solution." ;
+    po:example "To reach commuters starting the workday alert and ready, we give up Flexibility in the order. We accept this because commuters still make their train." .
+
+po:Priorities a po:Object ;
+    po:slug "priorities" ;
+    rdfs:label "Priorities" ;
+    po:phase po:Commitment ;
+    po:type po:Node ;
+    po:question "\"What are we shipping first and later?\"" ;
+    po:definition "What to ship first and later, as a ranked set of commitments (for example, MoSCoW)." ;
+    po:formula "We rank each piece of work by risk and certainty: Top priority (high risk, low certainty): [items]; High priority (high risk, high certainty): [items]; Medium priority (low risk, low certainty): [items]; Low priority (low risk, high certainty): [items]." ;
+    po:constraint "Priorities are set with a MoSCoW risk-and-certainty matrix: top priority is high risk + low certainty (the dangerous unknowns to validate first); lowest is low risk + high certainty. Rank assumptions and pieces of work, not only problems." ;
+    po:example "We rank each piece of work by risk and certainty: Top priority (high risk, low certainty): whether commuters will pre-order at all; High priority (high risk, high certainty): cutting the 40-minute morning line; Medium priority (low risk, low certainty): adding a loyalty perk; Low priority (low risk, high certainty): refreshing the afternoon playlist." .
+
+po:Kpis a po:Object ;
+    po:slug "kpis" ;
+    rdfs:label "KPIs" ;
+    po:phase po:Commitment ;
+    po:type po:Deliverable ;
+    po:question "\"How do we know when we've succeeded?\"" ;
+    po:definition "Success measurements that tell us when we have met expectations." ;
+    po:formula "We will measure the success of [user goal] with the following metrics: [user KPI 1; user KPI 2; ... user KPI x;]. We will measure the success of [business goal] with the following metrics: [business KPI 1; business KPI 2; ... business KPI x;]" ;
+    po:example "We will measure the success of commuters starting the day alert and ready with the following metrics: average counter wait time; repeat morning visits. We will measure the success of recovering morning revenue with the following metrics: morning transactions; morning sales" .
+
+po:SupportedFutureUseCase a po:Object ;
+    po:slug "supported-future-use-case" ;
+    rdfs:label "Supported Future Use Cases" ;
+    po:phase po:Commitment ;
+    po:type po:Deliverable ;
+    po:question "\"What scenarios should we support when we make the change?\"" ;
+    po:definition "A scenario we commit to support in the future. Each maps to one or more current Aspects it is meant to resolve." ;
+    po:formula "A [audience] [describe the scenario we want to support: only WHAT, not HOW or WHY]" ;
+    po:example "A commuter places a pre-order and picks it up from a ready shelf without waiting in the main line" .
+
+po:ValueOutcomes a po:Object ;
+    po:slug "value-outcomes" ;
+    rdfs:label "Value Outcomes" ;
+    po:phase po:Commitment ;
+    po:type po:Node ;
+    po:question "\"What value will we have achieved when we solve these problems?\"" ;
+    po:definition "The value you will bring to the world when you solve a set of problems, as described from the perspective of the audience you're solving for" ;
+    po:formula "For [audience], will bring the following value: [value outcome] because today, [Aspect 1; AND Aspect 2; AND Aspect 3; AND ... Aspect x]" ;
+    po:example "For commuters, will bring the following value: they start the workday alert and on time because today, baristas hand-make every drink during the 8am rush leading to 40-minute waits" .
+
+po:BarriersToSuccess a po:Object ;
+    po:slug "barriers-to-success" ;
+    rdfs:label "Barriers to Success" ;
+    po:phase po:Commitment ;
+    po:type po:Node ;
+    po:question "\"What's stopping us from succeeding?\"" ;
+    po:definition "The obstacles that could stop the team from achieving its Value Outcomes and solving the targeted Aspects." ;
+    po:formula "[ Barrier 1; Barrier 2; Barrier 3; .... Barrier x] will stop us from succeeding in trying to solve the following problems: [ Aspect 1; Aspect 2; Aspect 3; ... Aspect x]" ;
+    po:example "A cramped counter; a missing pre-order app; too few baristas will stop us from succeeding in trying to solve the following problems: the 40-minute morning-rush line" .
+
+po:ScopeOfOutcomes a po:Object ;
+    po:slug "scope-of-outcomes" ;
+    rdfs:label "Scope of Outcomes" ;
+    po:phase po:Commitment ;
+    po:type po:Node ;
+    po:question "\"How do we know when we're done?\"" ;
+    po:definition "The full set of outcomes the team commits to achieving across the whole effort; the overall definition of done." ;
+    po:formula "We will [value outcome] by: [outcome 1; outcome 2; outcome 3; ... outcome x]" ;
+    po:constraint "A Scope of Outcomes is one Value Outcome and the outcomes that deliver it: one row of the Vision and Scope worksheet, and the definition of done for that single value. A Release Scope bundles several Scope of Outcomes together." ;
+    po:example "We will help commuters start the workday alert and on time by: helping them order ahead of the line; helping them grab a ready coffee; helping them pay without waiting." .
+
+po:ReleaseScope a po:Object ;
+    po:slug "release-scope" ;
+    rdfs:label "Release Scope" ;
+    po:phase po:Collaboration ;
+    po:type po:Deliverable ;
+    po:question "\"What outcomes are we shipping in this increment?\"" ;
+    po:definition "The slice of outcomes shipped in one specific release or increment (a subset of the Scope of Outcomes)." ;
+    po:formula "This release delivers the following Scope of Outcomes: [scope of outcomes 1; scope of outcomes 2; ... scope of outcomes x]" ;
+    po:constraint "A Release Scope is the deliverable for one release. It bundles multiple Scope of Outcomes and names which ones it commits to, never the outcome detail itself (that lives inside each Scope of Outcomes). One Release Scope per release." ;
+    po:example "This release delivers the following Scope of Outcomes: commuters start the workday alert and on time; the counter crew keeps up during the rush." .
+
+po:ReleaseTracking a po:Object ;
+    po:slug "release-tracking" ;
+    rdfs:label "Release Tracking" ;
+    po:phase po:Collaboration ;
+    po:type po:Node ;
+    po:question "\"How is the work going against the plan?\"" ;
+    po:definition "Tracking how the work is going against the plan." ;
+    po:formula "We are tracking [release-scope] against the plan by monitoring [kpis]." ;
+    po:constraint "Release Tracking watches progress, not outcomes. What is tracked is a Release; what is watched is a set of KPIs. State it as live progress against the plan, never as a finished Result or Impact." ;
+    po:example "We are tracking the pre-order release against the plan by monitoring average morning wait time and repeat visits." .
+
+po:AcceptanceCriteria a po:Object ;
+    po:slug "acceptance-criteria" ;
+    rdfs:label "Acceptance Criteria" ;
+    po:phase po:Collaboration ;
+    po:type po:Deliverable ;
+    po:question "\"What is needed to accept the solution?\"" ;
+    po:definition "The checks a solution must pass to be accepted as done and correct, drawn from the user story, the problem, the goals, and the committed scope." ;
+    po:formula "User Story: [user stories]. Background: [where this came from and why]. Problem statements: [formal problem statements]. Goals: [user and business goals]. Expected deliverables: [what gets handed off]. Scope: [the definition of done]. Acceptance: [the explicit instructions to call it done]." ;
+    po:constraint "Acceptance Criteria dictate the need (user, business, technical), never the solution. One Goal per User Story, but one User Story can map to several Formal Problem Statements; a ticket can hold several User Stories that share the Goal but differ by audience and the consequences or value for that audience. Write every instruction explicitly; if it's not here, it doesn't exist to the builder." ;
+    po:example "User Story: the commuter pay-in-app story. Background: commuters abandoned the morning line, so we are adding pre-order. Problem statements: the 40-minute line; the abandoned-order waste. Goals: start the workday on time; recover morning revenue. Expected deliverables: the order screen; the pickup shelf. Scope: a commuter can order and pay in under 30 seconds. Acceptance: the Pay button is disabled until a card is saved; a confirmation shows a pickup time." .
+
+po:Decision a po:Object ;
+    po:slug "decision" ;
+    rdfs:label "Decision" ;
+    po:phase po:Change ;
+    po:type po:Node ;
+    po:question "\"What did we decide, and why?\"" ;
+    po:definition "A choice or line of thinking the team commits to (a 'Bean' in ProblemOps stories)." ;
+    po:formula "We have decided to prioritize [problems]" ;
+    po:example "We have decided to prioritize the morning-rush line that risks commuters' livelihood" .
+
+po:Solution a po:Object ;
+    po:slug "solution" ;
+    rdfs:label "Solution" ;
+    po:phase po:Change ;
+    po:type po:Deliverable ;
+    po:question "\"How will we solve the problem?\"" ;
+    po:definition "How we meet the expectation or solve the problem; an assumption about how to achieve the goal." ;
+    po:formula "We will solve [aspect] and help [audience] achieve [goal], and help them [need], by [describe HOW we will do it]." ;
+    po:example "We will solve the 40-minute morning line and help commuters achieve starting the workday alert and ready, and help them with Speed, by adding phone pre-order and a ready-to-grab pickup shelf." .
+
+po:Result a po:Object ;
+    po:slug "result" ;
+    rdfs:label "Result" ;
+    po:phase po:Change ;
+    po:type po:Node ;
+    po:question "\"What happened when we delivered the solution?\"" ;
+    po:definition "What measurably happened for the audience after a Solution was delivered, read against the KPIs, such as changes in behavior or usage." ;
+    po:formula "When we delivered [solution] for [audience], we measured [KPI 1, KPI 2, ... KPI x], and this resulted in [describe the result that came from this for the audience, how did the behavior change, how did the usage change?]" ;
+    po:example "When we delivered phone pre-order for commuters, we measured average wait time and repeat visits, and this resulted in the morning wait falling from 9 minutes to 4 and commuters returning" .
+
+po:Impact a po:Object ;
+    po:slug "impact" ;
+    rdfs:label "Impact" ;
+    po:phase po:Change ;
+    po:type po:Node ;
+    po:question "\"What change have we actually made in the world?\"" ;
+    po:definition "The change actually made in the world as a result of the work." ;
+    po:formula "When we delivered [result], we impacted the experience in the following ways: [describe the impact we made]." ;
+    po:example "When we delivered the shorter morning wait, we impacted the experience in the following ways: over a season Brew & Bean won back the commuter crowd and became their reliable morning stop" .
+
+po:ReleaseVision a po:Object ;
+    po:slug "release-vision" ;
+    rdfs:label "Release Vision" ;
+    po:phase po:Commitment ;
+    po:type po:Deliverable ;
+    po:question "\"What future is this release committing to, and for whom?\"" ;
+    po:definition "The deliverable that sets a release's direction, composed from existing objects: a vision statement plus the audience, problems, business goals, value outcomes, barriers, KPIs, and supported use cases the release commits to." ;
+    po:formula "Vision Statement: [vision statement]. Audience: [audience]. Problems to solve: [formal problem statements]. Business goals: [business goals]. Value outcomes: [value outcomes]. Competitive advantage: [competitive advantage]. Barriers to success: [barriers to success]. Costs: [costs]. KPIs: [kpis]. Use cases to support: [supported future use cases]." ;
+    po:constraint "A Release Vision is composed by reference: ten sections, most pulled from existing objects (Audience, Formal Problem Statement, business Goals, Value Outcomes, Competitive Advantage, Barriers to Success, Costs, KPIs, Supported Future Use Cases), only the Vision Statement written fresh. One user group per vision board: one MVP (near-term) and one MMP (long-term) per audience." ;
+    po:example "Vision Statement: For commuters, we envision a future where grabbing great coffee never costs them their morning. Audience: downtown salaried commuters aged 25 to 45. Problems to solve: the 8am line that risks their livelihood. Business goals: recover the lost morning revenue. Value outcomes: commuters start the workday alert and on time. Competitive advantage: we own the in-shop pickup shelf. Barriers to success: a cramped counter and a missing pre-order app. Costs: a counter tablet and extra morning staffing. KPIs: average morning wait time; repeat morning visits. Use cases to support: a commuter pre-orders and picks up from a ready shelf." .
+
+po:Epic a po:Object ;
+    po:slug "epic" ;
+    rdfs:label "Epic" ;
+    po:phase po:Collaboration ;
+    po:type po:Node ;
+    po:question "\"What large body of work groups these features together?\"" ;
+    po:definition "A large body of work in the backlog that groups related features. One Backlog/Roadmap has many Epics; one Epic has many Features." ;
+    po:formula "Epic-level User Story: [user story]. Features: [features]. Tasks: [tasks]." ;
+    po:constraint "An Epic is a container, composed by reference: it holds one epic-level User Story and the Features (and their Tasks) that belong to it. One Epic has many Features. Do not put delivery detail here; that lives in the Tasks." ;
+    po:example "Epic-level User Story: As a commuter I want a faster morning so that I keep my job. Features: phone pre-order; a ready-to-grab pickup shelf. Tasks: build the order screen; wire up payments; set up the shelf." .
+
+po:Feature a po:Object ;
+    po:slug "feature" ;
+    rdfs:label "Feature" ;
+    po:phase po:Collaboration ;
+    po:type po:Node ;
+    po:question "\"What capability groups these tasks together?\"" ;
+    po:definition "A capability in the backlog that groups related tasks. One Epic has many Features; one Feature has many Tasks." ;
+    po:formula "Feature-level User Story: [user story]. Tasks: [tasks]." ;
+    po:constraint "A Feature is a container, composed by reference: it holds one feature-level User Story and the Tasks that deliver it. One Feature has many Tasks. Delivery detail lives in the Tasks, not here." ;
+    po:example "Feature-level User Story: As a commuter I want to order from my phone so that I skip the line. Tasks: build the order screen; wire up payments; confirm the pickup time." .
+
+po:Task a po:Object ;
+    po:slug "task" ;
+    rdfs:label "Task" ;
+    po:phase po:Collaboration ;
+    po:type po:Node ;
+    po:question "\"What single piece of work delivers part of a feature?\"" ;
+    po:definition "An independent piece of work under a Feature. It carries the delivery instructions: user story, acceptance criteria, use case scenarios, BDD scenarios, task flows, prototypes, and annotations." ;
+    po:formula "Task-level User Story: [user story]. Acceptance Criteria: [acceptance criteria]. Use Case Scenarios: [use case scenarios]. BDD Scenarios: [bdd scenarios]. Task Flows: [task flows]. Prototypes: [prototypes]. Annotations: [annotations]." ;
+    po:constraint "A Task is the unit of delivery, composed by reference: it pulls in its own User Story, Acceptance Criteria, Use Case Scenarios, BDD Scenarios, Task Flows, Prototypes, and Annotations, not re-invented. One Feature has many Tasks." ;
+    po:example "Task-level User Story: As a commuter I want to pay in the app so that I check out fast. Acceptance Criteria: a commuter pays in under 30 seconds. Use Case Scenarios: happy path pays and confirms; non-happy path the card is declined. BDD Scenarios: Given a saved card, When I tap pay, Then the order confirms. Task Flows: tap pay through to the confirmation screen. Prototypes: the checkout mockup. Annotations: the button states are noted." .
+
+po:UseCaseScenario a po:Object ;
+    po:slug "use-case-scenario" ;
+    rdfs:label "Use Case Scenario" ;
+    po:phase po:Collaboration ;
+    po:type po:Deliverable ;
+    po:question "\"What situation does the user go through, step by step, and what happens?\"" ;
+    po:definition "A walkthrough of the business logic a user goes through to carry out a task, written as a Happy Path and the Non-Happy Paths. Based on persona, so it changes per audience." ;
+    po:formula "Use case: [the situation]. Happy path: [the straightforward steps and expected result]. Non-happy path: [the error, edge, and alternate cases]." ;
+    po:constraint "Always write BOTH the Happy Path (the common, straightforward scenario) and the Non-Happy Paths (errors, edges, alternates). Use case scenarios are based on persona, so they change per audience. Not a solution spec; a situation walkthrough." ;
+    po:example "Use case: an admin logs into the system. Happy path: the admin enters correct credentials and reaches the dashboard. Non-happy path: forgot password; locked out of the account; not an existing user." .
+
+po:CompetitiveAdvantage a po:Object ;
+    po:slug "competitive-advantage" ;
+    rdfs:label "Competitive Advantage" ;
+    po:phase po:Commitment ;
+    po:type po:Node ;
+    po:question "\"What's our unique advantage over competitors?\"" ;
+    po:definition "The unique, defensible difference from competitors that lets you deliver value they cannot." ;
+    po:formula "Unlike [competitors], we [the differentiator], which lets us deliver [value outcome] where they cannot." ;
+    po:constraint "A Competitive Advantage names a real, defensible difference from named competitors, tied to a Value Outcome you can deliver and they cannot. Not a generic strength; a specific difference." ;
+    po:example "Unlike generic coffee apps, we own the pickup shelf inside the shop, which lets us deliver coffee ready the moment commuters arrive where they cannot." .
+
+po:Costs a po:Object ;
+    po:slug "costs" ;
+    rdfs:label "Costs" ;
+    po:phase po:Commitment ;
+    po:type po:Node ;
+    po:question "\"What time, money, or energy will this release cost us?\"" ;
+    po:definition "The time, money, or energy the team spends to deliver a release." ;
+    po:formula "To deliver [release scope], we will spend [the time, money, or energy]." ;
+    po:constraint "A Cost is the time, money, or energy spent to deliver a Release Scope. State the resource concretely (hours, dollars, effort), not a vague risk. Distinct from a Trade-Off, which gives up a Need, not a resource." ;
+    po:example "To deliver phone pre-order, we will spend the cost of a counter tablet, extra pickup-shelf staffing each morning, and the time to train baristas." .
+
+po:BddScenario a po:Object ;
+    po:slug "bdd-scenario" ;
+    rdfs:label "BDD Scenario" ;
+    po:phase po:Collaboration ;
+    po:type po:Deliverable ;
+    po:question "\"Given a pre-condition, when an action happens, what outcome is expected?\"" ;
+    po:definition "An executable behavior specification in Given/When/Then, derived from the Use Case Scenario's paths." ;
+    po:formula "Given [pre-condition], When [the action happens], Then [the expected outcome]." ;
+    po:constraint "A BDD Scenario is written in Given/When/Then, one per behavior, covering the happy path AND the non-happy paths from the Use Case Scenario. Executable and testable; describes behavior, never implementation." ;
+    po:example "Given a commuter with a saved card, When they tap Pay, Then the order is confirmed and a pickup time is shown." .
+
+po:Prototype a po:Object ;
+    po:slug "prototype" ;
+    rdfs:label "Prototype" ;
+    po:phase po:Collaboration ;
+    po:type po:Deliverable ;
+    po:question "\"How does the solution let the user reach the outcome?\"" ;
+    po:definition "A visual mock that shows how a Solution achieves the Goal (the outcome) for a Task's Use Case Scenarios." ;
+    po:formula "A prototype of [the outcome] that shows how [the solution] achieves it, across [the use case scenarios] it supports." ;
+    po:constraint "A Prototype shows HOW a Solution achieves the outcome (the Goal), screen by screen, across its Use Case Scenarios. It is a stand-in to test and align on, not the final build. Lead with the outcome, then show the solution that reaches it." ;
+    po:example "A prototype of commuters starting the workday on time that shows how phone pre-order achieves it, across the pay-in-app and grab-and-go use cases it supports." .
+
+po:Annotation a po:Object ;
+    po:slug "annotation" ;
+    rdfs:label "Annotation" ;
+    po:phase po:Collaboration ;
+    po:type po:Attribute ;
+    po:question "\"What must the builder know that isn't obvious from the design?\"" ;
+    po:definition "A specific note on a Prototype or Task capturing a rule, state, edge, or behavior the builder must know." ;
+    po:formula "On [the prototype or task], note that [the detail, rule, or behavior the builder must know]." ;
+    po:constraint "An Annotation is a specific instruction attached to a Prototype or Task: a rule, state, edge, or behavior the builder would otherwise guess. One note per detail. If it is not annotated, it does not exist to the builder." ;
+    po:example "On the checkout prototype, note that the Pay button is disabled until a card is saved, and shows a spinner while the charge is processing." .
+
+po:Backlog a po:Object ;
+    po:slug "backlog" ;
+    rdfs:label "Backlog" ;
+    po:phase po:Collaboration ;
+    po:type po:Node ;
+    po:question "\"What work is queued, and in what priority order?\"" ;
+    po:definition "The prioritized list of all work (Epics, Features, Tasks), ranked by Priorities. The 'what', not the 'when'." ;
+    po:formula "The backlog holds the following Epics, ranked by priority: [epic 1; epic 2; ... epic x]." ;
+    po:constraint "A Backlog is the prioritized list of work: it holds many Epics (and their Features and Tasks), ranked by Priorities. It answers WHAT and in what order, not WHEN. The time dimension is the Roadmap." ;
+    po:example "The backlog holds the following Epics, ranked by priority: faster ordering; reliable pickup; commuter loyalty." .
+
+po:Roadmap a po:Object ;
+    po:slug "roadmap" ;
+    rdfs:label "Roadmap" ;
+    po:phase po:Collaboration ;
+    po:type po:Node ;
+    po:question "\"When will each slice of work land?\"" ;
+    po:definition "The time-sequencing of Release Scopes and their Epics across a timeline. The 'when', drawn from the Backlog's 'what'." ;
+    po:formula "The roadmap sequences the following Release Scopes over time: [release scope 1; release scope 2; ... release scope x]." ;
+    po:constraint "A Roadmap places work on a timeline: it sequences Release Scopes (and their Epics) over time. It answers WHEN, drawing from the Backlog's priority order. The ranked list itself is the Backlog. A roadmap shows the EPICS, not the work under the epics. A roadmap ties the Scope of Outcomes to the Epics. A roadmap shows the timeline in months and quarters." ;
+    po:example "The roadmap sequences the following Release Scopes over time: the morning-rush release first, then afternoon ambiance, then loyalty." .
+
+po:TaskFlow a po:Object ;
+    po:slug "task-flow" ;
+    rdfs:label "Task Flow" ;
+    po:phase po:Collaboration ;
+    po:type po:Deliverable ;
+    po:question "\"What is the sequence, logic, and outcomes of this use case?\"" ;
+    po:definition "A diagram of a Use Case Scenario: the sequence of steps, the decisions users or the system make, the branches, and the result of each path. A visual artifact, not a sentence." ;
+    po:constraint "A Task Flow is a diagram, not a sentence: it must show a Start, each step, every decision (true/false or case/switch) with its branches, the Result of each path, and an End. It must cover the non-happy branches, not only the happy path. It visualizes a Use Case Scenario. A Task Flow must be formatted in the structure of UML visual language: squares, circles, diamonds, and parallelograms, in proper structure following the stanards. Task flows must flow left-to-right and top-down, and follow a path to the right. A task flow must showcase the proper structure for methods, loops, if / else, and case / switch statements following proper UML format." ;
+    po:example "Start -> login -> set price preferences -> dashboard shows in-range options -> decision: click a house (see details) OR go to Explore (change the filter) -> result: reach housing that fits the budget -> End." .
+
+#################################################################
+# Edges (105), with RDF-star annotations
+#################################################################
+
+po:Segmentation po:divides po:Audience {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "A segmentation divides one audience into trait-based groups." ;
+    po:workedExample "Brew & Bean segments its audience into commuters, remote workers, and students."
+|} .
+
+po:Audience po:hasMotivation po:Motivations {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "A motivation is the deeper reason an audience acts, the larger purpose behind its goals." ;
+    po:workedExample "Commuters are motivated to get to work on time, and to feed their caffeine habit."
+|} .
+
+po:Audience po:holds po:Goal {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "An audience holds goals, the outcomes it wants." ;
+    po:workedExample "A commuter holds the goal of starting the workday alert and ready."
+|} .
+
+po:Audience po:expects po:Need {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "An audience expects certain needs, qualities like Speed or Control, to be met." ;
+    po:workedExample "Commuters expect Speed, a fast way to order and pay."
+|} .
+
+po:Audience po:experiences po:Aspect {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "An audience runs into aspects, the situations that must change." ;
+    po:workedExample "Commuters experience the 8am line that makes them late."
+|} .
+
+po:Audience po:wantsToAvoid po:ConsequencesToAvoid {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "An audience wants to avoid certain consequences." ;
+    po:workedExample "Commuters want to avoid being late, getting in trouble, and risking their job."
+|} .
+
+po:Aspect po:isRootedIn po:RootOfTheProblem {|
+    po:cardinality "one-to-one" ;
+    po:plainEnglish "Each aspect has a root: the end of the 5 whys, the deepest reason it is a problem." ;
+    po:workedExample "Five whys: hand-made drinks cause a 40-minute wait, which makes commuters late, which risks their job, which threatens their livelihood. The root is that livelihood risk."
+|} .
+
+po:Aspect po:occursDuring po:CustomerExperienceOfTheProblem {|
+    po:cardinality "one-to-one" ;
+    po:plainEnglish "An aspect happens at a specific moment in the customer journey." ;
+    po:workedExample "The line hits right at order-and-pay, between walking in and getting coffee."
+|} .
+
+po:Aspect po:isToldBy po:StoryOfTheProblem {|
+    po:cardinality "one-to-one" ;
+    po:plainEnglish "A story says why the aspect matters, in the audience's words." ;
+    po:workedExample "A commuter says, 'I skip Brew & Bean so I don't risk my train.'"
+|} .
+
+po:Aspect po:entails po:ConsequencesToAvoid {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "An aspect carries the consequences the audience fears." ;
+    po:workedExample "The line carries real harms: being late, getting in trouble, risking the job."
+|} .
+
+po:Aspect po:isPartOf po:FormalProblemStatement {|
+    po:cardinality "one-to-one" ;
+    po:plainEnglish "The aspect is the core of its formal problem statement." ;
+    po:workedExample "The 8am line becomes the aspect inside the written problem."
+|} .
+
+po:RootOfTheProblem po:isPartOf po:FormalProblemStatement {|
+    po:cardinality "one-to-one" ;
+    po:plainEnglish "The root is one piece of the formal problem statement." ;
+    po:workedExample "The root (commuters' livelihood is at risk) sits inside the statement as the deepest reason it matters."
+|} .
+
+po:CustomerExperienceOfTheProblem po:isPartOf po:FormalProblemStatement {|
+    po:cardinality "one-to-one" ;
+    po:plainEnglish "The moment it happens is part of the formal problem statement." ;
+    po:workedExample "At order-and-pay during the 8am rush is the when inside the statement."
+|} .
+
+po:StoryOfTheProblem po:isPartOf po:FormalProblemStatement {|
+    po:cardinality "one-to-one" ;
+    po:plainEnglish "The audience's story is part of the formal problem statement." ;
+    po:workedExample "I skip Brew & Bean so I don't miss my train is the story inside the statement."
+|} .
+
+po:Goal po:isPursuedIn po:Aspect {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "A goal is chased inside a specific situation." ;
+    po:workedExample "The goal 'start the workday alert and ready' is pursued inside the morning-rush aspect."
+|} .
+
+po:Need po:isRequiredFor po:Goal {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "A need is a quality (an adjective, like Speed or Accuracy) that must be in place to reach a goal." ;
+    po:workedExample "To start the workday alert and ready, the need is Speed, a fast way to order and pay."
+|} .
+
+po:Goal po:answers po:Motivations {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "A goal is the concrete answer to a motivation." ;
+    po:workedExample "The motivation 'feed the caffeine habit' becomes the goal 'start the workday alert and ready'."
+|} .
+
+po:Assumption po:isMadeAbout po:Aspect {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "We make unproven assumptions about an aspect." ;
+    po:workedExample "We assume the line, not prices, is why commuters leave. That is a guess."
+|} .
+
+po:Assumption po:isMadeAbout po:Goal {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "We make assumptions about what goal the audience really has." ;
+    po:workedExample "We assume the goal is to be alert and ready, not to enjoy a fancier drink."
+|} .
+
+po:Assumption po:isMadeAbout po:Need {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "We make assumptions about what the audience needs." ;
+    po:workedExample "We assume the real need is Speed, not Affordability."
+|} .
+
+po:Assumption po:isMadeAbout po:Solution {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "A solution itself is an assumption until tested." ;
+    po:workedExample "We assume phone pre-order will actually cut the wait."
+|} .
+
+po:UserStory po:expresses po:Goal {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "A user story captures the goal from the person's view." ;
+    po:workedExample "As a commuter in the 8am rush, I want to start my day alert and ready, so I keep performing at work."
+|} .
+
+po:UserStory po:addresses po:Need {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "A user story names the need it serves." ;
+    po:workedExample "That story addresses the Speed need, fast ordering."
+|} .
+
+po:UserStory po:avoids po:ConsequencesToAvoid {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "A user story says which bad outcome it prevents." ;
+    po:workedExample "It prevents the commuter being late and the harms that follow, like trouble at work."
+|} .
+
+po:UserStory po:serves po:Audience {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "A user story is written for one audience group." ;
+    po:workedExample "This story serves commuters, not students."
+|} .
+
+po:Decision po:selects po:FormalProblemStatement {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "A decision is the team agreeing which problem to take on." ;
+    po:workedExample "Brew & Bean decides: yes, we solve the morning-rush problem now."
+|} .
+
+po:Decision po:orders po:Priorities {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "A decision sets what comes first and later." ;
+    po:workedExample "They decide pre-order beats a loyalty program, setting the order."
+|} .
+
+po:Priorities po:rank po:FormalProblemStatement {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "Priorities decide which problems to solve first." ;
+    po:workedExample "The morning-rush problem is ranked above the weak afternoon playlist."
+|} .
+
+po:Priorities po:rank po:SupportedFutureUseCase {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "Priorities rank which future situations to support first." ;
+    po:workedExample "Let commuters pre-order' is ranked ahead of 'add loyalty'."
+|} .
+
+po:SupportedFutureUseCase po:resolves po:Aspect {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "A future use case is the new situation that fixes current aspects." ;
+    po:workedExample "Pre-order and pick up at a shelf' resolves the long-line aspect."
+|} .
+
+po:SupportedFutureUseCase po:pursues po:Goal {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "A future use case aims at a goal." ;
+    po:workedExample "Pre-order pickup pursues the goal 'start the workday alert and ready'."
+|} .
+
+po:Kpis po:measure po:Goal {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "A KPI is the number that tells you a goal was met." ;
+    po:workedExample "The goal 'start the workday alert and ready' is tracked by proxy KPIs like average wait time and repeat visits."
+|} .
+
+po:ValueOutcomes po:comeFromSolving po:Aspect {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "Solving an aspect delivers value to the audience." ;
+    po:workedExample "Fixing the line delivers 'commuters get coffee and still make their train'."
+|} .
+
+po:ValueOutcomes po:accrueTo po:Audience {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "The value lands with a specific audience." ;
+    po:workedExample "That value goes to the commuter group first."
+|} .
+
+po:BarriersToSuccess po:block po:ValueOutcomes {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "Barriers are what could stop the value happening." ;
+    po:workedExample "No pre-order app and a tiny counter could block faster service."
+|} .
+
+po:BarriersToSuccess po:threaten po:Aspect {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "Barriers can stop a given aspect from being solved." ;
+    po:workedExample "A cramped counter threatens any fix for the line."
+|} .
+
+po:ScopeOfOutcomes po:commits po:SupportedFutureUseCase {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "The scope says which future use cases we commit to this release." ;
+    po:workedExample "Release 1's scope commits to pre-order pickup, not loyalty."
+|} .
+
+po:ScopeOfOutcomes po:targets po:ValueOutcomes {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "The scope is set to hit specific value outcomes." ;
+    po:workedExample "Release 1 targets 'commuters make their train'."
+|} .
+
+po:ScopeOfOutcomes po:isBoundedBy po:FormalProblemStatement {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "The scope is drawn around the problems it will solve." ;
+    po:workedExample "Release 1's scope is bounded by the morning-rush problem."
+|} .
+
+po:Solution po:solves po:Aspect {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "A solution is how we fix the aspect." ;
+    po:workedExample "Phone pre-order solves the long-line aspect."
+|} .
+
+po:Solution po:achieves po:Goal {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "A solution is meant to achieve the goal." ;
+    po:workedExample "Pre-order helps achieve the goal 'start the workday alert and ready' by getting them caffeinated fast."
+|} .
+
+po:Solution po:meets po:Need {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "A solution meets the Need (a quality) behind the goal." ;
+    po:workedExample "Pre-order meets the Speed need, faster ordering."
+|} .
+
+po:Solution po:serves po:Audience {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "A solution is built for a specific audience." ;
+    po:workedExample "Pre-order serves commuters first."
+|} .
+
+po:TradeOff po:isIncurredBy po:Solution {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "Every solution has a trade-off, something given up." ;
+    po:workedExample "Pre-order's trade-off: buying a tablet and staffing a pickup shelf."
+|} .
+
+po:AcceptanceCriteria po:accept po:Solution {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "Acceptance criteria are the checks a solution must pass to be done." ;
+    po:workedExample "Pre-order is accepted only if a commuter can order and pay in 30 seconds."
+|} .
+
+po:AcceptanceCriteria po:deriveFrom po:UserStory {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "Acceptance criteria come from the user story they test." ;
+    po:workedExample "They come from the 'grab a ready coffee' commuter story."
+|} .
+
+po:AcceptanceCriteria po:checkAgainst po:Goal {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "Acceptance criteria check that the goal is actually met." ;
+    po:workedExample "They check whether the solution helps commuters start the day alert and ready."
+|} .
+
+po:AcceptanceCriteria po:checkAgainst po:FormalProblemStatement {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "Acceptance criteria stay tied to the problem being solved." ;
+    po:workedExample "They reference the morning-rush problem so the test stays honest."
+|} .
+
+po:AcceptanceCriteria po:stayWithin po:ScopeOfOutcomes {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "Acceptance criteria stay inside the committed scope." ;
+    po:workedExample "They don't test loyalty features that are out of Release 1's scope."
+|} .
+
+po:ReleaseScope po:ships po:Solution {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "A release ships the actual solutions." ;
+    po:workedExample "Release 1 ships the phone pre-order and the pickup shelf."
+|} .
+
+po:ReleaseScope po:delivers po:ScopeOfOutcomes {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "A release delivers the committed scope." ;
+    po:workedExample "Release 1 delivers the scope it committed to."
+|} .
+
+po:ReleaseTracking po:tracks po:ReleaseScope {|
+    po:cardinality "one-to-one" ;
+    po:plainEnglish "Release tracking watches the release against the plan." ;
+    po:workedExample "A board shows pre-order on track and the shelf running late."
+|} .
+
+po:ReleaseTracking po:monitors po:Kpis {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "Release tracking watches the KPIs as work ships." ;
+    po:workedExample "It watches average wait time each morning."
+|} .
+
+po:Result po:isProducedBy po:Solution {|
+    po:cardinality "one-to-one" ;
+    po:plainEnglish "After it ships, the solution produces a result." ;
+    po:workedExample "Two weeks in, average morning wait fell from 9 minutes to 4."
+|} .
+
+po:Result po:isMeasuredAgainst po:Kpis {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "You judge the result against the KPIs you set." ;
+    po:workedExample "4 minutes is read against the 'under 3 minutes' target."
+|} .
+
+po:Result po:showsWhetherItAchieved po:Goal {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "The result shows whether the goal was reached." ;
+    po:workedExample "The result shows whether commuters actually started the day alert and ready."
+|} .
+
+po:Result po:showsWhetherItMet po:Need {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "The result shows whether the need was met." ;
+    po:workedExample "It shows ordering got faster but not instant."
+|} .
+
+po:Result po:showsWhetherItSolved po:FormalProblemStatement {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "The result shows whether the problem was solved." ;
+    po:workedExample "It shows the morning-rush problem eased but is not gone."
+|} .
+
+po:Result po:isConfirmedBy po:AcceptanceCriteria {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "Acceptance criteria confirm whether the result counts as done." ;
+    po:workedExample "The 30-second criterion confirms pre-order mostly passes."
+|} .
+
+po:Result po:accruesTo po:Audience {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "The result is felt by the audience." ;
+    po:workedExample "Commuters feel the shorter wait, and some come back."
+|} .
+
+po:Impact po:resultsFrom po:Result {|
+    po:cardinality "one-to-one" ;
+    po:plainEnglish "Impact is the lasting change the result creates." ;
+    po:workedExample "Over a season, Brew & Bean wins back the commuter crowd."
+|} .
+
+po:Impact po:realizes po:ValueOutcomes {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "Impact is the value outcomes actually coming true." ;
+    po:workedExample "The won-back commuters realize the value 'they make their train'."
+|} .
+
+po:Impact po:changes po:Audience {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "Impact is a real change in the audience's world." ;
+    po:workedExample "Commuters now treat Brew & Bean as their reliable stop."
+|} .
+
+po:Decision po:updates po:Assumption {|
+    po:cardinality "many-to-many" ;
+    po:plainEnglish "A decision is revisited as assumptions are proven or broken." ;
+    po:workedExample "Learning that commuters will pre-order confirms the bet and the decision holds."
+|} .
+
+po:ReleaseVision po:isFor po:Audience {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "A Release Vision is written for one audience group." ;
+    po:workedExample "The morning-rush vision is written for commuters; students get their own vision."
+|} .
+
+po:ReleaseVision po:states po:FormalProblemStatement {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "The vision states the problems it commits to solving." ;
+    po:workedExample "The vision states the 8am-line problem that risks commuters' livelihood."
+|} .
+
+po:ReleaseVision po:sets po:Goal {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "The vision sets the business goals for the release." ;
+    po:workedExample "The vision sets the goal of recovering lost morning revenue."
+|} .
+
+po:ReleaseVision po:promises po:ValueOutcomes {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "The vision promises the value the audience will get." ;
+    po:workedExample "The vision promises that commuters start the workday on time."
+|} .
+
+po:ReleaseVision po:claims po:CompetitiveAdvantage {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "The vision claims the advantages that set this release apart." ;
+    po:workedExample "The vision claims the in-shop pickup shelf competitors can't match."
+|} .
+
+po:ReleaseVision po:names po:BarriersToSuccess {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "The vision names the barriers that could stop it." ;
+    po:workedExample "The vision names the cramped counter and the missing pre-order app."
+|} .
+
+po:ReleaseVision po:budgets po:Costs {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "The vision budgets the time, money, and energy it will cost." ;
+    po:workedExample "The vision budgets a counter tablet and extra morning staffing."
+|} .
+
+po:ReleaseVision po:isMeasuredBy po:Kpis {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "The vision's success is measured by its KPIs." ;
+    po:workedExample "The vision is measured by average morning wait and repeat visits."
+|} .
+
+po:ReleaseVision po:commitsTo po:SupportedFutureUseCase {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "The vision commits to the future use cases it will support." ;
+    po:workedExample "The vision commits to a commuter pre-ordering and grabbing from a shelf."
+|} .
+
+po:ReleaseScope po:breaksDown po:ReleaseVision {|
+    po:cardinality "one-to-one" ;
+    po:plainEnglish "A release scope breaks one release vision down into its outcomes; one vision has exactly one release scope." ;
+    po:workedExample "The morning-rush release scope breaks the commuter vision into its scope-of-outcomes."
+|} .
+
+po:Backlog po:lists po:Epic {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "The backlog holds every epic of work, ranked." ;
+    po:workedExample "Brew & Bean's backlog holds the faster-ordering, reliable-pickup, and loyalty epics."
+|} .
+
+po:Backlog po:lists po:Feature {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "The backlog also holds the features under its epics." ;
+    po:workedExample "The backlog holds the phone-pre-order and pickup-shelf features."
+|} .
+
+po:Backlog po:lists po:Task {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "And the backlog holds the tasks under those features." ;
+    po:workedExample "The backlog holds the order-screen, payments, and shelf-setup tasks."
+|} .
+
+po:Backlog po:isRankedBy po:Priorities {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "The backlog's order is set by the priorities." ;
+    po:workedExample "Faster ordering is ranked above loyalty by the priorities."
+|} .
+
+po:Epic po:has po:Feature {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "An epic has many features." ;
+    po:workedExample "The faster-ordering epic has phone pre-order and a pickup shelf."
+|} .
+
+po:Feature po:has po:Task {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "A feature has many tasks." ;
+    po:workedExample "Phone pre-order has the order-screen, payments, and pickup-time tasks."
+|} .
+
+po:Roadmap po:forecasts po:Epic {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "The roadmap forecasts when each epic lands." ;
+    po:workedExample "The roadmap forecasts faster ordering this quarter, loyalty next."
+|} .
+
+po:Roadmap po:displays po:Feature {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "The roadmap shows the features along the timeline." ;
+    po:workedExample "The roadmap shows the pickup shelf landing after phone pre-order."
+|} .
+
+po:ReleaseScope po:isRealizedBy po:Epic {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "A release scope is realized by the epics in it; its links to features and tasks derive through those epics." ;
+    po:workedExample "The morning-rush release scope is realized by the faster-ordering and reliable-pickup epics."
+|} .
+
+po:Epic po:carries po:UserStory {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "An epic carries an epic-level user story." ;
+    po:workedExample "The faster-ordering epic carries 'As a commuter I want a faster morning so I keep my job.'"
+|} .
+
+po:Feature po:carries po:UserStory {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "A feature carries a feature-level user story." ;
+    po:workedExample "Phone pre-order carries 'As a commuter I want to order from my phone so I skip the line.'"
+|} .
+
+po:Task po:carries po:UserStory {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "A task carries a task-level user story; a ticket can carry several that share a goal." ;
+    po:workedExample "The payments task carries 'As a commuter I want to pay in the app so I check out fast.'"
+|} .
+
+po:Task po:carries po:AcceptanceCriteria {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "A task carries its acceptance criteria." ;
+    po:workedExample "The payments task carries 'a commuter pays in under 30 seconds.'"
+|} .
+
+po:Task po:carries po:UseCaseScenario {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "A task carries its use case scenarios." ;
+    po:workedExample "The payments task carries the happy and non-happy pay scenarios."
+|} .
+
+po:Task po:carries po:BddScenario {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "A task carries its BDD scenarios." ;
+    po:workedExample "The payments task carries 'Given a saved card, When I tap Pay, Then it confirms.'"
+|} .
+
+po:Task po:carries po:TaskFlow {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "A task carries its task flow." ;
+    po:workedExample "The payments task carries the tap-pay-to-confirmation flow."
+|} .
+
+po:Task po:carries po:Prototype {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "A task carries its prototype." ;
+    po:workedExample "The payments task carries the checkout mockup."
+|} .
+
+po:Task po:carries po:Annotation {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "A task carries its annotations." ;
+    po:workedExample "The payments task carries 'Pay button disabled until a card is saved.'"
+|} .
+
+po:BddScenario po:derivesFrom po:UseCaseScenario {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "A BDD scenario derives from a use case scenario's paths." ;
+    po:workedExample "The saved-card BDD scenario derives from the pay use case."
+|} .
+
+po:TaskFlow po:visualizes po:UseCaseScenario {|
+    po:cardinality "one-to-one" ;
+    po:plainEnglish "A task flow visualizes a use case scenario as a diagram." ;
+    po:workedExample "The pay flow visualizes the pay use case."
+|} .
+
+po:Prototype po:shows po:Solution {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "A prototype shows the solution." ;
+    po:workedExample "The checkout mockup shows the phone-pre-order solution."
+|} .
+
+po:Prototype po:demonstrates po:Goal {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "A prototype demonstrates how the outcome is reached." ;
+    po:workedExample "The checkout mockup demonstrates commuters starting the day on time."
+|} .
+
+po:Prototype po:covers po:UseCaseScenario {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "A prototype covers its use case scenarios." ;
+    po:workedExample "The checkout mockup covers the pay and grab-and-go scenarios."
+|} .
+
+po:Annotation po:annotates po:Prototype {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "An annotation annotates a prototype." ;
+    po:workedExample "The disabled-button note annotates the checkout mockup."
+|} .
+
+po:Annotation po:annotates po:Task {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "An annotation can annotate a task directly." ;
+    po:workedExample "A note on the payments task flags secure card handling."
+|} .
+
+po:ValueOutcomes po:isDeliveredBySolving po:FormalProblemStatement {|
+    po:cardinality "one-to-one" ;
+    po:plainEnglish "Each value outcome is the value delivered by solving one problem (one value point per problem)." ;
+    po:workedExample "Commuters making their train is the value from solving the 8am-line problem."
+|} .
+
+po:Costs po:incurredToDeliver po:ReleaseScope {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "Costs are incurred to deliver a release scope." ;
+    po:workedExample "The tablet and staffing costs are incurred to deliver the pre-order release."
+|} .
+
+po:TradeOff po:reaches po:Goal {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "A trade-off is made to reach a goal." ;
+    po:workedExample "We trade Flexibility to reach 'start the workday alert and ready.'"
+|} .
+
+po:TradeOff po:givesUp po:Need {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "A trade-off gives up a need." ;
+    po:workedExample "The pre-order trade-off gives up Flexibility."
+|} .
+
+po:TradeOff po:justifiedBy po:ValueOutcomes {|
+    po:cardinality "many-to-one" ;
+    po:plainEnglish "A trade-off is justified by a value outcome." ;
+    po:workedExample "Giving up Flexibility is justified by commuters making their train."
+|} .
+
+po:Priorities po:rank po:Assumption {|
+    po:cardinality "one-to-many" ;
+    po:plainEnglish "Priorities rank assumptions by how risky and uncertain they are." ;
+    po:workedExample "The biggest unknown, whether commuters will pre-order, is ranked top: high risk and low certainty."
+|} .
+
+# ============================================================
+# SLOT MAPS + BUILD ORDERS  (generated 2026-12-06)
+# See problemops-compile-contract.md section 7.
+# ============================================================
+po:Slot a owl:Class ; rdfs:label "Slot" .
+po:slotMap a owl:ObjectProperty ; rdfs:domain po:Object ; rdfs:label "slot map" .
+po:placeholder a owl:DatatypeProperty ; rdfs:label "placeholder" .
+po:slotName a owl:DatatypeProperty ; rdfs:label "slot name" .
+po:slotKind a owl:DatatypeProperty ; rdfs:label "slot kind" .   # atom | freeform
+po:slotCard a owl:DatatypeProperty ; rdfs:label "slot cardinality" .  # one | list
+po:fills a owl:ObjectProperty ; rdfs:range po:Object ; rdfs:label "fills" .
+po:slotRole a owl:DatatypeProperty ; rdfs:label "slot role" .   # part | reference (atom slots only)
+po:buildOrder a owl:ObjectProperty ; rdfs:domain po:Object ; rdfs:label "build order" .  # ordered list of atom slotNames
+
+po:FormalProblemStatement po:slotMap (
+      [ a po:Slot ; po:placeholder "[Root of the problem]" ; po:slotName "root" ; po:slotKind "atom" ; po:slotRole "part" ; po:slotCard "one" ; po:fills po:RootOfTheProblem ]
+      [ a po:Slot ; po:placeholder "[one aspect of the problem]" ; po:slotName "aspect" ; po:slotKind "atom" ; po:slotRole "part" ; po:slotCard "one" ; po:fills po:Aspect ]
+      [ a po:Slot ; po:placeholder "[audience]" ; po:slotName "audience" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:Audience ]
+      [ a po:Slot ; po:placeholder "[customer experience]" ; po:slotName "customer_experience" ; po:slotKind "atom" ; po:slotRole "part" ; po:slotCard "one" ; po:fills po:CustomerExperienceOfTheProblem ]
+      [ a po:Slot ; po:placeholder "[storytelling]" ; po:slotName "story" ; po:slotKind "atom" ; po:slotRole "part" ; po:slotCard "one" ; po:fills po:StoryOfTheProblem ]
+) ;
+    po:buildOrder ( "audience" "aspect" "root" "customer_experience" "story" ) .
+
+po:ReleaseScope po:slotMap (
+      [ a po:Slot ; po:placeholder "[scope of outcomes 1; scope of outcomes 2; ... scope of outcomes x]" ; po:slotName "scope_of_outcomes" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "list" ; po:fills po:ScopeOfOutcomes ]
+) ;
+    po:buildOrder ( "scope_of_outcomes" ) .
+
+po:ReleaseVision po:slotMap (
+      [ a po:Slot ; po:placeholder "[vision statement]" ; po:slotName "vision_statement" ; po:slotKind "freeform" ; po:slotCard "one" ]   # NOTE: written fresh (no object)
+      [ a po:Slot ; po:placeholder "[audience]" ; po:slotName "audience" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:Audience ]
+      [ a po:Slot ; po:placeholder "[formal problem statements]" ; po:slotName "problems" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "list" ; po:fills po:FormalProblemStatement ]
+      [ a po:Slot ; po:placeholder "[business goals]" ; po:slotName "business_goals" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "list" ; po:fills po:Goal ]
+      [ a po:Slot ; po:placeholder "[value outcomes]" ; po:slotName "value_outcomes" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "list" ; po:fills po:ValueOutcomes ]
+      [ a po:Slot ; po:placeholder "[competitive advantage]" ; po:slotName "competitive_advantage" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:CompetitiveAdvantage ]
+      [ a po:Slot ; po:placeholder "[barriers to success]" ; po:slotName "barriers" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:BarriersToSuccess ]
+      [ a po:Slot ; po:placeholder "[costs]" ; po:slotName "costs" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:Costs ]
+      [ a po:Slot ; po:placeholder "[kpis]" ; po:slotName "kpis" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:Kpis ]
+      [ a po:Slot ; po:placeholder "[supported future use cases]" ; po:slotName "use_cases" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "list" ; po:fills po:SupportedFutureUseCase ]
+) ;
+    po:buildOrder ( "audience" "problems" "business_goals" "value_outcomes" "competitive_advantage" "barriers" "costs" "kpis" "use_cases" ) .
+
+po:AcceptanceCriteria po:slotMap (
+      [ a po:Slot ; po:placeholder "[user stories]" ; po:slotName "user_stories" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "list" ; po:fills po:UserStory ]
+      [ a po:Slot ; po:placeholder "[where this came from and why]" ; po:slotName "background" ; po:slotKind "freeform" ; po:slotCard "one" ]
+      [ a po:Slot ; po:placeholder "[formal problem statements]" ; po:slotName "problems" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "list" ; po:fills po:FormalProblemStatement ]
+      [ a po:Slot ; po:placeholder "[user and business goals]" ; po:slotName "goals" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "list" ; po:fills po:Goal ]
+      [ a po:Slot ; po:placeholder "[what gets handed off]" ; po:slotName "expected_deliverables" ; po:slotKind "freeform" ; po:slotCard "one" ]
+      [ a po:Slot ; po:placeholder "[the definition of done]" ; po:slotName "definition_of_done" ; po:slotKind "freeform" ; po:slotCard "one" ]
+      [ a po:Slot ; po:placeholder "[the explicit instructions to call it done]" ; po:slotName "acceptance" ; po:slotKind "freeform" ; po:slotCard "one" ]
+) ;
+    po:buildOrder ( "problems" "goals" "user_stories" ) .
+
+po:Solution po:slotMap (
+      [ a po:Slot ; po:placeholder "[aspect]" ; po:slotName "aspect" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:Aspect ]
+      [ a po:Slot ; po:placeholder "[audience]" ; po:slotName "audience" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:Audience ]
+      [ a po:Slot ; po:placeholder "[goal]" ; po:slotName "goal" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:Goal ]
+      [ a po:Slot ; po:placeholder "[need]" ; po:slotName "need" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:Need ]
+      [ a po:Slot ; po:placeholder "[describe HOW we will do it]" ; po:slotName "how" ; po:slotKind "freeform" ; po:slotCard "one" ]
+) ;
+    po:buildOrder ( "audience" "aspect" "need" "goal" ) .
+
+po:Prototype po:slotMap (
+      [ a po:Slot ; po:placeholder "[the outcome]" ; po:slotName "outcome" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:Goal ]   # NOTE: bound to Goal per founder note: outcome == goal
+      [ a po:Slot ; po:placeholder "[the solution]" ; po:slotName "solution" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:Solution ]
+      [ a po:Slot ; po:placeholder "[the use case scenarios]" ; po:slotName "use_case_scenarios" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "list" ; po:fills po:UseCaseScenario ]
+) ;
+    po:buildOrder ( "outcome" "use_case_scenarios" "solution" ) .
+
+po:Segmentation po:slotMap (
+      [ a po:Slot ; po:placeholder "[audience]" ; po:slotName "audience" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:Audience ]
+      [ a po:Slot ; po:placeholder "[describe geographical traits]" ; po:slotName "geographical_traits" ; po:slotKind "freeform" ; po:slotCard "one" ]
+      [ a po:Slot ; po:placeholder "[describe behavioral traits]" ; po:slotName "behavioral_traits" ; po:slotKind "freeform" ; po:slotCard "one" ]
+      [ a po:Slot ; po:placeholder "[describe socioeconomic traits]" ; po:slotName "socioeconomic_traits" ; po:slotKind "freeform" ; po:slotCard "one" ]
+      [ a po:Slot ; po:placeholder "[describe demographic traits]" ; po:slotName "demographic_traits" ; po:slotKind "freeform" ; po:slotCard "one" ]
+) ;
+    po:buildOrder ( "audience" ) .
+
+po:Kpis po:slotMap (
+      [ a po:Slot ; po:placeholder "[user goal]" ; po:slotName "user_goal" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:Goal ]
+      [ a po:Slot ; po:placeholder "[user KPI 1; user KPI 2; ... user KPI x;]" ; po:slotName "user_kpis" ; po:slotKind "freeform" ; po:slotCard "list" ]
+      [ a po:Slot ; po:placeholder "[business goal]" ; po:slotName "business_goal" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:Goal ]
+      [ a po:Slot ; po:placeholder "[business KPI 1; business KPI 2; ... business KPI x;]" ; po:slotName "business_kpis" ; po:slotKind "freeform" ; po:slotCard "list" ]
+) ;
+    po:buildOrder ( "user_goal" "business_goal" ) .
+
+po:SupportedFutureUseCase po:slotMap (
+      [ a po:Slot ; po:placeholder "[audience]" ; po:slotName "audience" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:Audience ]
+      [ a po:Slot ; po:placeholder "[describe the scenario we want to support: only WHAT, not HOW or WHY]" ; po:slotName "scenario" ; po:slotKind "freeform" ; po:slotCard "one" ]
+) ;
+    po:buildOrder ( "audience" ) .
+
+po:UserStory po:slotMap (
+      [ a po:Slot ; po:placeholder "[persona]" ; po:slotName "persona" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:Audience ]
+      [ a po:Slot ; po:placeholder "[situation]" ; po:slotName "situation" ; po:slotKind "freeform" ; po:slotCard "one" ]
+      [ a po:Slot ; po:placeholder "[situational goal]" ; po:slotName "situational_goal" ; po:slotKind "atom" ; po:slotRole "reference" ; po:slotCard "one" ; po:fills po:Goal ]   # NOTE: grounded: Goal definition names Situational Goal
+      [ a po:Slot ; po:placeholder "[value add, or consequence to avoid]" ; po:slotName "value_or_consequence" ; po:slotKind "freeform" ; po:slotCard "one" ]   # NOTE: compound - kept freeform
+) ;
+    po:buildOrder ( "persona" "situational_goal" ) .
