@@ -1,0 +1,278 @@
+{
+  "edition": "v0.1.0-dev",
+  "recipes": {
+    "acceptance-criteria": {
+      "deliverable": "acceptance-criteria",
+      "parts": [
+        "formal-problem-statement",
+        "goal",
+        "user-story"
+      ],
+      "buildOrder": [
+        "problems",
+        "goals",
+        "user_stories",
+        "background",
+        "expected_deliverables",
+        "definition_of_done",
+        "acceptance"
+      ],
+      "atomBuildOrder": [
+        "problems",
+        "goals",
+        "user_stories"
+      ],
+      "slots": [
+        "user_stories",
+        "background",
+        "problems",
+        "goals",
+        "expected_deliverables",
+        "definition_of_done",
+        "acceptance"
+      ],
+      "template": "User Story: {user_stories}. Background: {background}. Problem statements: {problems}. Goals: {goals}. Expected deliverables: {expected_deliverables}. Scope: {definition_of_done}. Acceptance: {acceptance}."
+    },
+    "formal-problem-statement": {
+      "deliverable": "formal-problem-statement",
+      "parts": [
+        "aspect",
+        "audience",
+        "customer-experience-of-the-problem",
+        "root-of-the-problem",
+        "story-of-the-problem"
+      ],
+      "buildOrder": [
+        "audience",
+        "aspect",
+        "root",
+        "customer_experience",
+        "story"
+      ],
+      "atomBuildOrder": [
+        "audience",
+        "aspect",
+        "root",
+        "customer_experience",
+        "story"
+      ],
+      "slots": [
+        "root",
+        "aspect",
+        "audience",
+        "customer_experience",
+        "story"
+      ],
+      "template": "{root} because {aspect}. This is a problem for {audience} when {customer_experience}. This is a meaningful problem for {audience} to solve because {story}."
+    },
+    "kpis": {
+      "deliverable": "kpis",
+      "parts": [
+        "goal"
+      ],
+      "buildOrder": [
+        "user_goal",
+        "business_goal",
+        "user_kpis",
+        "business_kpis"
+      ],
+      "atomBuildOrder": [
+        "user_goal",
+        "business_goal"
+      ],
+      "slots": [
+        "user_goal",
+        "user_kpis",
+        "business_goal",
+        "business_kpis"
+      ],
+      "template": "We will measure the success of {user_goal} with the following metrics: {user_kpis}. We will measure the success of {business_goal} with the following metrics: {business_kpis}"
+    },
+    "prototype": {
+      "deliverable": "prototype",
+      "parts": [
+        "goal",
+        "solution",
+        "use-case-scenario"
+      ],
+      "buildOrder": [
+        "outcome",
+        "use_case_scenarios",
+        "solution"
+      ],
+      "atomBuildOrder": [
+        "outcome",
+        "use_case_scenarios",
+        "solution"
+      ],
+      "slots": [
+        "outcome",
+        "solution",
+        "use_case_scenarios"
+      ],
+      "template": "A prototype of {outcome} that shows how {solution} achieves it, across {use_case_scenarios} it supports."
+    },
+    "release-scope": {
+      "deliverable": "release-scope",
+      "parts": [
+        "scope-of-outcomes"
+      ],
+      "buildOrder": [
+        "scope_of_outcomes"
+      ],
+      "atomBuildOrder": [
+        "scope_of_outcomes"
+      ],
+      "slots": [
+        "scope_of_outcomes"
+      ],
+      "template": "This release delivers the following Scope of Outcomes: {scope_of_outcomes}"
+    },
+    "release-vision": {
+      "deliverable": "release-vision",
+      "parts": [
+        "audience",
+        "barriers-to-success",
+        "competitive-advantage",
+        "costs",
+        "formal-problem-statement",
+        "goal",
+        "kpis",
+        "supported-future-use-case",
+        "value-outcomes"
+      ],
+      "buildOrder": [
+        "audience",
+        "problems",
+        "business_goals",
+        "value_outcomes",
+        "competitive_advantage",
+        "barriers",
+        "costs",
+        "kpis",
+        "use_cases",
+        "vision_statement"
+      ],
+      "atomBuildOrder": [
+        "audience",
+        "problems",
+        "business_goals",
+        "value_outcomes",
+        "competitive_advantage",
+        "barriers",
+        "costs",
+        "kpis",
+        "use_cases"
+      ],
+      "slots": [
+        "vision_statement",
+        "audience",
+        "problems",
+        "business_goals",
+        "value_outcomes",
+        "competitive_advantage",
+        "barriers",
+        "costs",
+        "kpis",
+        "use_cases"
+      ],
+      "template": "Vision Statement: {vision_statement}. Audience: {audience}. Problems to solve: {problems}. Business goals: {business_goals}. Value outcomes: {value_outcomes}. Competitive advantage: {competitive_advantage}. Barriers to success: {barriers}. Costs: {costs}. KPIs: {kpis}. Use cases to support: {use_cases}."
+    },
+    "segmentation": {
+      "deliverable": "segmentation",
+      "parts": [
+        "audience"
+      ],
+      "buildOrder": [
+        "audience",
+        "geographical_traits",
+        "behavioral_traits",
+        "socioeconomic_traits",
+        "demographic_traits"
+      ],
+      "atomBuildOrder": [
+        "audience"
+      ],
+      "slots": [
+        "audience",
+        "geographical_traits",
+        "behavioral_traits",
+        "socioeconomic_traits",
+        "demographic_traits"
+      ],
+      "template": "Geographically, {audience} is {geographical_traits}; Behaviorally, {audience} is {behavioral_traits}; Socioeconomically, {audience} is {socioeconomic_traits}; Demographically, {audience} is {demographic_traits};"
+    },
+    "solution": {
+      "deliverable": "solution",
+      "parts": [
+        "aspect",
+        "audience",
+        "goal",
+        "need"
+      ],
+      "buildOrder": [
+        "audience",
+        "aspect",
+        "need",
+        "goal",
+        "how"
+      ],
+      "atomBuildOrder": [
+        "audience",
+        "aspect",
+        "need",
+        "goal"
+      ],
+      "slots": [
+        "aspect",
+        "audience",
+        "goal",
+        "need",
+        "how"
+      ],
+      "template": "We will solve {aspect} and help {audience} achieve {goal}, and help them {need}, by {how}."
+    },
+    "supported-future-use-case": {
+      "deliverable": "supported-future-use-case",
+      "parts": [
+        "audience"
+      ],
+      "buildOrder": [
+        "audience",
+        "scenario"
+      ],
+      "atomBuildOrder": [
+        "audience"
+      ],
+      "slots": [
+        "audience",
+        "scenario"
+      ],
+      "template": "A {audience} {scenario}"
+    },
+    "user-story": {
+      "deliverable": "user-story",
+      "parts": [
+        "audience",
+        "goal"
+      ],
+      "buildOrder": [
+        "persona",
+        "situational_goal",
+        "situation",
+        "value_or_consequence"
+      ],
+      "atomBuildOrder": [
+        "persona",
+        "situational_goal"
+      ],
+      "slots": [
+        "persona",
+        "situation",
+        "situational_goal",
+        "value_or_consequence"
+      ],
+      "template": "As a {persona}, when {situation}, I want to {situational_goal} so that {value_or_consequence}"
+    }
+  }
+}

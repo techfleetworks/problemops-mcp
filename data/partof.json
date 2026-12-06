@@ -1,0 +1,71 @@
+{
+  "edition": "v0.1.0-dev",
+  "partOf": {
+    "aspect": [
+      "formal-problem-statement",
+      "solution"
+    ],
+    "audience": [
+      "formal-problem-statement",
+      "release-vision",
+      "segmentation",
+      "solution",
+      "supported-future-use-case",
+      "user-story"
+    ],
+    "barriers-to-success": [
+      "release-vision"
+    ],
+    "competitive-advantage": [
+      "release-vision"
+    ],
+    "costs": [
+      "release-vision"
+    ],
+    "customer-experience-of-the-problem": [
+      "formal-problem-statement"
+    ],
+    "formal-problem-statement": [
+      "acceptance-criteria",
+      "release-vision"
+    ],
+    "goal": [
+      "acceptance-criteria",
+      "kpis",
+      "prototype",
+      "release-vision",
+      "solution",
+      "user-story"
+    ],
+    "kpis": [
+      "release-vision"
+    ],
+    "need": [
+      "solution"
+    ],
+    "root-of-the-problem": [
+      "formal-problem-statement"
+    ],
+    "scope-of-outcomes": [
+      "release-scope"
+    ],
+    "solution": [
+      "prototype"
+    ],
+    "story-of-the-problem": [
+      "formal-problem-statement"
+    ],
+    "supported-future-use-case": [
+      "release-vision"
+    ],
+    "use-case-scenario": [
+      "prototype"
+    ],
+    "user-story": [
+      "acceptance-criteria"
+    ],
+    "value-outcomes": [
+      "release-vision"
+    ]
+  }
+}

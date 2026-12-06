@@ -1,0 +1,3 @@
+# SHACL gate (contract step 2). Pinned so the gate is reproducible.
+rdflib==7.6.0
+pyshacl==0.40.2

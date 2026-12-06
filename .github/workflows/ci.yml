@@ -1,0 +1,44 @@
+name: ci
+
+# The merge gate (contract sections 3 + 7, architecture spec section 9).
+# Nothing merges that fails SHACL, the compile guards, the tests, or the
+# data-drift check.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Node deps
+        run: npm ci
+
+      - name: Install Python deps (SHACL gate)
+        run: pip install -r requirements-dev.txt
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: SHACL gate (step 2)
+        run: npm run shacl
+
+      - name: SHACL shape mutation proofs (R2/R3 fire when broken)
+        run: python test/shacl_shapes_test.py
+
+      - name: Compile + guard tests
+        run: npm run test
+
+      - name: Data-drift gate (committed data/ must equal a fresh build of ontology/)
+        run: npm run verify:data
