@@ -10,7 +10,8 @@
   "scripts": {
     "build": "tsx scripts/compile.ts --in ontology --out data",
     "build:dev": "tsx scripts/compile.ts --in ontology --out data --edition v0.1.0-dev",
-    "test": "tsx --test test/compile.test.ts",
+    "serve": "tsx src/server.ts",
+    "test": "tsx --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "shacl": "python scripts/shacl_validate.py",
     "verify:data": "tsx scripts/verify-data.ts",
@@ -23,6 +24,8 @@
     "typescript": "^5.7.2"
   },
   "dependencies": {
-    "n3": "^2.13.12"
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "n3": "^2.13.12",
+    "zod": "^3.25.76"
   }
 }
