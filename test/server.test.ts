@@ -30,11 +30,11 @@ async function withClient(fn: (c: Client) => Promise<void>, env?: Record<string,
   try { await fn(client); } finally { await client.close(); }
 }
 
-test("server lists the read tools and the enforcement tools", async () => {
+test("server lists the read tools, the enforcement tools, and learn", async () => {
   await withClient(async (client) => {
     const { tools } = await client.listTools();
     const names = tools.map((t) => t.name).sort();
-    assert.deepEqual(names, ["assemble", "get_object", "get_recipe", "get_relationships", "list_objects", "traverse", "validate"]);
+    assert.deepEqual(names, ["assemble", "get_object", "get_recipe", "get_relationships", "learn", "list_objects", "traverse", "validate"]);
   });
 });
 
@@ -118,4 +118,19 @@ test("every tool call is recorded to the event log (ADR 0005) with its observed 
   // the point of the outcome field: a rejection is data, not an error, and is counted as "rejected"
   assert.equal(events[2].outcome, "rejected", "a validate rejection is distinguishable from a pass");
   assert.ok(typeof events[0].ms === "number" && events[0].edition.length > 0);
+});
+
+test("learn over the protocol reports the calls it has seen (ADR 0010)", async () => {
+  const logPath = join(mkdtempSync(join(tmpdir(), "po-learn-")), "events.jsonl");
+  await withClient(async (client) => {
+    // a rejected validate, then ask learn: the source reads the log the sink just wrote.
+    await client.callTool({ name: "validate", arguments: { slug: "goal", text: "wing it" } });
+    const res: any = await client.callTool({ name: "learn" });
+    assert.notEqual(res.isError, true);
+    assert.match(res.content[0].text as string, /goal: 1\/1 rejected/);
+
+    const asJson: any = await client.callTool({ name: "learn", arguments: { format: "json" } });
+    const report = JSON.parse(asJson.content[0].text);
+    assert.equal(report.validate.bySlug[0].slug, "goal");
+  }, { ...baseEnv(), PROBLEMOPS_EVENT_LOG: logPath });
 });

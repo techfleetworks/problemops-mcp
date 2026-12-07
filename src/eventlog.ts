@@ -8,7 +8,7 @@
 import { appendFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { ToolEvent, EventSink } from "./event.ts";
+import type { ToolEvent, EventSink, EventSource } from "./event.ts";
 
 // Re-exported so existing callers keep importing the event type from here (ADR 0009
 // moved its definition to the runtime-independent src/event.ts, but the import path
@@ -42,7 +42,16 @@ export class EventLog implements EventSink {
   }
 }
 
-// Read the log back (for tests and, later, the learning loop). A malformed line is
+// The Node read side of the log (ADR 0010): the EventSource over the same JSONL file the
+// EventLog writes. One of two EventSource implementations (the other is the Workers KV
+// reader, src/worker-eventlog.ts). It wraps readEvents, so "how a JSONL log is read" has
+// one owner.
+export class FileEventSource implements EventSource {
+  constructor(private readonly path: string) {}
+  async read(): Promise<ToolEvent[]> { return readEvents(this.path); }
+}
+
+// Read the log back (used by FileEventSource and by tests). A malformed line is
 // reported and skipped rather than failing the whole read.
 export function readEvents(path: string): ToolEvent[] {
   if (!existsSync(path)) return [];
