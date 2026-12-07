@@ -87,6 +87,20 @@ test("assemble over the protocol refuses a bad atom and composes a good one", as
   });
 });
 
+test("the server lists one produce-* prompt per recipe, and prompts/get returns the guided path", async () => {
+  await withClient(async (client) => {
+    const { prompts } = await client.listPrompts();
+    const names = prompts.map((p) => p.name).filter((n) => n.startsWith("produce-"));
+    assert.ok(names.includes("produce-user-story"), "a prompt per deliverable should be listed");
+    assert.ok(names.length >= 10, `expected >= 10 produce-* prompts, got ${names.length}`);
+
+    const got: any = await client.getPrompt({ name: "produce-user-story" });
+    const text = got.messages[0].content.text as string;
+    assert.match(text, /assemble\("user-story"/);
+    assert.match(text, /validate\(/);
+  });
+});
+
 test("every tool call is recorded to the event log (ADR 0005) with its observed outcome", async () => {
   const logPath = join(mkdtempSync(join(tmpdir(), "po-srv-")), "events.jsonl");
   await withClient(async (client) => {

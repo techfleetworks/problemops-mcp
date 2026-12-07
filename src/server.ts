@@ -9,6 +9,7 @@ import { z } from "zod";
 import { loadDataset } from "./data.ts";
 import { listObjects, getObject, getRelationships, traverse, getRecipe, validate, assemble, classifyOutcome, ToolError } from "./tools.ts";
 import { EventLog, DEFAULT_EVENT_LOG } from "./eventlog.ts";
+import { promptName, promptTitle, promptDeliverables, buildDeliverablePrompt, deliverableLabel } from "./prompts.ts";
 
 const ds = loadDataset();
 const log = new EventLog(process.env.PROBLEMOPS_EVENT_LOG ?? DEFAULT_EVENT_LOG);
@@ -113,11 +114,22 @@ server.registerTool(
   async ({ deliverable, fills }) => wrap("assemble", { deliverable, fills }, () => assemble(ds, deliverable, fills)),
 );
 
+// One prompt per composed deliverable (ADR 0006), generated from the recipes so it
+// cannot drift from the ontology. Each is a zero-argument guided path through
+// get_object -> validate -> assemble; the agent does the calling, so enforcement runs.
+for (const slug of promptDeliverables(ds)) {
+  server.registerPrompt(
+    promptName(slug),
+    { title: promptTitle(ds, slug), description: `Guided path to compose a conformant ${deliverableLabel(ds, slug)} from validated parts.` },
+    async () => ({ messages: [{ role: "user", content: { type: "text", text: buildDeliverablePrompt(ds, slug) } }] }),
+  );
+}
+
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
   // stderr so it never corrupts the stdio protocol on stdout
-  console.error(`problemops MCP server ready (edition ${ds.edition}; ${ds.objects.size} objects, ${ds.edges.length} edges).`);
+  console.error(`problemops MCP server ready (edition ${ds.edition}; ${ds.objects.size} objects, ${ds.edges.length} edges, ${ds.recipes.size} produce-* prompts).`);
 }
 
 main().catch((e) => {

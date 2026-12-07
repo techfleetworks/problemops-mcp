@@ -89,6 +89,11 @@ server reads the compiled `data/` files, never the ttl. See
 `docs/adr/0003-mcp-server-read-tools.md` and
 `docs/adr/0004-validate-and-assemble-enforcement-tools.md`.
 
+The server also exposes one MCP **prompt** per composed deliverable (`produce-<slug>`,
+`src/prompts.ts`): a guided path that walks an agent through `get_object` → `validate` →
+`assemble` for that deliverable, generated from the recipe so it can't drift from the
+ontology. See `docs/adr/0006-recipes-as-mcp-prompts.md`.
+
 Every tool call is recorded to an append-only JSONL event log (`src/eventlog.ts`): one
 line per call with `{ ts, edition, tool, args, outcome, ms }` — the raw material for the
 learning loop. `outcome` is `ok` | `rejected` | `not-applicable` | `error`, so a
