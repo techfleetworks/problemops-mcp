@@ -114,3 +114,13 @@ learning loop. `outcome` is `ok` | `rejected` | `not-applicable` | `error`, so a
 counted as such. The path is `PROBLEMOPS_EVENT_LOG` if set, else `logs/events.jsonl`
 (gitignored). Logging a call can never make it fail. See
 `docs/adr/0005-append-only-event-log.md`.
+
+```bash
+npm run learn             # analyze the event log (add --json for the raw numbers)
+```
+
+The learning loop (`src/learn.ts`) turns that log into a report: which objects' drafts
+`validate` rejects most, which deliverables `assemble` refuses, and which slot caused each
+refusal (replayed from the args — the detail the log deliberately did not store). It reads;
+acting on the insight stays a human decision. See
+`docs/adr/0008-learning-loop-analytics.md`.
