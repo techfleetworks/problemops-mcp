@@ -11,6 +11,7 @@
     "build": "tsx scripts/compile.ts --in ontology --out data",
     "build:dev": "tsx scripts/compile.ts --in ontology --out data --edition v0.1.0-dev",
     "serve": "tsx src/server.ts",
+    "serve:http": "tsx src/http.ts",
     "test": "tsx --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "shacl": "python scripts/shacl_validate.py",

@@ -70,7 +70,20 @@ was built under. See `docs/adr/0001-ontology-compile-step-and-structural-guards.
 
 ```bash
 npm run serve             # starts the MCP server over stdio
+npm run serve:http        # starts the same server over Streamable HTTP (POST /mcp, GET /health)
 ```
+
+The HTTP transport (`src/http.ts`) serves the same tools and prompts as stdio — both build
+the server from one `createMcpServer` (`src/mcp.ts`), so the pure tools are reused across
+transports unchanged. It is stateless (a fresh server per request) and gates `/mcp` with an
+optional bearer token (`PROBLEMOPS_HTTP_TOKEN`, constant-time check); host/port are
+`PROBLEMOPS_HTTP_HOST` (default `127.0.0.1`) and `PROBLEMOPS_HTTP_PORT` (default 3000). It is
+safe by default: it refuses to start on a non-loopback bind with no token (override with
+`PROBLEMOPS_HTTP_ALLOW_OPEN=1`), and validates the `Host`/`Origin` header against an allowlist
+(DNS-rebinding protection). This
+is the HTTP transport, not yet the Cloudflare Workers deployment — Workers has no filesystem,
+so the data load and the event log need fs-free replacements first. See
+`docs/adr/0007-streamable-http-transport.md`.
 
 Seven tools. Five read the ontology, so an agent fetches it instead of working from
 memory: `list_objects`, `get_object`, `get_relationships`, `traverse`, `get_recipe`.
@@ -84,8 +97,8 @@ Two enforce it:
   the slots is the template's, not the caller's — so the scaffolding can't be rewritten,
   though a fill may still carry extra prose around the phrases its formula requires.
 
-The tools are pure functions (`src/tools.ts`) wired to MCP in `src/server.ts`; the
-server reads the compiled `data/` files, never the ttl. See
+The tools are pure functions (`src/tools.ts`) wired to MCP in `src/mcp.ts` (shared by the
+stdio and HTTP entry points); the server reads the compiled `data/` files, never the ttl. See
 `docs/adr/0003-mcp-server-read-tools.md` and
 `docs/adr/0004-validate-and-assemble-enforcement-tools.md`.
 
