@@ -6,7 +6,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { loadDataset } from "./data.ts";
-import { listObjects, getObject, getRelationships, traverse, getRecipe, ToolError } from "./tools.ts";
+import { listObjects, getObject, getRelationships, traverse, getRecipe, validate, assemble, ToolError } from "./tools.ts";
 
 const ds = loadDataset();
 
@@ -71,6 +71,32 @@ server.registerTool(
     inputSchema: { deliverable: z.string().describe("deliverable slug, e.g. 'formal-problem-statement'") },
   },
   async ({ deliverable }) => wrap(() => getRecipe(ds, deliverable)),
+);
+
+server.registerTool(
+  "validate",
+  {
+    title: "Validate",
+    description: "Check a draft against an object's formula: does the text reproduce every fixed phrase the formula requires? Returns ok, or the missing phrases. Structure only, not quality.",
+    inputSchema: {
+      slug: z.string().describe("the object the draft should conform to, e.g. 'formal-problem-statement'"),
+      text: z.string().describe("the draft text to check"),
+    },
+  },
+  async ({ slug, text }) => wrap(() => validate(ds, slug, text)),
+);
+
+server.registerTool(
+  "assemble",
+  {
+    title: "Assemble",
+    description: "Compose a deliverable from its template. Every atom slot is validated against its part's formula and every freeform slot must be filled; nothing is assembled from an unchecked part. The fixed structure is the template's, not yours.",
+    inputSchema: {
+      deliverable: z.string().describe("deliverable slug, e.g. 'acceptance-criteria'"),
+      fills: z.record(z.union([z.string(), z.array(z.string())])).describe("slotName -> value (a string, or a list of strings for a list slot)"),
+    },
+  },
+  async ({ deliverable, fills }) => wrap(() => assemble(ds, deliverable, fills)),
 );
 
 async function main() {

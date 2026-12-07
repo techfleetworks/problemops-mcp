@@ -19,11 +19,11 @@ async function withClient(fn: (c: Client) => Promise<void>) {
   try { await fn(client); } finally { await client.close(); }
 }
 
-test("server lists the five read tools", async () => {
+test("server lists the read tools and the enforcement tools", async () => {
   await withClient(async (client) => {
     const { tools } = await client.listTools();
     const names = tools.map((t) => t.name).sort();
-    assert.deepEqual(names, ["get_object", "get_recipe", "get_relationships", "list_objects", "traverse"]);
+    assert.deepEqual(names, ["assemble", "get_object", "get_recipe", "get_relationships", "list_objects", "traverse", "validate"]);
   });
 });
 
@@ -42,5 +42,36 @@ test("an unknown slug comes back as an isError result, not a crash", async () =>
     const res: any = await client.callTool({ name: "get_object", arguments: { slug: "nope" } });
     assert.equal(res.isError, true);
     assert.match(res.content[0].text, /No object with slug/);
+  });
+});
+
+test("validate over the protocol flags a non-conformant draft", async () => {
+  await withClient(async (client) => {
+    const res: any = await client.callTool({
+      name: "validate",
+      arguments: { slug: "formal-problem-statement", text: "ignores the formula" },
+    });
+    assert.notEqual(res.isError, true);
+    const out = JSON.parse(res.content[0].text);
+    assert.equal(out.applicable, true);
+    assert.equal(out.ok, false);
+    assert.ok(out.missing.length > 0);
+  });
+});
+
+test("assemble over the protocol refuses a bad atom and composes a good one", async () => {
+  await withClient(async (client) => {
+    // fetch the valid atom examples through the protocol itself
+    const persona = JSON.parse((await client.callTool({ name: "get_object", arguments: { slug: "audience" } }) as any).content[0].text).example;
+    const goal = JSON.parse((await client.callTool({ name: "get_object", arguments: { slug: "goal" } }) as any).content[0].text).example;
+    const good = { persona, situation: "they first sign in", situational_goal: goal, value_or_consequence: "they are oriented" };
+
+    const bad: any = await client.callTool({ name: "assemble", arguments: { deliverable: "user-story", fills: { ...good, situational_goal: "wing it" } } });
+    assert.equal(JSON.parse(bad.content[0].text).assembled, false);
+
+    const okRes: any = await client.callTool({ name: "assemble", arguments: { deliverable: "user-story", fills: good } });
+    const out = JSON.parse(okRes.content[0].text);
+    assert.equal(out.assembled, true);
+    assert.ok(out.text.startsWith("As a "));
   });
 });

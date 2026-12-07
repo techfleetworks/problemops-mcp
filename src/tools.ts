@@ -5,6 +5,7 @@
 import type { Dataset, Recipe } from "./data.ts";
 import type { PObject, Edge, Cardinality } from "../scripts/lib/types.ts";
 import type { ClosurePair } from "../scripts/lib/closure.ts";
+import { missingFixedPhrases } from "../scripts/lib/checkFormula.ts";
 
 export class ToolError extends Error {}
 
@@ -91,4 +92,112 @@ export function getRecipe(ds: Dataset, deliverable: string): RecipeResult {
     return { hasRecipe: false, deliverable, reason: why };
   }
   return { hasRecipe: true, recipe };
+}
+
+// ---- enforcement tools (ADR 0004) ----
+// The one owner of "does this text conform to its formula" is
+// missingFixedPhrases (scripts/lib/checkFormula.ts), used by the compile step
+// too — so validate and compile cannot drift.
+
+export type ValidateResult =
+  | { applicable: true; ok: true; slug: string }
+  | { applicable: true; ok: false; slug: string; missing: string[] }
+  | { applicable: false; slug: string; reason: string };
+
+export function validate(ds: Dataset, slug: string, text: string): ValidateResult {
+  const o = requireObject(ds, slug);
+  if (!o.formula)
+    return { applicable: false, slug, reason: `"${slug}" has no formula, so there is nothing to validate a draft against` };
+  const missing = missingFixedPhrases(o.formula, text);
+  return missing.length ? { applicable: true, ok: false, slug, missing } : { applicable: true, ok: true, slug };
+}
+
+export type SlotReport =
+  | { slotName: string; kind: "atom"; ok: true }
+  // missing = formula phrases the fill dropped; reason = a non-conformance cause
+  // (empty/absent value, or a compile-side defect) that is not a missing phrase.
+  | { slotName: string; kind: "atom"; ok: false; missing: string[]; reason: string | null; element: number | null }
+  | { slotName: string; kind: "freeform"; ok: true }
+  | { slotName: string; kind: "freeform"; ok: false; reason: string };
+
+export type AssembleResult =
+  | { assembled: true; deliverable: string; edition: string; text: string; slots: SlotReport[] }
+  | { assembled: false; deliverable: string; reason: string; slots: SlotReport[] };
+
+// Validate one atom fill (string, or each element of a list) against its
+// fills-type formula. Fails closed if the fills type carries no formula: the
+// point of assemble is to refuse what it cannot prove, never to wave it through.
+function checkAtomValue(ds: Dataset, slotName: string, fills: string, value: unknown, isList: boolean): SlotReport {
+  const values = isList ? value : [value];
+  if (!Array.isArray(values) || values.length === 0)
+    return { slotName, kind: "atom", ok: false, missing: [], reason: "no value supplied", element: null };
+  for (let i = 0; i < values.length; i++) {
+    const v = values[i];
+    if (typeof v !== "string" || v.trim() === "")
+      return { slotName, kind: "atom", ok: false, missing: [], reason: "value is empty", element: isList ? i : null };
+    const r = validate(ds, fills, v);
+    // Defensive: the compile step (step 7b) rejects an atom slot whose fills
+    // type has no formula, so this branch is unreachable on compiled data.
+    if (!r.applicable)
+      return { slotName, kind: "atom", ok: false, missing: [], reason: `fills type "${fills}" has no formula to validate against (a compile defect, not a caller error)`, element: isList ? i : null };
+    if (!r.ok)
+      return { slotName, kind: "atom", ok: false, missing: r.missing, reason: null, element: isList ? i : null };
+  }
+  return { slotName, kind: "atom", ok: true };
+}
+
+function checkFreeformValue(slotName: string, value: unknown, isList: boolean): SlotReport {
+  const values = isList ? value : [value];
+  if (!Array.isArray(values) || values.length === 0)
+    return { slotName, kind: "freeform", ok: false, reason: "no value supplied" };
+  for (const v of values)
+    if (typeof v !== "string" || v.trim() === "")
+      return { slotName, kind: "freeform", ok: false, reason: "value is empty" };
+  return { slotName, kind: "freeform", ok: true };
+}
+
+export function assemble(ds: Dataset, deliverable: string, fills: Record<string, unknown>): AssembleResult {
+  const o = requireObject(ds, deliverable);
+  const recipe = ds.recipes.get(deliverable);
+  if (!recipe)
+    return { assembled: false, deliverable, reason: `"${deliverable}" composes no atoms, so there is nothing to assemble; write it straight from its formula`, slots: [] };
+
+  const slotNames = new Set(recipe.slots.map((s) => s.slotName));
+  const extra = Object.keys(fills).filter((k) => !slotNames.has(k));
+  if (extra.length)
+    return { assembled: false, deliverable, reason: `unknown slot(s) supplied: ${extra.join(", ")}. The template fixes the structure; only its slots may be filled.`, slots: [] };
+
+  const reports: SlotReport[] = recipe.slots.map((s) => {
+    const value = fills[s.slotName];
+    const isList = s.slotCard === "list";
+    return s.slotKind === "atom"
+      ? checkAtomValue(ds, s.slotName, s.fills!, value, isList)
+      : checkFreeformValue(s.slotName, value, isList);
+  });
+
+  const failed = reports.filter((r) => !r.ok);
+  if (failed.length)
+    return { assembled: false, deliverable, reason: `${failed.length} slot(s) did not pass; nothing is assembled from an unchecked part`, slots: reports };
+
+  // Fill the template in a SINGLE left-to-right pass over the template itself, so
+  // a fill value that happens to contain a "{slot}" token is never re-scanned and
+  // substituted. The fixed scaffolding is the template's; fills only land in the
+  // placeholder positions.
+  const filledBySlot = new Map<string, string>();
+  for (const s of recipe.slots) {
+    const value = fills[s.slotName];
+    filledBySlot.set(s.slotName, Array.isArray(value) ? (value as string[]).join("; ") : String(value));
+  }
+  const text = recipe.template.replace(/\{([^}]+)\}/g, (m, name) => filledBySlot.has(name) ? filledBySlot.get(name)! : m);
+
+  // Self-proving invariant: the template is built from the deliverable's own
+  // formula, so the composed text must satisfy that formula. A miss is a compile
+  // bug, not a caller error — fail loudly rather than return a wrong deliverable.
+  if (o.formula) {
+    const missed = missingFixedPhrases(o.formula, text);
+    if (missed.length)
+      throw new Error(`assemble invariant broken for "${deliverable}": composed text lost fixed phrase(s) ${JSON.stringify(missed)} — the compiled template does not match the formula`);
+  }
+
+  return { assembled: true, deliverable, edition: ds.edition, text, slots: reports };
 }

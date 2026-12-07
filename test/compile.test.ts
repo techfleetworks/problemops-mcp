@@ -143,6 +143,19 @@ test("step 7e: a buildOrder missing an atom slot is rejected", () => {
   assert.ok(steps(r).some((s) => s.startsWith("7e")), "buildOrder guard did not fire");
 });
 
+// ---------- step 7b: an atom slot whose fills type has no formula must fail ----------
+test("step 7b: an atom slot filling a formula-less object is rejected (ADR 0004 F3)", () => {
+  // 'need' is filled by the solution recipe's atom slot. Strip its formula, and
+  // assemble could never validate that slot — so the build must refuse.
+  const bad = mutate(
+    'po:formula "[audience] expects [describe the adjective that meets the expectation] in order to solve the problem" ;',
+    "");
+  const r = build(bad);
+  assert.equal(r.files, null);
+  assert.ok(r.violations.some((v) => v.step.startsWith("7b") && /has no formula/.test(v.message)),
+    "no-formula-fills guard did not fire");
+});
+
 // ---------- step 7d: two slot names sharing one placeholder must fail ----------
 test("step 7d: two different slots sharing one placeholder text is rejected", () => {
   // give the FPS 'story' slot the same placeholder as 'root'
