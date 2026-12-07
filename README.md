@@ -15,8 +15,12 @@ scripts/
   verify-data.ts          drift gate: committed data/ must equal a fresh build
   shacl_validate.py       SHACL gate (contract step 2)
   lib/                    parse.ts, closure.ts, checkFormula.ts, compile-core.ts, types.ts
+src/
+  server.ts               MCP server (stdio) wiring the read tools
+  tools.ts                the read tools as pure functions (transport-free)
+  data.ts                 loads the compiled files + builds the adjacency index
 data/                     compiled runtime files (built, not hand-edited)
-test/                     compile guard tests + SHACL shape mutation proofs
+test/                     compile guard tests, tool tests, server integration, SHACL proofs
 docs/adr/                 architecture decision records
 problemops-compile-contract.md   the compile contract (inputs, steps, outputs)
 ```
@@ -61,3 +65,16 @@ catch what they claim.
 
 Every file carries the edition stamp, so a deliverable traces to the exact rules it
 was built under. See `docs/adr/0001-ontology-compile-step-and-structural-guards.md`.
+
+## The server
+
+```bash
+npm run serve             # starts the MCP server over stdio
+```
+
+Five read tools, so an agent fetches the real ontology instead of working from
+memory: `list_objects`, `get_object`, `get_relationships`, `traverse`,
+`get_recipe`. The tools are pure functions (`src/tools.ts`) wired to MCP in
+`src/server.ts`; the server reads the compiled `data/` files, never the ttl. The
+enforcement tools (`validate`, `assemble`) land next. See
+`docs/adr/0003-mcp-server-read-tools.md`.
