@@ -72,9 +72,27 @@ was built under. See `docs/adr/0001-ontology-compile-step-and-structural-guards.
 npm run serve             # starts the MCP server over stdio
 ```
 
-Five read tools, so an agent fetches the real ontology instead of working from
-memory: `list_objects`, `get_object`, `get_relationships`, `traverse`,
-`get_recipe`. The tools are pure functions (`src/tools.ts`) wired to MCP in
-`src/server.ts`; the server reads the compiled `data/` files, never the ttl. The
-enforcement tools (`validate`, `assemble`) land next. See
-`docs/adr/0003-mcp-server-read-tools.md`.
+Seven tools. Five read the ontology, so an agent fetches it instead of working from
+memory: `list_objects`, `get_object`, `get_relationships`, `traverse`, `get_recipe`.
+Two enforce it:
+
+- `validate(slug, text)` — does a draft reproduce every fixed phrase its formula
+  requires? Returns ok, or the missing phrases. Structure, not quality.
+- `assemble(deliverable, fills)` — composes a deliverable from its compiled template.
+  Every atom slot is validated against its part's formula and every freeform slot must
+  be filled; nothing is assembled from an unchecked part. The fixed structure between
+  the slots is the template's, not the caller's — so the scaffolding can't be rewritten,
+  though a fill may still carry extra prose around the phrases its formula requires.
+
+The tools are pure functions (`src/tools.ts`) wired to MCP in `src/server.ts`; the
+server reads the compiled `data/` files, never the ttl. See
+`docs/adr/0003-mcp-server-read-tools.md` and
+`docs/adr/0004-validate-and-assemble-enforcement-tools.md`.
+
+Every tool call is recorded to an append-only JSONL event log (`src/eventlog.ts`): one
+line per call with `{ ts, edition, tool, args, outcome, ms }` — the raw material for the
+learning loop. `outcome` is `ok` | `rejected` | `not-applicable` | `error`, so a
+`validate` rejection or `assemble` refusal (both returned as data, not errors) is
+counted as such. The path is `PROBLEMOPS_EVENT_LOG` if set, else `logs/events.jsonl`
+(gitignored). Logging a call can never make it fail. See
+`docs/adr/0005-append-only-event-log.md`.

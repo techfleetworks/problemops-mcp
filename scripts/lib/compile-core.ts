@@ -99,6 +99,10 @@ export function buildArtifacts(ttlTextRaw: string, edition: string): BuildResult
         atomNames.push(s.slotName);
         if (!s.fills) violations.push({ step: "7c slot", subject: `${where}.${s.slotName}`, message: "atom slot has no po:fills" });
         else if (!g.objects.has(s.fills)) violations.push({ step: "7b fills", subject: `${where}.${s.slotName}`, message: `fills '${s.fills}' is not a declared object` });
+        // An atom slot is validated at assemble time against its fills type's formula.
+        // A fills type with no formula makes the deliverable silently un-assemblable
+        // forever, so reject it at build (ADR 0004 F3).
+        else if (!g.objects.get(s.fills)!.formula) violations.push({ step: "7b fills", subject: `${where}.${s.slotName}`, message: `atom slot fills '${s.fills}', which has no formula; assemble could never validate a fill for it` });
         if (!s.slotRole) violations.push({ step: "7c slot", subject: `${where}.${s.slotName}`, message: "atom slot has no po:slotRole" });
         if (s.fills) { if (!partOf.has(s.fills)) partOf.set(s.fills, new Set()); partOf.get(s.fills)!.add(slug); }
       } else if (s.slotKind === "freeform") {
@@ -140,7 +144,14 @@ export function buildArtifacts(ttlTextRaw: string, edition: string): BuildResult
       deliverable: slug, parts,
       buildOrder: effectiveBuildOrder,
       atomBuildOrder: sm.buildOrder,
-      slots: sm.slots.map((s) => s.slotName),
+      // full slot specs (authored order), so assemble can tell an atom slot (validate
+      // against its fills-type formula) from a freeform slot. compile owns this truth;
+      // the server never re-parses the ttl (ADR 0004).
+      slots: sm.slots.map((s) => ({
+        slotName: s.slotName, placeholder: s.placeholder,
+        slotKind: s.slotKind, slotCard: s.slotCard,
+        fills: s.fills, slotRole: s.slotRole,
+      })),
       template,
     };
   }
