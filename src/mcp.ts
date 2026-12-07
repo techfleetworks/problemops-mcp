@@ -7,11 +7,13 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import type { Dataset } from "./data.ts";
-import type { EventLog } from "./eventlog.ts";
+import type { EventSink } from "./event.ts";
 import { listObjects, getObject, getRelationships, traverse, getRecipe, validate, assemble, classifyOutcome, ToolError } from "./tools.ts";
 import { promptName, promptTitle, promptDeliverables, buildDeliverablePrompt, deliverableLabel } from "./prompts.ts";
 
-export function createMcpServer(ds: Dataset, log: EventLog): McpServer {
+// Depends on the EventSink seam, never a concrete sink (ADR 0009): the same
+// registration serves the Node file log (stdio, Node HTTP) and the Workers KV sink.
+export function createMcpServer(ds: Dataset, log: EventSink): McpServer {
   const server = new McpServer({ name: "problemops", version: ds.edition });
 
   // each handler returns compiled data as JSON text; a ToolError becomes an

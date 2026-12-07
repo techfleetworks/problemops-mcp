@@ -1,0 +1,38 @@
+{
+  // Cloudflare Workers deployment for the ProblemOps MCP server (ADR 0009).
+  // Deploy with:  npx wrangler deploy
+  // The compiled data/*.json is bundled at build time (src/worker-dataset.ts), so no
+  // filesystem binding is needed for the dataset; the event log is a KV namespace.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "problemops-mcp",
+  "main": "src/worker.ts",
+  "compatibility_date": "2024-11-01",
+  "observability": { "enabled": true },
+
+  // The event sink (src/worker-eventlog.ts). Create the namespace once, then paste its id:
+  //   npx wrangler kv namespace create EVENTS
+  "kv_namespaces": [
+    { "binding": "EVENTS", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
+  ],
+
+  // Host/Origin allowlist for DNS-rebinding protection (optional). Set to the Worker's
+  // public hostname(s) once known, e.g. "problemops-mcp.example.workers.dev".
+  // "vars": { "PROBLEMOPS_HTTP_ALLOWED_HOSTS": "problemops-mcp.example.workers.dev" },
+
+  // The bearer token is a secret, never committed. Set it with:
+  //   npx wrangler secret put PROBLEMOPS_HTTP_TOKEN
+  // Without it, /mcp fails closed (500) unless PROBLEMOPS_HTTP_ALLOW_OPEN=1 is set.
+
+  // Native edge rate limiting (ADR 0007). The binding is in open beta, hence "unsafe".
+  // RATE_LIMITER is optional in code: omit this block and requests simply aren't limited.
+  "unsafe": {
+    "bindings": [
+      {
+        "name": "RATE_LIMITER",
+        "type": "ratelimit",
+        "namespace_id": "1001",
+        "simple": { "limit": 120, "period": 60 }
+      }
+    ]
+  }
+}

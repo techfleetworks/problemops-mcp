@@ -1,40 +1,21 @@
 // Load the compiled runtime files once and expose typed lookups.
 // The server reads these, never the raw ttl (architecture spec section 10).
+//
+// This module is the Node filesystem loader. The runtime-independent core — the Dataset
+// shape and the index build (buildDataset) — lives in src/dataset-core.ts so the
+// filesystem-free Workers loader (src/worker-dataset.ts) can share it without pulling
+// node:fs into the Worker bundle (ADR 0009). The core types are re-exported here so
+// existing importers keep using "./data.ts" unchanged.
 
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { PObject, Edge, Slot } from "../scripts/lib/types.ts";
+import type { PObject, Edge } from "../scripts/lib/types.ts";
 import type { ClosurePair } from "../scripts/lib/closure.ts";
+import { buildDataset, type Dataset, type Manifest, type Recipe, type RawDataset } from "./dataset-core.ts";
 
-export type Recipe = {
-  deliverable: string;
-  parts: string[];
-  buildOrder: string[];
-  atomBuildOrder: string[];
-  slots: Slot[];           // full specs in authored order (ADR 0004)
-  template: string;
-};
-
-export type Manifest = {
-  edition: string;
-  builtAt: string;
-  counts: { objects: number; edges: number; closurePairs: number; recipes: number };
-  sourceHash: string;
-  warnings: string[];
-};
-
-export type Dataset = {
-  edition: string;
-  manifest: Manifest;
-  objects: Map<string, PObject>;
-  edges: Edge[];
-  outgoing: Map<string, Edge[]>;   // slug -> edges where slug is subject
-  incoming: Map<string, Edge[]>;   // slug -> edges where slug is object
-  closure: Map<string, ClosurePair>; // "from::to" -> pair
-  recipes: Map<string, Recipe>;
-  partOf: Map<string, string[]>;   // atom slug -> deliverables assembled from it
-};
+export { buildDataset } from "./dataset-core.ts";
+export type { Dataset, Manifest, Recipe, RawDataset } from "./dataset-core.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_DATA_DIR = join(HERE, "..", "data");
@@ -45,35 +26,23 @@ function readJson<T>(dir: string, file: string): T {
 
 let cached: Dataset | null = null;
 
+// The Node filesystem loader: reads the compiled data/*.json with readFileSync, then
+// hands the raw pieces to buildDataset. This is the one place that touches the fs; a
+// filesystem-free runtime (Workers) reads the same raw shape a different way and calls
+// buildDataset itself (src/worker-dataset.ts).
 export function loadDataset(dataDir: string = DEFAULT_DATA_DIR): Dataset {
   if (cached && dataDir === DEFAULT_DATA_DIR) return cached;
 
-  const manifest = readJson<Manifest>(dataDir, "manifest.json");
-  const objectsRaw = readJson<{ objects: Record<string, PObject> }>(dataDir, "objects.json").objects;
-  const edgesRaw = readJson<{ edges: Edge[] }>(dataDir, "edges.json").edges;
-  const closureRaw = readJson<{ pairs: Record<string, ClosurePair> }>(dataDir, "closure.json").pairs;
-  const recipesRaw = readJson<{ recipes: Record<string, Recipe> }>(dataDir, "recipes.json").recipes;
-  const partOfRaw = readJson<{ partOf: Record<string, string[]> }>(dataDir, "partof.json").partOf;
-
-  const objects = new Map(Object.entries(objectsRaw));
-  const outgoing = new Map<string, Edge[]>();
-  const incoming = new Map<string, Edge[]>();
-  for (const e of edgesRaw) {
-    (outgoing.get(e.subject) ?? outgoing.set(e.subject, []).get(e.subject)!).push(e);
-    (incoming.get(e.object) ?? incoming.set(e.object, []).get(e.object)!).push(e);
-  }
-
-  const ds: Dataset = {
-    edition: manifest.edition,
-    manifest,
-    objects,
-    edges: edgesRaw,
-    outgoing,
-    incoming,
-    closure: new Map(Object.entries(closureRaw)),
-    recipes: new Map(Object.entries(recipesRaw)),
-    partOf: new Map(Object.entries(partOfRaw)),
+  const raw: RawDataset = {
+    manifest: readJson<Manifest>(dataDir, "manifest.json"),
+    objects: readJson<{ objects: Record<string, PObject> }>(dataDir, "objects.json").objects,
+    edges: readJson<{ edges: Edge[] }>(dataDir, "edges.json").edges,
+    closure: readJson<{ pairs: Record<string, ClosurePair> }>(dataDir, "closure.json").pairs,
+    recipes: readJson<{ recipes: Record<string, Recipe> }>(dataDir, "recipes.json").recipes,
+    partOf: readJson<{ partOf: Record<string, string[]> }>(dataDir, "partof.json").partOf,
   };
+
+  const ds = buildDataset(raw);
   if (dataDir === DEFAULT_DATA_DIR) cached = ds;
   return ds;
 }

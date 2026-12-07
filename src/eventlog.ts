@@ -8,22 +8,19 @@
 import { appendFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import type { ToolEvent, EventSink } from "./event.ts";
 
-export type ToolEvent = {
-  ts: string;        // ISO 8601
-  edition: string;
-  tool: string;
-  args: unknown;     // what the caller sent (see ADR 0005 honest limits: stored in full)
-  outcome: string;   // observed result class; produced by classifyOutcome in tools.ts
-                     // ("ok" | "rejected" | "not-applicable" | "error"). Kept a plain
-                     // string here so this persistence layer stays tool-agnostic.
-  ms: number;        // wall-clock duration
-};
+// Re-exported so existing callers keep importing the event type from here (ADR 0009
+// moved its definition to the runtime-independent src/event.ts, but the import path
+// stays stable).
+export type { ToolEvent } from "./event.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_EVENT_LOG = join(HERE, "..", "logs", "events.jsonl");
 
-export class EventLog {
+// The Node filesystem sink: appends JSONL to a local file. One of two EventSink
+// implementations (the other is the Workers KV sink, src/worker-eventlog.ts).
+export class EventLog implements EventSink {
   private warned = false;
   constructor(private readonly path: string) {}
 
