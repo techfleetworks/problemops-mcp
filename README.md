@@ -16,9 +16,20 @@ scripts/
   shacl_validate.py       SHACL gate (contract step 2)
   lib/                    parse.ts, closure.ts, checkFormula.ts, compile-core.ts, types.ts
 src/
-  server.ts               MCP server (stdio) wiring the read tools
-  tools.ts                the read tools as pure functions (transport-free)
-  data.ts                 loads the compiled files + builds the adjacency index
+  tools.ts                the tools as pure functions — read + validate/assemble (transport-free)
+  dataset-core.ts         buildDataset: parses the compiled files into the dataset + adjacency index (one owner)
+  event.ts                the ToolEvent shape and the EventSink seam (one owner)
+  prompts.ts              one produce-<slug> MCP prompt per deliverable, generated from the recipes
+  mcp.ts                  createMcpServer: registers every tool and prompt (shared by all transports)
+  server.ts               entry: stdio transport
+  http.ts                 entry: Streamable HTTP transport (Node) + bearer auth
+  worker.ts               entry: Cloudflare Workers (Web-Standard transport)
+  data.ts                 loadDataset: the dataset from data/*.json on the filesystem (Node)
+  worker-dataset.ts       workerDataset: the same dataset from bundled JSON (Workers, no fs)
+  eventlog.ts             EventLog: append-only JSONL log of every tool call (Node)
+  worker-eventlog.ts      KvEventSink: the same, to a Workers KV namespace
+  learn.ts                the learning loop: analytics over the event log (npm run learn)
+  json-modules.d.ts       types the bundled-JSON imports for the Workers build
 data/                     compiled runtime files (built, not hand-edited)
 test/                     compile guard tests, tool tests, server integration, SHACL proofs
 docs/adr/                 architecture decision records
