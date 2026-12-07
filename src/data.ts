@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { PObject, Edge } from "../scripts/lib/types.ts";
+import type { PObject, Edge, Slot } from "../scripts/lib/types.ts";
 import type { ClosurePair } from "../scripts/lib/closure.ts";
 
 export type Recipe = {
@@ -12,7 +12,7 @@ export type Recipe = {
   parts: string[];
   buildOrder: string[];
   atomBuildOrder: string[];
-  slots: string[];
+  slots: Slot[];           // full specs in authored order (ADR 0004)
   template: string;
 };
 

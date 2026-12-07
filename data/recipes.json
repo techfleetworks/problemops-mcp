@@ -23,13 +23,62 @@
         "user_stories"
       ],
       "slots": [
-        "user_stories",
-        "background",
-        "problems",
-        "goals",
-        "expected_deliverables",
-        "definition_of_done",
-        "acceptance"
+        {
+          "slotName": "user_stories",
+          "placeholder": "[user stories]",
+          "slotKind": "atom",
+          "slotCard": "list",
+          "fills": "user-story",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "background",
+          "placeholder": "[where this came from and why]",
+          "slotKind": "freeform",
+          "slotCard": "one",
+          "fills": null,
+          "slotRole": null
+        },
+        {
+          "slotName": "problems",
+          "placeholder": "[formal problem statements]",
+          "slotKind": "atom",
+          "slotCard": "list",
+          "fills": "formal-problem-statement",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "goals",
+          "placeholder": "[user and business goals]",
+          "slotKind": "atom",
+          "slotCard": "list",
+          "fills": "goal",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "expected_deliverables",
+          "placeholder": "[what gets handed off]",
+          "slotKind": "freeform",
+          "slotCard": "one",
+          "fills": null,
+          "slotRole": null
+        },
+        {
+          "slotName": "definition_of_done",
+          "placeholder": "[the definition of done]",
+          "slotKind": "freeform",
+          "slotCard": "one",
+          "fills": null,
+          "slotRole": null
+        },
+        {
+          "slotName": "acceptance",
+          "placeholder": "[the explicit instructions to call it done]",
+          "slotKind": "freeform",
+          "slotCard": "one",
+          "fills": null,
+          "slotRole": null
+        }
       ],
       "template": "User Story: {user_stories}. Background: {background}. Problem statements: {problems}. Goals: {goals}. Expected deliverables: {expected_deliverables}. Scope: {definition_of_done}. Acceptance: {acceptance}."
     },
@@ -57,11 +106,46 @@
         "story"
       ],
       "slots": [
-        "root",
-        "aspect",
-        "audience",
-        "customer_experience",
-        "story"
+        {
+          "slotName": "root",
+          "placeholder": "[Root of the problem]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "root-of-the-problem",
+          "slotRole": "part"
+        },
+        {
+          "slotName": "aspect",
+          "placeholder": "[one aspect of the problem]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "aspect",
+          "slotRole": "part"
+        },
+        {
+          "slotName": "audience",
+          "placeholder": "[audience]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "audience",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "customer_experience",
+          "placeholder": "[customer experience]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "customer-experience-of-the-problem",
+          "slotRole": "part"
+        },
+        {
+          "slotName": "story",
+          "placeholder": "[storytelling]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "story-of-the-problem",
+          "slotRole": "part"
+        }
       ],
       "template": "{root} because {aspect}. This is a problem for {audience} when {customer_experience}. This is a meaningful problem for {audience} to solve because {story}."
     },
@@ -81,10 +165,38 @@
         "business_goal"
       ],
       "slots": [
-        "user_goal",
-        "user_kpis",
-        "business_goal",
-        "business_kpis"
+        {
+          "slotName": "user_goal",
+          "placeholder": "[user goal]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "goal",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "user_kpis",
+          "placeholder": "[user KPI 1; user KPI 2; ... user KPI x;]",
+          "slotKind": "freeform",
+          "slotCard": "list",
+          "fills": null,
+          "slotRole": null
+        },
+        {
+          "slotName": "business_goal",
+          "placeholder": "[business goal]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "goal",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "business_kpis",
+          "placeholder": "[business KPI 1; business KPI 2; ... business KPI x;]",
+          "slotKind": "freeform",
+          "slotCard": "list",
+          "fills": null,
+          "slotRole": null
+        }
       ],
       "template": "We will measure the success of {user_goal} with the following metrics: {user_kpis}. We will measure the success of {business_goal} with the following metrics: {business_kpis}"
     },
@@ -106,9 +218,30 @@
         "solution"
       ],
       "slots": [
-        "outcome",
-        "solution",
-        "use_case_scenarios"
+        {
+          "slotName": "outcome",
+          "placeholder": "[the outcome]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "goal",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "solution",
+          "placeholder": "[the solution]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "solution",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "use_case_scenarios",
+          "placeholder": "[the use case scenarios]",
+          "slotKind": "atom",
+          "slotCard": "list",
+          "fills": "use-case-scenario",
+          "slotRole": "reference"
+        }
       ],
       "template": "A prototype of {outcome} that shows how {solution} achieves it, across {use_case_scenarios} it supports."
     },
@@ -124,7 +257,14 @@
         "scope_of_outcomes"
       ],
       "slots": [
-        "scope_of_outcomes"
+        {
+          "slotName": "scope_of_outcomes",
+          "placeholder": "[scope of outcomes 1; scope of outcomes 2; ... scope of outcomes x]",
+          "slotKind": "atom",
+          "slotCard": "list",
+          "fills": "scope-of-outcomes",
+          "slotRole": "reference"
+        }
       ],
       "template": "This release delivers the following Scope of Outcomes: {scope_of_outcomes}"
     },
@@ -165,16 +305,86 @@
         "use_cases"
       ],
       "slots": [
-        "vision_statement",
-        "audience",
-        "problems",
-        "business_goals",
-        "value_outcomes",
-        "competitive_advantage",
-        "barriers",
-        "costs",
-        "kpis",
-        "use_cases"
+        {
+          "slotName": "vision_statement",
+          "placeholder": "[vision statement]",
+          "slotKind": "freeform",
+          "slotCard": "one",
+          "fills": null,
+          "slotRole": null
+        },
+        {
+          "slotName": "audience",
+          "placeholder": "[audience]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "audience",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "problems",
+          "placeholder": "[formal problem statements]",
+          "slotKind": "atom",
+          "slotCard": "list",
+          "fills": "formal-problem-statement",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "business_goals",
+          "placeholder": "[business goals]",
+          "slotKind": "atom",
+          "slotCard": "list",
+          "fills": "goal",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "value_outcomes",
+          "placeholder": "[value outcomes]",
+          "slotKind": "atom",
+          "slotCard": "list",
+          "fills": "value-outcomes",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "competitive_advantage",
+          "placeholder": "[competitive advantage]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "competitive-advantage",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "barriers",
+          "placeholder": "[barriers to success]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "barriers-to-success",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "costs",
+          "placeholder": "[costs]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "costs",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "kpis",
+          "placeholder": "[kpis]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "kpis",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "use_cases",
+          "placeholder": "[supported future use cases]",
+          "slotKind": "atom",
+          "slotCard": "list",
+          "fills": "supported-future-use-case",
+          "slotRole": "reference"
+        }
       ],
       "template": "Vision Statement: {vision_statement}. Audience: {audience}. Problems to solve: {problems}. Business goals: {business_goals}. Value outcomes: {value_outcomes}. Competitive advantage: {competitive_advantage}. Barriers to success: {barriers}. Costs: {costs}. KPIs: {kpis}. Use cases to support: {use_cases}."
     },
@@ -194,11 +404,46 @@
         "audience"
       ],
       "slots": [
-        "audience",
-        "geographical_traits",
-        "behavioral_traits",
-        "socioeconomic_traits",
-        "demographic_traits"
+        {
+          "slotName": "audience",
+          "placeholder": "[audience]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "audience",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "geographical_traits",
+          "placeholder": "[describe geographical traits]",
+          "slotKind": "freeform",
+          "slotCard": "one",
+          "fills": null,
+          "slotRole": null
+        },
+        {
+          "slotName": "behavioral_traits",
+          "placeholder": "[describe behavioral traits]",
+          "slotKind": "freeform",
+          "slotCard": "one",
+          "fills": null,
+          "slotRole": null
+        },
+        {
+          "slotName": "socioeconomic_traits",
+          "placeholder": "[describe socioeconomic traits]",
+          "slotKind": "freeform",
+          "slotCard": "one",
+          "fills": null,
+          "slotRole": null
+        },
+        {
+          "slotName": "demographic_traits",
+          "placeholder": "[describe demographic traits]",
+          "slotKind": "freeform",
+          "slotCard": "one",
+          "fills": null,
+          "slotRole": null
+        }
       ],
       "template": "Geographically, {audience} is {geographical_traits}; Behaviorally, {audience} is {behavioral_traits}; Socioeconomically, {audience} is {socioeconomic_traits}; Demographically, {audience} is {demographic_traits};"
     },
@@ -224,11 +469,46 @@
         "goal"
       ],
       "slots": [
-        "aspect",
-        "audience",
-        "goal",
-        "need",
-        "how"
+        {
+          "slotName": "aspect",
+          "placeholder": "[aspect]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "aspect",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "audience",
+          "placeholder": "[audience]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "audience",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "goal",
+          "placeholder": "[goal]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "goal",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "need",
+          "placeholder": "[need]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "need",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "how",
+          "placeholder": "[describe HOW we will do it]",
+          "slotKind": "freeform",
+          "slotCard": "one",
+          "fills": null,
+          "slotRole": null
+        }
       ],
       "template": "We will solve {aspect} and help {audience} achieve {goal}, and help them {need}, by {how}."
     },
@@ -245,8 +525,22 @@
         "audience"
       ],
       "slots": [
-        "audience",
-        "scenario"
+        {
+          "slotName": "audience",
+          "placeholder": "[audience]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "audience",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "scenario",
+          "placeholder": "[describe the scenario we want to support: only WHAT, not HOW or WHY]",
+          "slotKind": "freeform",
+          "slotCard": "one",
+          "fills": null,
+          "slotRole": null
+        }
       ],
       "template": "A {audience} {scenario}"
     },
@@ -267,10 +561,38 @@
         "situational_goal"
       ],
       "slots": [
-        "persona",
-        "situation",
-        "situational_goal",
-        "value_or_consequence"
+        {
+          "slotName": "persona",
+          "placeholder": "[persona]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "audience",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "situation",
+          "placeholder": "[situation]",
+          "slotKind": "freeform",
+          "slotCard": "one",
+          "fills": null,
+          "slotRole": null
+        },
+        {
+          "slotName": "situational_goal",
+          "placeholder": "[situational goal]",
+          "slotKind": "atom",
+          "slotCard": "one",
+          "fills": "goal",
+          "slotRole": "reference"
+        },
+        {
+          "slotName": "value_or_consequence",
+          "placeholder": "[value add, or consequence to avoid]",
+          "slotKind": "freeform",
+          "slotCard": "one",
+          "fills": null,
+          "slotRole": null
+        }
       ],
       "template": "As a {persona}, when {situation}, I want to {situational_goal} so that {value_or_consequence}"
     }
