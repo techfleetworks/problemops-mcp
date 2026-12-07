@@ -1,14 +1,17 @@
-// ProblemOps MCP server — the read tools over stdio.
-// Wires the pure tools in src/tools.ts to the Model Context Protocol.
-// Transport only; all logic lives in tools.ts (testable without a transport).
+// ProblemOps MCP server — the tools over stdio.
+// Wires the pure tools in src/tools.ts to the Model Context Protocol and records
+// each call to the append-only event log (ADR 0005). The tool LOGIC lives in
+// tools.ts (testable without a transport); this file owns transport and dispatch.
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { loadDataset } from "./data.ts";
-import { listObjects, getObject, getRelationships, traverse, getRecipe, validate, assemble, ToolError } from "./tools.ts";
+import { listObjects, getObject, getRelationships, traverse, getRecipe, validate, assemble, classifyOutcome, ToolError } from "./tools.ts";
+import { EventLog, DEFAULT_EVENT_LOG } from "./eventlog.ts";
 
 const ds = loadDataset();
+const log = new EventLog(process.env.PROBLEMOPS_EVENT_LOG ?? DEFAULT_EVENT_LOG);
 
 const server = new McpServer({ name: "problemops", version: ds.edition });
 
@@ -17,10 +20,21 @@ const server = new McpServer({ name: "problemops", version: ds.edition });
 function ok(data: unknown) {
   return { content: [{ type: "text" as const, text: JSON.stringify(data, null, 2) }] };
 }
-function wrap<T>(fn: () => T) {
+
+// run a tool, record the call (ADR 0005), and map a ToolError to an isError result.
+// The event is recorded on every path — ok, ToolError, or an unexpected throw — with
+// the observed outcome class (a validate rejection / assemble refusal is DATA, so it
+// is "rejected", not "error"). Recording can never fail the call (append swallows I/O).
+function wrap<T>(tool: string, args: unknown, fn: () => T) {
+  const start = Date.now();
+  const record = (outcome: string) =>
+    log.append({ ts: new Date().toISOString(), edition: ds.edition, tool, args, outcome, ms: Date.now() - start });
   try {
-    return ok(fn());
+    const data = fn();
+    record(classifyOutcome(tool, data));
+    return ok(data);
   } catch (e) {
+    record("error");
     if (e instanceof ToolError)
       return { isError: true, content: [{ type: "text" as const, text: e.message }] };
     throw e;
@@ -30,7 +44,7 @@ function wrap<T>(fn: () => T) {
 server.registerTool(
   "list_objects",
   { title: "List objects", description: "All ProblemOps objects: slug, label, type, phase, one-line definition." },
-  async () => ok(listObjects(ds)),
+  async () => wrap("list_objects", {}, () => listObjects(ds)),
 );
 
 server.registerTool(
@@ -40,7 +54,7 @@ server.registerTool(
     description: "Full spec for one object: formula, constraint, example, phase, type, definition, question. Work from this, not from memory.",
     inputSchema: { slug: z.string().describe("object slug, e.g. 'aspect'") },
   },
-  async ({ slug }) => wrap(() => getObject(ds, slug)),
+  async ({ slug }) => wrap("get_object", { slug }, () => getObject(ds, slug)),
 );
 
 server.registerTool(
@@ -50,7 +64,7 @@ server.registerTool(
     description: "One object's direct edges: outgoing (slug is subject) and incoming (slug is object, read back through the inverse), each with cardinality, plain English, and a worked example.",
     inputSchema: { slug: z.string().describe("object slug") },
   },
-  async ({ slug }) => wrap(() => getRelationships(ds, slug)),
+  async ({ slug }) => wrap("get_relationships", { slug }, () => getRelationships(ds, slug)),
 );
 
 server.registerTool(
@@ -60,7 +74,7 @@ server.registerTool(
     description: "The closure row from one object to another: distance, node path, predicate chain, composed cardinality, plain English.",
     inputSchema: { from: z.string().describe("start slug"), to: z.string().describe("end slug") },
   },
-  async ({ from, to }) => wrap(() => traverse(ds, from, to)),
+  async ({ from, to }) => wrap("traverse", { from, to }, () => traverse(ds, from, to)),
 );
 
 server.registerTool(
@@ -70,7 +84,7 @@ server.registerTool(
     description: "A deliverable's build recipe: the parts it composes, the dependency-ordered build order, its slots, and the fixed template. Deliverables that compose no atoms have no recipe.",
     inputSchema: { deliverable: z.string().describe("deliverable slug, e.g. 'formal-problem-statement'") },
   },
-  async ({ deliverable }) => wrap(() => getRecipe(ds, deliverable)),
+  async ({ deliverable }) => wrap("get_recipe", { deliverable }, () => getRecipe(ds, deliverable)),
 );
 
 server.registerTool(
@@ -83,7 +97,7 @@ server.registerTool(
       text: z.string().describe("the draft text to check"),
     },
   },
-  async ({ slug, text }) => wrap(() => validate(ds, slug, text)),
+  async ({ slug, text }) => wrap("validate", { slug, text }, () => validate(ds, slug, text)),
 );
 
 server.registerTool(
@@ -96,7 +110,7 @@ server.registerTool(
       fills: z.record(z.union([z.string(), z.array(z.string())])).describe("slotName -> value (a string, or a list of strings for a list slot)"),
     },
   },
-  async ({ deliverable, fills }) => wrap(() => assemble(ds, deliverable, fills)),
+  async ({ deliverable, fills }) => wrap("assemble", { deliverable, fills }, () => assemble(ds, deliverable, fills)),
 );
 
 async function main() {

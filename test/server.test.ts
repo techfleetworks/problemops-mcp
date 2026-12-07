@@ -4,15 +4,26 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { join } from "node:path";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { readEvents } from "../src/eventlog.ts";
 
 const tsxCli = join(process.cwd(), "node_modules", "tsx", "dist", "cli.mjs");
 
-async function withClient(fn: (c: Client) => Promise<void>) {
+// the child node needs the real env (PATH, SystemRoot, ...) to spawn; drop undefined.
+function baseEnv(): Record<string, string> {
+  const e: Record<string, string> = {};
+  for (const [k, v] of Object.entries(process.env)) if (v !== undefined) e[k] = v;
+  return e;
+}
+
+async function withClient(fn: (c: Client) => Promise<void>, env?: Record<string, string>) {
   const transport = new StdioClientTransport({
     command: process.execPath,                 // node, cross-platform (no npx)
     args: [tsxCli, join("src", "server.ts")],
+    env: env ?? baseEnv(),
   });
   const client = new Client({ name: "test", version: "0" });
   await client.connect(transport);
@@ -74,4 +85,23 @@ test("assemble over the protocol refuses a bad atom and composes a good one", as
     assert.equal(out.assembled, true);
     assert.ok(out.text.startsWith("As a "));
   });
+});
+
+test("every tool call is recorded to the event log (ADR 0005) with its observed outcome", async () => {
+  const logPath = join(mkdtempSync(join(tmpdir(), "po-srv-")), "events.jsonl");
+  await withClient(async (client) => {
+    await client.callTool({ name: "get_object", arguments: { slug: "aspect" } });                 // ok
+    await client.callTool({ name: "get_object", arguments: { slug: "nope" } });                    // error
+    await client.callTool({ name: "validate", arguments: { slug: "formal-problem-statement", text: "ignores the formula" } }); // rejected (returned as data)
+  }, { ...baseEnv(), PROBLEMOPS_EVENT_LOG: logPath });
+
+  const events = readEvents(logPath);
+  assert.equal(events.length, 3, "all three calls recorded");
+  assert.equal(events[0].tool, "get_object");
+  assert.deepEqual(events[0].args, { slug: "aspect" });
+  assert.equal(events[0].outcome, "ok");
+  assert.equal(events[1].outcome, "error", "the unknown-slug call is an error");
+  // the point of the outcome field: a rejection is data, not an error, and is counted as "rejected"
+  assert.equal(events[2].outcome, "rejected", "a validate rejection is distinguishable from a pass");
+  assert.ok(typeof events[0].ms === "number" && events[0].edition.length > 0);
 });

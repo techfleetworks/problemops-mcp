@@ -201,3 +201,21 @@ export function assemble(ds: Dataset, deliverable: string, fills: Record<string,
 
   return { assembled: true, deliverable, edition: ds.edition, text, slots: reports };
 }
+
+// How a successful (non-throwing) tool call turned out, as an observed fact for
+// the event log (ADR 0005). validate/assemble report their refusals as DATA, not
+// as a thrown error, so "the call returned" is not the same as "the draft passed":
+// this names the difference the learning loop needs. The detail (which phrases,
+// which slot) stays derivable from the args; only this coarse class is recorded.
+// It lives here because tools.ts owns the result shapes it reads.
+export type Outcome = "ok" | "rejected" | "not-applicable" | "error";
+
+export function classifyOutcome(tool: string, data: unknown): Outcome {
+  const d = data as { applicable?: boolean; ok?: boolean; assembled?: boolean };
+  if (tool === "validate") {
+    if (d.applicable === false) return "not-applicable";
+    return d.ok ? "ok" : "rejected";
+  }
+  if (tool === "assemble") return d.assembled ? "ok" : "rejected";
+  return "ok"; // read tools: a returned result is a success
+}
