@@ -12,12 +12,14 @@
     "build:dev": "tsx scripts/compile.ts --in ontology --out data --edition v0.1.0-dev",
     "serve": "tsx src/server.ts",
     "serve:http": "tsx src/http.ts",
+    "dev:worker": "wrangler dev",
+    "deploy:worker": "wrangler deploy",
     "learn": "tsx src/learn.ts",
     "test": "tsx --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "shacl": "python scripts/shacl_validate.py",
     "verify:data": "tsx scripts/verify-data.ts",
-    "check": "npm run shacl && npm run test && npm run verify:data"
+    "check": "npm run typecheck && npm run shacl && npm run test && npm run verify:data"
   },
   "devDependencies": {
     "@types/n3": "^1.26.6",

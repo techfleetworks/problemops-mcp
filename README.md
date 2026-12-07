@@ -71,6 +71,7 @@ was built under. See `docs/adr/0001-ontology-compile-step-and-structural-guards.
 ```bash
 npm run serve             # starts the MCP server over stdio
 npm run serve:http        # starts the same server over Streamable HTTP (POST /mcp, GET /health)
+npm run deploy:worker     # deploys the same server to Cloudflare Workers (wrangler deploy)
 ```
 
 The HTTP transport (`src/http.ts`) serves the same tools and prompts as stdio — both build
@@ -80,10 +81,22 @@ optional bearer token (`PROBLEMOPS_HTTP_TOKEN`, constant-time check); host/port 
 `PROBLEMOPS_HTTP_HOST` (default `127.0.0.1`) and `PROBLEMOPS_HTTP_PORT` (default 3000). It is
 safe by default: it refuses to start on a non-loopback bind with no token (override with
 `PROBLEMOPS_HTTP_ALLOW_OPEN=1`), and validates the `Host`/`Origin` header against an allowlist
-(DNS-rebinding protection). This
-is the HTTP transport, not yet the Cloudflare Workers deployment — Workers has no filesystem,
-so the data load and the event log need fs-free replacements first. See
-`docs/adr/0007-streamable-http-transport.md`.
+(DNS-rebinding protection). See `docs/adr/0007-streamable-http-transport.md`.
+
+The **Cloudflare Workers** entry (`src/worker.ts`, `wrangler.jsonc`) serves that same
+`createMcpServer` over the SDK's Web-Standard transport (Fetch `Request`/`Response`) — no
+third registration. The two Node-filesystem seams are replaced for the edge: the compiled
+`data/*.json` is bundled at build time (`src/worker-dataset.ts`, no `readFileSync`), and the
+event log is a Cloudflare KV sink (`src/worker-eventlog.ts`, behind the same `EventSink`
+seam as the file log, so `createMcpServer` is unchanged). The index build (`buildDataset`,
+`src/dataset-core.ts`) and the sink contract (`src/event.ts`) are shared by both runtimes,
+so neither forks. The edge carries the HTTP security posture: bearer auth
+(`PROBLEMOPS_HTTP_TOKEN` as a Worker secret, constant-time Web-Crypto compare), fail-closed
+when no token is set (the edge is always public; override with `PROBLEMOPS_HTTP_ALLOW_OPEN=1`),
+a 1 MiB body-size cap, and an optional native rate-limit binding. Set the token with
+`npx wrangler secret put PROBLEMOPS_HTTP_TOKEN` and the KV namespace with
+`npx wrangler kv namespace create EVENTS`. See
+`docs/adr/0009-cloudflare-workers-deployment.md`.
 
 Seven tools. Five read the ontology, so an agent fetches it instead of working from
 memory: `list_objects`, `get_object`, `get_relationships`, `traverse`, `get_recipe`.
@@ -98,7 +111,7 @@ Two enforce it:
   though a fill may still carry extra prose around the phrases its formula requires.
 
 The tools are pure functions (`src/tools.ts`) wired to MCP in `src/mcp.ts` (shared by the
-stdio and HTTP entry points); the server reads the compiled `data/` files, never the ttl. See
+stdio, HTTP, and Workers entry points); the server reads the compiled `data/` files, never the ttl. See
 `docs/adr/0003-mcp-server-read-tools.md` and
 `docs/adr/0004-validate-and-assemble-enforcement-tools.md`.
 
