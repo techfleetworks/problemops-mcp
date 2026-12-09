@@ -1,12 +1,12 @@
 {
   "edition": "v0.1.0-dev",
-  "builtAt": "2026-12-07T01:17:24.005Z",
+  "builtAt": "2026-12-09T01:59:11.463Z",
   "counts": {
     "objects": 40,
     "edges": 105,
     "closurePairs": 1560,
     "recipes": 10
   },
-  "sourceHash": "60978b04855c4098a03ea1d20ebb696fbfdbabd6a0dcdde1be4204e1caca2da9",
+  "sourceHash": "d2be2dbc4d9941da6a85682233f3243696fc21ca57cf2c4a5164ad96040ec98f",
   "warnings": []
 }
