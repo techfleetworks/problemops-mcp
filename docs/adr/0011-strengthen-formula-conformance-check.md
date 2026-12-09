@@ -113,3 +113,7 @@ refusal, not a throw).
   throw); narrowing R3 to the formula's own slot tokens is possible future work. (The
   self-invariant no longer applies R3 at all — see R3's scope above.)
 - The root example's new fifth link is unreviewed content.
+- Self-consistency asymmetry (noted in re-review): because R3 is off for the self-invariant
+  but on for `validate`, a deliverable assembled with a bracketed freeform fill ("see [1]")
+  succeeds, yet `validate(<deliverable>, <that text>)` would fail it under R3. Whether an
+  assembled deliverable must round-trip through `validate` is a product call; left open.
