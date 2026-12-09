@@ -43,6 +43,15 @@ kept, in order); R3 is a scan for any `\[[^\]]*\]` in the text. The return type 
 unchanged (`string[]` of failures), so `validate`, `assemble`, and the compile step are
 untouched at their call sites.
 
+**R3's scope (set by the review, F1).** R3 applies only to text that is itself meant to
+conform to a formula: a draft (`validate`), an atom slot value (`checkAtomValue`), and a
+compiled `example` (compile step 3). It is **off** for the `assemble` self-invariant,
+which checks only that the scaffolding (R1/R2) survived composition. A deliverable's
+freeform fills are arbitrary caller prose that may legitimately contain brackets ("see
+[1]"), and they are not unfilled slots — the atoms were already R3-checked at their own
+slots. `missingFixedPhrases` takes a `{ rejectPlaceholders }` option (default `true`) and
+the self-invariant passes `false`.
+
 ## Consequences
 
 - **Measured fallout** (`observed`, `scratchpad/premeasure.ts` over the 39 objects that
@@ -59,6 +68,19 @@ untouched at their call sites.
   and a full conforming `assemble` **PASS**; a guard asserts the formula contributes five
   links, so neutralizing the extraction fails the test (verifiable-quality-gates).
 - After the example fix, `npm run build:dev` is OK and `npm run check` passes (see PR).
+
+## Review (judge-arch, fresh context) and what it caught
+
+A fresh-context review found a HIGH defect this change first introduced: because R3 was
+applied in the `assemble` self-invariant, a bracket in a caller's **freeform** value
+(`"[TBD]"`) made `assemble` **throw** `assemble invariant broken … unfilled placeholder`,
+misreporting caller input as a compile bug — a regression (it assembled before).
+Reproduced, then fixed by scoping R3 off the self-invariant (above). A MED finding —
+`missing` now mixes phrase failures with `unfilled placeholder [x]` entries — was resolved
+by relabeling the compile message, the `validate` tool description, and the
+`ValidateResult`/`SlotReport` comments so the contract states both. Two regression tests
+were added (a bracketed freeform value assembles; a bracketed atom value is a structured
+refusal, not a throw).
 
 ## Conformance vs adequacy (the honest limit)
 
@@ -85,6 +107,9 @@ untouched at their call sites.
 - Only the five `formal-problem-statement` atoms were probed adversarially; the other
   recipes' runtime drafts were exercised only through `npm run check`, not hunted for
   order/multiplicity edge cases.
-- R3 forbids any `[...]` in text; if a deliverable ever needs literal brackets it would be
-  rejected (none in the ontology today).
+- R3 is broader than "unfilled slot": on a draft or atom value it rejects ANY `[...]`
+  pair, including legitimate content (a citation "[1]", "[sic]", a markdown link). It does
+  not catch an unmatched `[`. This is accepted as a reported, recoverable refusal (never a
+  throw); narrowing R3 to the formula's own slot tokens is possible future work. (The
+  self-invariant no longer applies R3 at all — see R3's scope above.)
 - The root example's new fifth link is unreviewed content.

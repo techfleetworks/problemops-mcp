@@ -42,7 +42,7 @@ export function buildArtifacts(ttlTextRaw: string, edition: string): BuildResult
     if (!o.formula) continue;
     if (!o.example) { violations.push({ step: "3 checkFormula", subject: slug, message: "has a formula but no example" }); continue; }
     const missing = missingFixedPhrases(o.formula, o.example);
-    if (missing.length) violations.push({ step: "3 checkFormula", subject: slug, message: `example missing fixed phrase(s): ${missing.map((m) => JSON.stringify(m)).join(", ")}` });
+    if (missing.length) violations.push({ step: "3 checkFormula", subject: slug, message: `example does not conform to its formula: ${missing.map((m) => JSON.stringify(m)).join(", ")}` });
   }
 
   // step 4: edge integrity

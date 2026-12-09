@@ -81,3 +81,38 @@ test("a conforming formal-problem-statement still assembles", () => {
   }) as any;
   assert.equal(r.assembled, true, r.assembled ? "" : `did not assemble: ${r.reason}`);
 });
+
+// ---- F1 regression (review finding): a bracket in a FREEFORM fill is caller content,
+// not an unfilled slot. It must assemble, never throw a "compile bug". ----
+test("F1: a bracketed freeform value assembles and does not throw", () => {
+  const audience = ds.objects.get("audience")!.example!;
+  const goal = ds.objects.get("goal")!.example!;
+  let r: any, threw: unknown = null;
+  try {
+    r = assemble(ds, "user-story", {
+      persona: audience,
+      situational_goal: goal,
+      situation: "they are stuck at the form [TBD]", // freeform, contains a bracket
+      value_or_consequence: "they save time",
+    });
+  } catch (e) { threw = e; }
+  assert.equal(threw, null, `must not throw: ${threw && (threw as Error).message}`);
+  assert.equal(r.assembled, true, "freeform brackets are allowed caller content");
+});
+
+// ---- the atom path still catches a leftover bracket, as a structured refusal ----
+test("an atom slot with a leftover bracket is refused (not thrown)", () => {
+  const goal = ds.objects.get("goal")!.example!;
+  let r: any, threw: unknown = null;
+  try {
+    r = assemble(ds, "user-story", {
+      persona: "The audience is described as [demographical segments] from downtown who commute and who want speed",
+      situational_goal: goal,
+      situation: "they are at the counter",
+      value_or_consequence: "they save time",
+    });
+  } catch (e) { threw = e; }
+  assert.equal(threw, null, "a bad atom value is a refusal, never a throw");
+  assert.equal(r.assembled, false);
+  assert.ok(r.slots.some((s: any) => s.slotName === "persona" && !s.ok), "persona slot must be the failure");
+});

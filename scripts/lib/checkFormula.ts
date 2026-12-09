@@ -30,7 +30,19 @@ export function fixedPhrases(formula: string): string[] {
     .filter((f) => f.length >= 10);
 }
 
-export function missingFixedPhrases(formula: string, text: string): string[] {
+// `rejectPlaceholders` (R3) is ON for text that is itself meant to conform to a formula —
+// a draft (validate), an atom slot value, a compiled example. It is OFF for the assemble
+// self-invariant, which checks only that the SCAFFOLDING (R1/R2) survived composition:
+// a deliverable's freeform fills are arbitrary caller prose that may legitimately contain
+// brackets ("see [1]"), and they are not unfilled slots — the atoms were already R3-checked
+// at their own slots. Applying R3 there turned a bracket in a caller's freeform value into
+// a thrown "compile bug" (ADR 0011, review finding F1).
+export function missingFixedPhrases(
+  formula: string,
+  text: string,
+  opts: { rejectPlaceholders?: boolean } = {},
+): string[] {
+  const { rejectPlaceholders = true } = opts;
   const failures: string[] = [];
 
   // R1 (multiplicity) + R2 (order): every fixed phrase must appear, in the formula's
@@ -45,11 +57,14 @@ export function missingFixedPhrases(formula: string, text: string): string[] {
     else cursor = idx + frag.length;
   }
 
-  // R3 (no unfilled slot): the text must carry no leftover [placeholder]. A finished
-  // draft has its slots filled in; a surviving bracket is an unfinished part, not a
-  // conforming one, so the gate names it rather than waving it through.
-  const leftover = text.match(PLACEHOLDER);
-  if (leftover) for (const p of leftover) failures.push(`unfilled placeholder ${p}`);
+  // R3 (no unfilled slot): text that must conform carries no leftover [placeholder]. A
+  // finished draft has its slots filled in; a surviving bracket is an unfinished part,
+  // not a conforming one, so the gate names it rather than waving it through. (Scope: see
+  // the rejectPlaceholders note above — not applied to the composed self-invariant.)
+  if (rejectPlaceholders) {
+    const leftover = text.match(PLACEHOLDER);
+    if (leftover) for (const p of leftover) failures.push(`unfilled placeholder ${p}`);
+  }
 
   return failures;
 }
