@@ -18,7 +18,7 @@ scripts/
 src/
   tools.ts                the tools as pure functions — read + validate/assemble (transport-free)
   dataset-core.ts         buildDataset: parses the compiled files into the dataset + adjacency index (one owner)
-  event.ts                the ToolEvent shape and the EventSink seam (one owner)
+  event.ts                the ToolEvent shape and the EventSink/EventSource seams (one owner)
   prompts.ts              one produce-<slug> MCP prompt per deliverable, generated from the recipes
   mcp.ts                  createMcpServer: registers every tool and prompt (shared by all transports)
   server.ts               entry: stdio transport
@@ -26,9 +26,10 @@ src/
   worker.ts               entry: Cloudflare Workers (Web-Standard transport)
   data.ts                 loadDataset: the dataset from data/*.json on the filesystem (Node)
   worker-dataset.ts       workerDataset: the same dataset from bundled JSON (Workers, no fs)
-  eventlog.ts             EventLog: append-only JSONL log of every tool call (Node)
-  worker-eventlog.ts      KvEventSink: the same, to a Workers KV namespace
-  learn.ts                the learning loop: analytics over the event log (npm run learn)
+  eventlog.ts             EventLog + FileEventSource: append-only JSONL log, write and read (Node)
+  worker-eventlog.ts      KvEventSink + KvEventSource: the same, to a Workers KV namespace
+  learn-core.ts           analyzeEvents/formatReport: pure analytics, runtime-independent (one owner)
+  learn.ts                the learning loop CLI over the event log (npm run learn)
   json-modules.d.ts       types the bundled-JSON imports for the Workers build
 data/                     compiled runtime files (built, not hand-edited)
 test/                     compile guard tests, tool tests, server integration, SHACL proofs
@@ -109,7 +110,7 @@ a 1 MiB body-size cap, and an optional native rate-limit binding. Set the token 
 `npx wrangler kv namespace create EVENTS`. See
 `docs/adr/0009-cloudflare-workers-deployment.md`.
 
-Seven tools. Five read the ontology, so an agent fetches it instead of working from
+Eight tools. Five read the ontology, so an agent fetches it instead of working from
 memory: `list_objects`, `get_object`, `get_relationships`, `traverse`, `get_recipe`.
 Two enforce it:
 
@@ -120,6 +121,15 @@ Two enforce it:
   be filled; nothing is assembled from an unchecked part. The fixed structure between
   the slots is the template's, not the caller's — so the scaffolding can't be rewritten,
   though a fill may still carry extra prose around the phrases its formula requires.
+
+And one reports on usage:
+
+- `learn(format?)` — analytics over the recorded event log (below): which objects' drafts
+  `validate` rejects most, which deliverables `assemble` refuses and at which slot, and
+  latency by tool. `text` (default) for a readable report, `json` for the raw numbers.
+  Read-only — it reports, it changes nothing. Present only where a log is readable (stdio
+  and HTTP always; Workers when the `EVENTS` KV is bound). See
+  `docs/adr/0010-learning-loop-as-mcp-tool.md`.
 
 The tools are pure functions (`src/tools.ts`) wired to MCP in `src/mcp.ts` (shared by the
 stdio, HTTP, and Workers entry points); the server reads the compiled `data/` files, never the ttl. See
@@ -143,8 +153,11 @@ counted as such. The path is `PROBLEMOPS_EVENT_LOG` if set, else `logs/events.js
 npm run learn             # analyze the event log (add --json for the raw numbers)
 ```
 
-The learning loop (`src/learn.ts`) turns that log into a report: which objects' drafts
-`validate` rejects most, which deliverables `assemble` refuses, and which slot caused each
-refusal (replayed from the args — the detail the log deliberately did not store). It reads;
-acting on the insight stays a human decision. See
-`docs/adr/0008-learning-loop-analytics.md`.
+The learning loop turns that log into a report: which objects' drafts `validate` rejects
+most, which deliverables `assemble` refuses, and which slot caused each refusal (replayed
+from the args — the detail the log deliberately did not store). It reads; acting on the
+insight stays a human decision. The analytics are pure (`src/learn-core.ts`, reused by both
+the CLI and the `learn` tool so they can't disagree); `src/learn.ts` is the Node CLI, and
+the read side is the `EventSource` seam (`FileEventSource`, `KvEventSource`) — the
+counterpart to the write-side `EventSink`. See `docs/adr/0008-learning-loop-analytics.md`
+and `docs/adr/0010-learning-loop-as-mcp-tool.md`.

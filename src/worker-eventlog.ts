@@ -7,13 +7,21 @@
 // ADR 0005 contract holds here too — append never throws, never fails the tool call, and
 // a persistently failing sink reports once per isolate, then stays silent.
 
-import type { ToolEvent, EventSink } from "./event.ts";
+import type { ToolEvent, EventSink, EventSource } from "./event.ts";
 
 // Minimal structural slices of the Workers bindings used here, so this module builds
 // and type-checks without a dependency on @cloudflare/workers-types. The real runtime
 // objects (KVNamespace, ExecutionContext.waitUntil) satisfy these shapes.
 export interface KvPut {
   put(key: string, value: string): Promise<unknown>;
+}
+
+// The read side of KV used by KvEventSource: list keys by prefix (paginated, cursor-based)
+// and get a value. The real KVNamespace satisfies this too, so one binding is both the
+// sink's writer and the source's reader.
+export interface KvReader {
+  list(options: { prefix: string; cursor?: string }): Promise<{ keys: { name: string }[]; list_complete: boolean; cursor?: string }>;
+  get(key: string): Promise<string | null>;
 }
 export type WaitUntil = (promise: Promise<unknown>) => void;
 
@@ -78,6 +86,34 @@ export class KvEventSink implements EventSink {
 // A sink that drops events. Used when no KV namespace is bound: telemetry is best-effort
 // (ADR 0005), so a missing binding disables logging rather than failing requests.
 export const NULL_EVENT_SINK: EventSink = { append() {} };
+
+// The Workers read side of the log (ADR 0010): the edge analog of FileEventSource. It
+// lists every "evt:" key (paginating by cursor) and reads each value back. A value that is
+// missing (a key listed but since expired) or malformed is skipped, never thrown, so one
+// bad record can't fail the whole analysis — the same best-effort read as the file source.
+//
+// Honest limits, stated: KV list is eventually consistent, so a very recent event may not
+// appear yet, and this does one get() per key (fine for an occasional operator query, not a
+// hot path). Analytics do not depend on exact ordering (ADR 0008 counts and replays).
+export class KvEventSource implements EventSource {
+  constructor(private readonly kv: KvReader) {}
+
+  async read(): Promise<ToolEvent[]> {
+    const out: ToolEvent[] = [];
+    let cursor: string | undefined;
+    do {
+      const page = await this.kv.list({ prefix: "evt:", cursor });
+      for (const { name } of page.keys) {
+        const value = await this.kv.get(name);
+        if (value == null) continue; // listed but gone (expired between list and get)
+        try { out.push(JSON.parse(value) as ToolEvent); }
+        catch (err) { console.error(`event-log(kv): skipping malformed record ${name}:`, err); }
+      }
+      cursor = page.list_complete ? undefined : page.cursor;
+    } while (cursor);
+    return out;
+  }
+}
 
 function randomSuffix(): string {
   // crypto.randomUUID is a Web Standard present on Workers and Node 20+. The fallback

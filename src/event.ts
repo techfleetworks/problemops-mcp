@@ -30,3 +30,18 @@ export type ToolEvent = {
 export interface EventSink {
   append(e: ToolEvent): void;
 }
+
+// The read side of the log, the counterpart to EventSink (ADR 0010). The learning-loop
+// tool (src/learn-core.ts analytics, exposed over MCP) reads the whole log back through
+// this seam, so the transport-independent server depends on the seam, never a concrete
+// store: the Node file log and the Workers KV namespace each supply a reader.
+//   - read is per-record best-effort: a malformed or missing individual record is skipped,
+//     never thrown, so one bad line can't fail the whole analysis. A failure of the store
+//     itself (an unreadable file, a KV list/get that rejects) does propagate — the caller
+//     (the learn tool) records it as an error rather than reporting half a log as whole.
+//   - it is async (the KV store is async); the Node file reader resolves synchronously.
+//   - order is not promised (KV list is roughly chronological, not exact); the analytics
+//     over the events do not depend on order.
+export interface EventSource {
+  read(): Promise<ToolEvent[]>;
+}

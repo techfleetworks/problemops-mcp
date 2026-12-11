@@ -8,7 +8,8 @@ import { timingSafeEqual } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { loadDataset, type Dataset } from "./data.ts";
-import { EventLog, DEFAULT_EVENT_LOG } from "./eventlog.ts";
+import { EventLog, FileEventSource, DEFAULT_EVENT_LOG } from "./eventlog.ts";
+import type { EventSource } from "./event.ts";
 import { createMcpServer } from "./mcp.ts";
 
 export type HttpOptions = {
@@ -41,7 +42,9 @@ function sendJson(res: http.ServerResponse, status: number, body: unknown): void
 }
 
 // Build (but do not start) the HTTP server, so a test can listen on an ephemeral port.
-export function createHttpServer(ds: Dataset, log: EventLog, opts: HttpOptions = {}): http.Server {
+// An optional EventSource (ADR 0010) adds the read-only `learn` tool; omit it and the
+// server serves the same tools minus `learn`.
+export function createHttpServer(ds: Dataset, log: EventLog, opts: HttpOptions = {}, source?: EventSource): http.Server {
   const dnsProtection = (opts.allowedHosts?.length ?? 0) > 0;
 
   return http.createServer(async (req, res) => {
@@ -70,7 +73,7 @@ export function createHttpServer(ds: Dataset, log: EventLog, opts: HttpOptions =
     }
 
     try {
-      const server = createMcpServer(ds, log);
+      const server = createMcpServer(ds, log, source);
       const transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: undefined,
         enableJsonResponse: true,
@@ -95,7 +98,10 @@ export function createHttpServer(ds: Dataset, log: EventLog, opts: HttpOptions =
 // Entry point: load once, read config from env, listen.
 function main() {
   const ds = loadDataset();
-  const log = new EventLog(process.env.PROBLEMOPS_EVENT_LOG ?? DEFAULT_EVENT_LOG);
+  // One owner of the log path: the sink writes it, the source reads it (ADR 0010).
+  const logPath = process.env.PROBLEMOPS_EVENT_LOG ?? DEFAULT_EVENT_LOG;
+  const log = new EventLog(logPath);
+  const source = new FileEventSource(logPath);
   const token = process.env.PROBLEMOPS_HTTP_TOKEN || undefined;
   const host = process.env.PROBLEMOPS_HTTP_HOST ?? "127.0.0.1";
   const port = Number(process.env.PROBLEMOPS_HTTP_PORT ?? 3000);
@@ -111,7 +117,7 @@ function main() {
       ...(process.env.PROBLEMOPS_HTTP_ALLOWED_HOSTS?.split(",").map((s) => s.trim()).filter(Boolean) ?? [])]),
   ];
 
-  const srv = createHttpServer(ds, log, { token, allowedHosts });
+  const srv = createHttpServer(ds, log, { token, allowedHosts }, source);
   srv.listen(port, host, () => {
     if (!token)
       console.error("http: WARNING — no PROBLEMOPS_HTTP_TOKEN set; /mcp is unauthenticated (allowed only because the bind host is loopback or you set PROBLEMOPS_HTTP_ALLOW_OPEN).");

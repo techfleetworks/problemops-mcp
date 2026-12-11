@@ -19,8 +19,8 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { createMcpServer } from "./mcp.ts";
 import { workerDataset } from "./worker-dataset.ts";
-import { KvEventSink, NULL_EVENT_SINK, type KvPut } from "./worker-eventlog.ts";
-import type { EventSink } from "./event.ts";
+import { KvEventSink, KvEventSource, NULL_EVENT_SINK, type KvPut, type KvReader } from "./worker-eventlog.ts";
+import type { EventSink, EventSource } from "./event.ts";
 
 // A POST body cap for this API: every request is a small JSON-RPC message, so 1 MiB is
 // generous. A larger body is answered 413 by the transport before it is parsed.
@@ -38,7 +38,7 @@ export interface Env {
   PROBLEMOPS_HTTP_TOKEN?: string;
   PROBLEMOPS_HTTP_ALLOW_OPEN?: string;     // "1" to allow an open /mcp (deliberate override)
   PROBLEMOPS_HTTP_ALLOWED_HOSTS?: string;  // comma-separated Host/Origin allowlist
-  EVENTS?: KvPut;                          // KV namespace for the event sink
+  EVENTS?: KvPut & KvReader;               // KV namespace: the event sink (put) and the learn source (list/get)
   RATE_LIMITER?: RateLimiterLike;          // optional native rate-limit binding
 }
 
@@ -121,10 +121,13 @@ export async function handle(request: Request, env: Env, ctx: ExecutionContextLi
   const sink: EventSink = env.EVENTS
     ? new KvEventSink(env.EVENTS, (p) => ctx.waitUntil(p))
     : NULL_EVENT_SINK;
+  // The read side (ADR 0010): with the KV bound, expose the `learn` tool backed by the same
+  // namespace the sink writes to; with no binding, there is nothing to read, so it is absent.
+  const source: EventSource | undefined = env.EVENTS ? new KvEventSource(env.EVENTS) : undefined;
 
   const hosts = allowedHostList(env);
   try {
-    const server = createMcpServer(ds, sink);
+    const server = createMcpServer(ds, sink, source);
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: undefined,     // stateless, one server+transport per request
       enableJsonResponse: true,

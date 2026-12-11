@@ -4,12 +4,13 @@
 
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { loadDataset } from "./data.ts";
-import { EventLog, DEFAULT_EVENT_LOG } from "./eventlog.ts";
+import { EventLog, FileEventSource, DEFAULT_EVENT_LOG } from "./eventlog.ts";
 import { createMcpServer } from "./mcp.ts";
 
 const ds = loadDataset();
-const log = new EventLog(process.env.PROBLEMOPS_EVENT_LOG ?? DEFAULT_EVENT_LOG);
-const server = createMcpServer(ds, log);
+// One owner of the log path: the sink writes it and the source reads it (ADR 0010).
+const logPath = process.env.PROBLEMOPS_EVENT_LOG ?? DEFAULT_EVENT_LOG;
+const server = createMcpServer(ds, new EventLog(logPath), new FileEventSource(logPath));
 
 async function main() {
   const transport = new StdioServerTransport();
