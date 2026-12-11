@@ -99,6 +99,9 @@ export function getRecipe(ds: Dataset, deliverable: string): RecipeResult {
 // missingFixedPhrases (scripts/lib/checkFormula.ts), used by the compile step
 // too — so validate and compile cannot drift.
 
+// `missing` lists the conformance failures (ADR 0011): a fixed phrase absent or out of
+// the formula's order, and/or an `unfilled placeholder [x]` entry when a draft left a slot
+// bracket in. It is not only "missing phrases"; the prefix distinguishes the two.
 export type ValidateResult =
   | { applicable: true; ok: true; slug: string }
   | { applicable: true; ok: false; slug: string; missing: string[] }
@@ -114,8 +117,9 @@ export function validate(ds: Dataset, slug: string, text: string): ValidateResul
 
 export type SlotReport =
   | { slotName: string; kind: "atom"; ok: true }
-  // missing = formula phrases the fill dropped; reason = a non-conformance cause
-  // (empty/absent value, or a compile-side defect) that is not a missing phrase.
+  // missing = conformance failures the fill caused: a dropped/out-of-order fixed phrase,
+  // or an `unfilled placeholder [x]` entry (ADR 0011). reason = a non-conformance cause
+  // (empty/absent value, or a compile-side defect) that is not one of those.
   | { slotName: string; kind: "atom"; ok: false; missing: string[]; reason: string | null; element: number | null }
   | { slotName: string; kind: "freeform"; ok: true }
   | { slotName: string; kind: "freeform"; ok: false; reason: string };
@@ -191,10 +195,12 @@ export function assemble(ds: Dataset, deliverable: string, fills: Record<string,
   const text = recipe.template.replace(/\{([^}]+)\}/g, (m, name) => filledBySlot.has(name) ? filledBySlot.get(name)! : m);
 
   // Self-proving invariant: the template is built from the deliverable's own
-  // formula, so the composed text must satisfy that formula. A miss is a compile
-  // bug, not a caller error — fail loudly rather than return a wrong deliverable.
+  // formula, so the composed text must satisfy that formula's SCAFFOLDING. A miss is a
+  // compile bug, not a caller error — fail loudly rather than return a wrong deliverable.
+  // rejectPlaceholders is OFF here (ADR 0011, F1): a bracket in a caller's freeform fill
+  // is caller content, not an unfilled slot, so it must not masquerade as a compile bug.
   if (o.formula) {
-    const missed = missingFixedPhrases(o.formula, text);
+    const missed = missingFixedPhrases(o.formula, text, { rejectPlaceholders: false });
     if (missed.length)
       throw new Error(`assemble invariant broken for "${deliverable}": composed text lost fixed phrase(s) ${JSON.stringify(missed)} — the compiled template does not match the formula`);
   }

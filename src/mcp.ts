@@ -96,7 +96,7 @@ export function createMcpServer(ds: Dataset, log: EventSink, source?: EventSourc
     "validate",
     {
       title: "Validate",
-      description: "Check a draft against an object's formula: does the text reproduce every fixed phrase the formula requires? Returns ok, or the missing phrases. Structure only, not quality.",
+      description: "Check a draft against an object's formula: does the text reproduce every fixed phrase the formula requires, in order and as many times as the formula states, with no unfilled [slot] left in? Returns ok, or the conformance failures (a missing/out-of-order phrase, or an 'unfilled placeholder [x]'). Structure only, not quality.",
       inputSchema: {
         slug: z.string().describe("the object the draft should conform to, e.g. 'formal-problem-statement'"),
         text: z.string().describe("the draft text to check"),
